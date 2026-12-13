@@ -22,7 +22,7 @@ bd close <id>         # Complete work
 - Run `bd prime` for detailed command reference and session close protocol
 - Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
 
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
+**Status in this repo:** beads data is local only. `.beads/` is in `.gitignore` and the git remote has no `refs/dolt/data` ref, so issues do not sync between machines. If `bd` is not installed (for example, in a cloud session), skip the beads steps and report work in your handoff summary instead.
 
 ## Agent Context Profiles
 
@@ -61,23 +61,38 @@ This protocol applies when ending a Beads implementation workflow. It is subordi
 ## Build & Test
 
 ```bash
+pip install -r requirements.txt
+
+# Optional: refresh condition reports and the NBM/ensemble weather caches
+python src/scraper.py
+python src/fetch_alt_weather.py
+
+# Train the three models (IFS is the default source)
 python src/train.py
+python src/train.py --source nbm
+python src/train.py --source ensemble
+
+# Predict
 VOTES_WORKER_URL=https://mtcp-votes.mr-tony-82.workers.dev python src/predict.py
 ```
+
+There is no automated test suite.
 
 ## Conventions & Patterns
 
 ### Feature/model changes require a committed retrain
 
 Any change to `src/features.py` or `src/train.py` is **not complete** until:
-1. `python src/train.py` runs successfully
+1. `python src/train.py` runs successfully for all three sources (`ifs`, `nbm`, `ensemble`)
 2. `python src/predict.py` runs successfully
 3. All generated files are committed alongside the code change:
-   - `model/model.joblib`
-   - `model/model_intraday.joblib`
+   - `model/model_intraday.joblib` (IFS)
+   - `model/model_intraday_nbm.joblib`
+   - `model/model_intraday_ensemble.joblib`
    - `data/feature_snapshots.json`
-   - `data/weather_cache.json`
-   - `docs/predictions.json`
+   - `data/weather_cache.json`, `data/weather_cache_nbm.json`, `data/weather_cache_ensemble.json`
+   - `data/last_forecast.json`, `data/creek_gauge.json`
+   - `docs/predictions.json`, `docs/feature_importances.html`
 
 The model files must be trained on the same feature set `predict.py` uses — shipping code without updated models breaks the GitHub Actions predict workflow.
 
@@ -88,7 +103,7 @@ Each of the three ML models (IFS, NBM, Ensemble) must use its **own** data sourc
 | Feature | IFS model | NBM model | Ensemble model |
 |---|---|---|---|
 | Historical weather cache | `hist` (best_match) | `hist_n` (ncep_nbm_conus) | `hist_e` (ensemble cache) |
-| Forecast precipitation | IFS forecast | NBM forecast | Average of 6 NWP models |
+| Forecast precipitation | IFS forecast (`ecmwf_ifs025`) | NBM forecast (`ncep_nbm_conus`) | Average of 3 NWP models (`ncep_nbm_conus`, `meteofrance_seamless`, `jma_seamless`; see `ENSEMBLE_MODELS` in `predict.py`) |
 | `precip_2d`, `rain_3d_to_7d_mm`, `hours_since_rain` | From IFS cache | From NBM cache | From ensemble cache |
 
 **Intentional exceptions — these ARE shared across all three models:**

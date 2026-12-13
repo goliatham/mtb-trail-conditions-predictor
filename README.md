@@ -1,1 +1,69 @@
-# mtb-trail-conditions-predictor
+# MTB Trail Conditions Predictor
+
+Predicts ride conditions for the Alum Creek mountain bike trails (Phase 1 and Phase 2, Ohio) for the next 7 days. The site shows a rideability score for each trail, day and time slot, and riders can vote on the real conditions to improve the model.
+
+## How it works
+
+```
+Cloudflare Worker (cron) ──dispatch──> GitHub Actions ──commit──> docs/predictions.json ──> GitHub Pages site
+        ^                                    │                                                   │
+        └──────────── votes (KV) <───────────┴────────── rider votes (POST /vote) <──────────────┘
+```
+
+1. **Data sources**
+   - Weather: [Open-Meteo](https://open-meteo.com/) forecast, historical-forecast and archive APIs.
+   - Labels: trail condition reports from MTBProject (`src/scraper.py`), plus rider votes stored in Cloudflare KV.
+   - Creek level: USGS gauge 03228805 (Alum Creek), daily peak height.
+2. **Features** (`src/features.py`): rain, snow and precipitation totals over 1 to 7 days, soil moisture and temperature, air temperature, dry-day counts, forecast precipitation, the last MTBProject report, creek peaks, and intraday values (hour, rain since midnight, hours since rain).
+3. **Models** (`src/train.py`): three scikit-learn `GradientBoostingClassifier` models with the same features but different weather sources:
+
+   | Model | Weather source | File |
+   |---|---|---|
+   | IFS | ECMWF IFS 0.25° (`ecmwf_ifs025`) | `model/model_intraday.joblib` |
+   | NBM | NOAA National Blend of Models (`ncep_nbm_conus`) | `model/model_intraday_nbm.joblib` |
+   | Ensemble | Average of NBM, Météo-France and JMA | `model/model_intraday_ensemble.joblib` |
+
+   Each model uses its own weather data for training and for forecasts. Soil data comes from ECMWF IFS for all three models. See `CLAUDE.md` for the full rule.
+4. **Predictions** (`src/predict.py`): fetches the forecasts, builds features, scores each trail, day and slot with all three models, and writes `docs/predictions.json`.
+5. **Site** (`docs/`): GitHub Pages serves `docs/index.html`, which reads `predictions.json` and sends votes to the worker. `docs/feature_importances.html` shows feature importance for each model.
+
+## Automation
+
+The Cloudflare Worker (`cloudflare/worker.js`, name `mtcp-votes`) starts all scheduled runs. GitHub Actions has no schedules of its own.
+
+| Worker cron (UTC) | Action |
+|---|---|
+| `5 5 * * *` and `55 8,12,16,20 * * *` | Dispatch `daily-predict.yml` (5 runs a day) |
+| `0 13 * * 1` (Monday) | Dispatch `retrain.yml`, only if there are new votes since the last retrain |
+
+Workflows in `.github/workflows/`:
+
+- `daily-predict.yml`: runs `predict.py` and commits the updated predictions and caches.
+- `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the three models, predicts, and commits the results.
+- `marginal-day-alert.yml`: after each prediction run, fails on purpose when today's score for a trail is 40% to 74%. The failure email from GitHub is the alert.
+
+Worker endpoints: `POST /vote`, `GET /votes` (`?all=1` for all votes), `POST /retrained`, `GET /status`, `GET /debug`.
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+python src/train.py                      # IFS model
+python src/train.py --source nbm
+python src/train.py --source ensemble
+VOTES_WORKER_URL=https://mtcp-votes.mr-tony-82.workers.dev python src/predict.py
+```
+
+If you change `src/features.py` or `src/train.py`, retrain all three models and commit the model files with the code. `CLAUDE.md` lists the files.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/` | Scraper, weather client, features, training and prediction |
+| `model/` | Trained model files |
+| `data/` | Weather caches, feature snapshots, scraped reports, votes, creek gauge |
+| `docs/` | GitHub Pages site and `predictions.json` |
+| `cloudflare/` | Vote and scheduler worker (`wrangler.toml`, `worker.js`) |
+| `config/trusted_users.txt` | MTBProject users whose reports get extra trust |
+| `scripts/model_comparison.py` | Compares the three models |
