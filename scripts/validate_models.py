@@ -3,8 +3,11 @@
 Part 1: Accuracy. Scores the predictions that the site published (the git
 history of docs/predictions.json) against what riders reported:
   - user votes (Cloudflare KV, plus every copy of data/user_feedback.json in
-    git history, because the worker keeps only the 500 newest votes)
-  - MTBProject condition reports (data/mtb_scrape_raw.csv)
+    git history, because the worker keeps only the 500 newest votes).
+    Votes are the primary ground truth: the owner votes only when he can
+    confirm the actual trail conditions. The limits use votes only.
+  - MTBProject condition reports (data/mtb_scrape_raw.csv), shown as a
+    secondary table only.
 For each model it gives sample count, accuracy, Brier score, AUC and bias.
 
 Part 2: Data health. Checks the weather caches and the published predictions
@@ -52,7 +55,8 @@ SOIL_TEMP_DEFAULTS = {10.0, 5.0}
 
 # Limits. A breach of any limit opens an issue.
 LIMITS = {
-    "min_samples": 8,            # metrics with fewer samples are reported, not judged
+    "min_voted_days": 5,         # fewer voted days: metrics are reported, not judged.
+                                 # Slots on one day are not independent, so count days.
     "primary_brier_max": 0.25,   # 0.25 = no better than always saying 50%
     "primary_accuracy_min": 0.60,
     "bias_abs_max": 0.25,        # |mean predicted - observed good rate|, any model
@@ -244,6 +248,7 @@ def metrics(pairs):
 
 def score_window(labels, snaps, start, end, horizon, source=None):
     pairs = {m: [] for m in MODELS}
+    days = set()
     for (d, trail, slot), lab in labels.items():
         if not (start.isoformat() <= d <= end.isoformat()):
             continue
@@ -261,7 +266,11 @@ def score_window(labels, snaps, start, end, horizon, source=None):
             continue
         for m in MODELS:
             pairs[m].append((float(sc[m]), lab["good"]))
-    return {m: metrics(p) for m, p in pairs.items()}
+        days.add(d)
+    out = {m: metrics(p) for m, p in pairs.items()}
+    for m in MODELS:
+        out[m]["days"] = len(days)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -390,11 +399,11 @@ def fmt(v):
 
 
 def table(results):
-    rows = ["| Model | n | Accuracy | Brier | AUC | Mean predicted | Observed good | Bias |",
-            "|---|---|---|---|---|---|---|---|"]
+    rows = ["| Model | Days | Slots | Accuracy | Brier | AUC | Mean predicted | Observed good | Bias |",
+            "|---|---|---|---|---|---|---|---|---|"]
     for m in MODELS:
         r = results[m]
-        rows.append(f"| {label(m)} | {r['n']} | "
+        rows.append(f"| {label(m)} | {r.get('days', 0)} | {r['n']} | "
                     f"{fmt(r.get('accuracy'))} | {fmt(r.get('brier'))} | {fmt(r.get('auc'))} | "
                     f"{fmt(r.get('mean_pred'))} | {fmt(r.get('observed_good'))} | {fmt(r.get('bias'))} |")
     return "\n".join(rows)
@@ -403,16 +412,17 @@ def table(results):
 def judge(trend):
     """Return a list of limit breaches from the trend-window, day-ahead metrics."""
     out = []
-    mn = LIMITS["min_samples"]
     p = trend[PRIMARY]
-    if p["n"] >= mn:
+    if p.get("days", 0) < LIMITS["min_voted_days"]:
+        return []
+    if p["n"]:
         if p["brier"] > LIMITS["primary_brier_max"]:
             out.append(f"Ensemble Brier score is {p['brier']:.3f} (limit {LIMITS['primary_brier_max']}).")
         if p["accuracy"] < LIMITS["primary_accuracy_min"]:
             out.append(f"Ensemble accuracy is {p['accuracy']:.3f} (limit {LIMITS['primary_accuracy_min']}).")
     for m in MODELS:
         r = trend[m]
-        if r["n"] >= mn and abs(r["bias"]) > LIMITS["bias_abs_max"]:
+        if r["n"] and abs(r["bias"]) > LIMITS["bias_abs_max"]:
             way = "too optimistic" if r["bias"] > 0 else "too pessimistic"
             out.append(f"{label(m)} is {way}: mean predicted {r['mean_pred']:.2f}, "
                        f"observed good rate {r['observed_good']:.2f} (limit ±{LIMITS['bias_abs_max']}).")
@@ -446,9 +456,10 @@ def main():
         for horizon in ("day_ahead", "same_day"):
             results[name][horizon] = score_window(labels, snaps, s, end, horizon)
         results[name]["day_ahead_votes"] = score_window(labels, snaps, s, end, "day_ahead", "votes")
+        results[name]["same_day_votes"] = score_window(labels, snaps, s, end, "same_day", "votes")
         results[name]["day_ahead_reports"] = score_window(labels, snaps, s, end, "day_ahead", "reports")
 
-    accuracy_breaches = judge(results["trend"]["day_ahead"])
+    accuracy_breaches = judge(results["trend"]["day_ahead_votes"])
     health = check_caches(as_of) + check_published(snaps, week_start, as_of, now_local)
     breaches = accuracy_breaches + health
 
@@ -463,22 +474,29 @@ def main():
     else:
         md.append("**Result: all limits OK.**")
     md.append("")
-    md.append(f"### Accuracy, last {args.days} days (day-ahead prediction)\n")
-    md.append(table(results["week"]["day_ahead"]))
-    md.append(f"\n### Accuracy, last {args.trend_days} days (day-ahead prediction; limits use this table)\n")
-    md.append(table(results["trend"]["day_ahead"]))
-    md.append(f"\n<details><summary>More tables ({args.trend_days} days)</summary>\n")
-    md.append("Same-day prediction (last one published before the slot):\n")
-    md.append(table(results["trend"]["same_day"]))
-    md.append("\nDay-ahead, votes only:\n")
+    trend_days_voted = results["trend"]["day_ahead_votes"][PRIMARY].get("days", 0)
+    if trend_days_voted < LIMITS["min_voted_days"]:
+        md.append(f"_Only {trend_days_voted} voted day(s) in the last {args.trend_days} days "
+                  f"(minimum {LIMITS['min_voted_days']}). Accuracy limits were not judged._\n")
+    md.append(f"### Votes, last {args.days} days (day-ahead prediction)\n")
+    md.append(table(results["week"]["day_ahead_votes"]))
+    md.append(f"\n### Votes, last {args.trend_days} days (day-ahead prediction; limits use this table)\n")
     md.append(table(results["trend"]["day_ahead_votes"]))
-    md.append(f"\nDay-ahead, MTBProject reports only ({REPORT_SLOT} slot):\n")
+    md.append("\nSmall samples: one voted day gives up to 8 slots (2 trails x 4 slots), and the "
+              "slots on one day move together. Read the Days column before the scores.\n")
+    md.append(f"<details><summary>More tables ({args.trend_days} days)</summary>\n")
+    md.append("Same-day prediction, votes only (last one published before the slot):\n")
+    md.append(table(results["trend"]["same_day_votes"]))
+    md.append(f"\nDay-ahead, MTBProject reports only ({REPORT_SLOT} slot; secondary, not judged):\n")
     md.append(table(results["trend"]["day_ahead_reports"]))
+    md.append("\nDay-ahead, votes and reports together:\n")
+    md.append(table(results["trend"]["day_ahead"]))
     md.append("\n</details>\n")
     md.append("### Data health\n")
     md += [f"- {h}" for h in health] if health else ["- No problems found."]
     md.append("\n### Method\n")
-    md.append(f"- Labels ({args.trend_days} days): {n_votes} voted slots (majority vote per slot), "
+    md.append(f"- Labels ({args.trend_days} days): {n_votes} voted slots (majority vote per slot; votes are "
+              "the ground truth and come from rides where the trail conditions were confirmed), "
               f"{n_reports} MTBProject report days (scored on the {REPORT_SLOT} slot; "
               "\"some mud\" counts as rideable, as in train.py).")
     md.append(f"- Predictions: {len(snaps)} published versions of `{PRED_PATH}` from git history. "

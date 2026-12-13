@@ -41,7 +41,7 @@ Workflows in `.github/workflows/`:
 - `daily-predict.yml`: runs `predict.py` and commits the updated predictions and caches.
 - `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the three models, predicts, and commits the results.
 - `marginal-day-alert.yml`: after each prediction run, opens a GitHub issue when today's score for a trail is 40% to 74%.
-- `model-validation.yml`: every Sunday at 15:00 UTC, runs `scripts/validate_models.py`. It scores last week's published IFS, NBM and Ensemble predictions against votes and MTBProject reports (accuracy, Brier score, AUC, bias) and checks the weather caches and published features (missing dates, null soil fields, default soil temperatures). When a limit is breached, it opens an issue with the label `model-validation`. You can also start it by hand from the Actions tab.
+- `model-validation.yml`: every Sunday at 15:00 UTC, runs `scripts/validate_models.py`. It scores last week's published IFS, NBM and Ensemble predictions against the owner's votes (the ground truth; MTBProject reports are a secondary table) and gives accuracy, Brier score, AUC and bias and checks the weather caches and published features (missing dates, null soil fields, default soil temperatures). When a limit is breached, it opens an issue with the label `model-validation`. You can also start it by hand from the Actions tab.
 - `pr-checks.yml`: on each pull request, checks the model files against `features.py`, trains on a small sample and runs `predict.py`.
 
 Worker endpoints: `POST /vote`, `GET /votes` (`?all=1` for all votes), `POST /retrained`, `GET /status`, `GET /debug`.
