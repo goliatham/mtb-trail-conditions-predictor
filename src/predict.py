@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 from features import (
     FEATURE_COLUMNS,
     INTRADAY_FEATURE_COLUMNS,
+    SOIL_TEMP_DEFAULT_C,
     TIME_SLOTS,
     build_features,
     build_intraday_features,
@@ -564,6 +565,9 @@ def main():
 
             # Ensemble drives all UX signals/features
             feats_ens = build_features(hist_e, fday_ens, trail["trail_id"], prior)
+            if feats_ens["soil_temp_defaulted"]:
+                print(f"  WARNING: {key} {fday['date']}: no soil temp in ensemble history, "
+                      f"using default {SOIL_TEMP_DEFAULT_C} C")
 
             precip_2d     = round(sum(r["precip_mm"] for r in hist[-2:]),   1) if len(hist)   >= 2 else 0.0
             precip_2d_nbm = round(sum(r["precip_mm"] for r in hist_n[-2:]), 1) if len(hist_n) >= 2 else 0.0
@@ -586,6 +590,7 @@ def main():
                     "soil_moisture_deep": round(feats_ens["soil_moisture_deep"], 3),
                     "sunrise": fday_ens.get("sunrise"),
                     "sunset": fday_ens.get("sunset"),
+                    "soil_temp_defaulted": feats_ens["soil_temp_defaulted"],
                 },
                 "features": {k: round(v, 4) if isinstance(v, float) else v
                              for k, v in feats_ens.items() if k in FEATURE_COLUMNS},
