@@ -29,18 +29,20 @@ Cloudflare Worker (cron) ──dispatch──> GitHub Actions ──commit──
 
 ## Automation
 
-The Cloudflare Worker (`cloudflare/worker.js`, name `mtcp-votes`) starts all scheduled runs. GitHub Actions has no schedules of its own.
+The Cloudflare Worker (`cloudflare/worker.js`, name `mtcp-votes`) starts the prediction and retrain runs. The only GitHub Actions schedule is the weekly model validation.
 
 | Worker cron (UTC) | Action |
 |---|---|
 | `5 5 * * *` and `55 8,12,16,20 * * *` | Dispatch `daily-predict.yml` (5 runs a day) |
-| `0 13 * * 1` (Monday) | Dispatch `retrain.yml`, only if there are new votes since the last retrain |
+| `0 13 * * 1` (Sunday: Cloudflare counts 1 = Sunday) | Dispatch `retrain.yml`, only if there are new votes since the last retrain |
 
 Workflows in `.github/workflows/`:
 
 - `daily-predict.yml`: runs `predict.py` and commits the updated predictions and caches.
 - `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the three models, predicts, and commits the results.
-- `marginal-day-alert.yml`: after each prediction run, fails on purpose when today's score for a trail is 40% to 74%. The failure email from GitHub is the alert.
+- `marginal-day-alert.yml`: after each prediction run, opens a GitHub issue when today's score for a trail is 40% to 74%.
+- `model-validation.yml`: every Sunday at 15:00 UTC, runs `scripts/validate_models.py`. It scores last week's published IFS, NBM and Ensemble predictions against votes and MTBProject reports (accuracy, Brier score, AUC, bias) and checks the weather caches and published features (missing dates, null soil fields, default soil temperatures). When a limit is breached, it opens an issue with the label `model-validation`. You can also start it by hand from the Actions tab.
+- `pr-checks.yml`: on each pull request, checks the model files against `features.py`, trains on a small sample and runs `predict.py`.
 
 Worker endpoints: `POST /vote`, `GET /votes` (`?all=1` for all votes), `POST /retrained`, `GET /status`, `GET /debug`.
 
@@ -67,3 +69,4 @@ If you change `src/features.py` or `src/train.py`, retrain all three models and 
 | `cloudflare/` | Vote and scheduler worker (`wrangler.toml`, `worker.js`) |
 | `config/trusted_users.txt` | MTBProject users whose reports get extra trust |
 | `scripts/model_comparison.py` | Compares the three models |
+| `scripts/validate_models.py` | Weekly accuracy and data health report (no dependencies) |
