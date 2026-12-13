@@ -52,6 +52,45 @@ def overlay_soil(daily_list, main_hf_daily):
                     entry[field] = main.get(field)
 
 
+class IfsSoil:
+    """Soil moisture + soil temp from ecmwf_ifs025, fetched once per run.
+
+    Soil features are shared across all three models and always come from
+    ecmwf_ifs025 (see CLAUDE.md). The main cache only reaches the last label
+    date, so this fetches soil for the full cache range directly.
+    """
+
+    def __init__(self):
+        self._map = None
+
+    def _load(self, start, end):
+        daily, _ = get_historical_forecast(start, end, model="ecmwf_ifs025")
+        self._map = {r["date"]: r for r in daily}
+
+    def refresh(self, hf_daily, label):
+        """Write all soil fields from ecmwf_ifs025 into every entry of hf_daily."""
+        dates = sorted(hf_daily)
+        if not dates:
+            return
+        print(f"\n=== Refreshing {label} soil from ecmwf_ifs025 ===")
+        try:
+            if self._map is None or dates[0] not in self._map or dates[-1] not in self._map:
+                self._load(date.fromisoformat(dates[0]), date.fromisoformat(dates[-1]))
+        except Exception as e:
+            print(f"  ERROR refreshing ecmwf soil: {e}")
+            return
+        updated = 0
+        for d, entry in hf_daily.items():
+            src = self._map.get(d, {})
+            if src.get("soil_moisture") is None:
+                continue
+            for field in _SOIL_FIELDS:
+                if src.get(field) is not None:
+                    entry[field] = src[field]
+            updated += 1
+        print(f"  Updated soil for {updated}/{len(hf_daily)} {label} entries")
+
+
 def _avg(entries, field):
     vals = [e[field] for e in entries if e.get(field) is not None]
     return sum(vals) / len(vals) if vals else None
@@ -136,6 +175,8 @@ def main():
 
     print(f"Date range: {start} -> {end} ({len(all_dates)} days)")
 
+    ifs_soil = IfsSoil()
+
     # ── NBM Cache ──────────────────────────────────────────────────────────
     print("\n=== Fetching NBM (ncep_nbm_conus) ===")
     nbm_cache     = load_cache(NBM_CACHE)
@@ -187,13 +228,15 @@ def main():
         if d not in nbm_hf_hourly and d in main_hf_hourly:
             nbm_hf_hourly[d] = main_hf_hourly[d]
 
+    ifs_soil.refresh(nbm_hf_daily, "NBM")
+
     nbm_cache["hf_daily"]  = nbm_hf_daily
     nbm_cache["hf_hourly"] = nbm_hf_hourly
     save_cache(NBM_CACHE, nbm_cache)
     print(f"  NBM cache saved: {len(nbm_hf_daily)} daily, {len(nbm_hf_hourly)} hourly")
 
     # ── Ensemble Cache ─────────────────────────────────────────────────────
-    print("\n=== Fetching Ensemble (6 models) ===")
+    print(f"\n=== Fetching Ensemble ({len(ENSEMBLE_MODELS)} models) ===")
     ens_cache     = load_cache(ENS_CACHE)
     ens_hf_daily  = ens_cache["hf_daily"]
     ens_hf_hourly = ens_cache["hf_hourly"]
@@ -246,7 +289,7 @@ def main():
                 "snow_cm":            _avg(entries, "snow_cm"),
                 "temp_max_c":         _avg(entries, "temp_max_c"),
                 "temp_min_c":         _avg(entries, "temp_min_c"),
-                # soil from main (ecmwf_ifs025) cache; refreshed from ecmwf_ifs025 below
+                # soil from main cache here; IfsSoil.refresh() below overwrites it
                 "soil_moisture":      main_entry.get("soil_moisture"),
                 "soil_moisture_deep": main_entry.get("soil_moisture_deep"),
                 "soil_temp_0cm":      main_entry.get("soil_temp_0cm"),
@@ -289,39 +332,16 @@ def main():
                 entry["rain_mm"] = _avg(entries, "rain_mm")
                 entry["snow_cm"] = _avg(entries, "snow_cm")
                 patched += 1
-            bm = model_patch.get("best_match", {}).get(d, {})
-            for field in ("soil_temp_0cm", "soil_temp_6cm", "soil_temp_18cm"):
-                if entry.get(field) is None and bm.get(field) is not None:
-                    entry[field] = bm[field]
         print(f"  Patched rain/snow for {patched} ensemble entries.")
         # Also patch temp_c into hourly entries
-        bm_hourly = {r["date"]: r for r in []} # placeholder; use main_hf_hourly for temp
         for d, records in ens_hf_hourly.items():
             main_h = main_hf_hourly.get(d, [])
             for i, rec in enumerate(records):
                 if rec.get("temp_c") is None and i < len(main_h) and main_h[i].get("temp_c") is not None:
                     rec["temp_c"] = main_h[i]["temp_c"]
 
-    # Update soil in ALL existing ensemble entries using ecmwf_ifs025
-    print("\n=== Refreshing ensemble soil from ecmwf_ifs025 ===")
-    all_ens_dates = sorted(ens_hf_daily.keys())
-    if all_ens_dates:
-        ecmwf_start = date.fromisoformat(all_ens_dates[0])
-        ecmwf_end   = date.fromisoformat(all_ens_dates[-1])
-        try:
-            ecmwf_daily, _ = get_historical_forecast(ecmwf_start, ecmwf_end, model="ecmwf_ifs025")
-            ecmwf_soil_map  = {r["date"]: r for r in ecmwf_daily}
-            updated = 0
-            for d, entry in ens_hf_daily.items():
-                ecmwf = ecmwf_soil_map.get(d, {})
-                if ecmwf.get("soil_moisture") is not None:
-                    entry["soil_moisture"]      = ecmwf["soil_moisture"]
-                    updated += 1
-                if ecmwf.get("soil_moisture_deep") is not None:
-                    entry["soil_moisture_deep"] = ecmwf["soil_moisture_deep"]
-            print(f"  Updated soil moisture for {updated} ensemble entries")
-        except Exception as e:
-            print(f"  ERROR refreshing ecmwf soil: {e}")
+    # Soil for ALL ensemble entries comes from ecmwf_ifs025 (moisture + temps)
+    ifs_soil.refresh(ens_hf_daily, "ensemble")
 
     ens_cache["hf_daily"]  = ens_hf_daily
     ens_cache["hf_hourly"] = ens_hf_hourly

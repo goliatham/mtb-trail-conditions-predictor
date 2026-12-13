@@ -328,6 +328,20 @@ def _average_forecasts(
     return averaged_daily, averaged_hourly
 
 
+_SOIL_FIELDS = ("soil_moisture", "soil_moisture_deep",
+                "soil_temp_0cm", "soil_temp_6cm", "soil_temp_18cm")
+
+
+def _overlay_ifs_soil(entries: list, ifs_entries: list) -> None:
+    """Fill missing soil fields in entries from IFS entries with the same date."""
+    ifs_by_date = {r["date"]: r for r in ifs_entries}
+    for entry in entries:
+        ifs = ifs_by_date.get(entry.get("date"), {})
+        for field in _SOIL_FIELDS:
+            if entry.get(field) is None and ifs.get(field) is not None:
+                entry[field] = ifs[field]
+
+
 def _load_ens_history(
     today: date,
     fallback_daily: list,
@@ -440,9 +454,13 @@ def main():
         print(f"  Warning: NBM fetch failed ({e}), falling back to IFS")
         forecast_nbm, hourly_by_date_nbm = forecast, hourly_by_date
         history_nbm, hist_hourly_nbm     = history,  hist_hourly
+    # NBM has no soil data. Soil features are shared from IFS (ecmwf_ifs025),
+    # the same as in the NBM training cache (see fetch_alt_weather.IfsSoil).
+    _overlay_ifs_soil(history_nbm, history)
+    _overlay_ifs_soil(forecast_nbm, forecast)
 
-    # ── Ensemble: average 6 models' forecasts ────────────────────────────
-    print("Fetching ensemble forecasts (6 models)...")
+    # ── Ensemble: average ENSEMBLE_MODELS forecasts ────────────────────────────
+    print(f"Fetching ensemble forecasts ({len(ENSEMBLE_MODELS)} models)...")
     _ens_forecasts: list = []
     _ens_hourlies:  list = []
     for mdl in ENSEMBLE_MODELS:
@@ -467,6 +485,7 @@ def main():
 
     # Ensemble history from pre-built cache (no extra API calls)
     history_ens, hist_hourly_ens = _load_ens_history(today, history, hist_hourly)
+    _overlay_ifs_soil(history_ens, history)
 
     # Creek gauge: refresh cache with any missing recent days, then inject into history
     _refresh_creek_gauge(today)

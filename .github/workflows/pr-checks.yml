@@ -1,0 +1,45 @@
+name: PR Checks
+
+# Runs on pull requests only. Nothing is committed or pushed.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Committed models match features.py
+        run: python scripts/ci/check_model_features.py
+
+      - name: Train all three models on a small sample
+        run: python scripts/ci/train_sample.py --labels 60 --feedback 120
+
+      - name: Run predictions with the sample models
+        run: |
+          rm -f docs/predictions.json
+          python src/predict.py
+
+      - name: Validate predictions.json shape
+        run: python scripts/ci/validate_predictions.py docs/predictions.json
