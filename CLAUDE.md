@@ -113,3 +113,17 @@ Each of the three ML models (IFS, NBM, Ensemble) must use its **own** data sourc
 - **Training labels / user vote scores**: from Cloudflare KV (user feedback), shared across all models — these are ground truth, not model-specific inputs.
 
 If you find yourself writing `precip_2d_canon` or averaging weather cache values across models, stop and re-read this rule.
+
+## PR review checklist
+
+The Claude PR Review workflow (`.github/workflows/claude-review.yml`) uses this list. Human reviewers can use it too. For each item, report OK, PROBLEM, or N/A.
+
+1. **Base branch is `main`.** Do not stack PRs. A PR whose base is another feature branch merges into that branch, not into `main`. Flag any base other than `main`.
+2. **PR Checks pass.** The `PR Checks` workflow (`.github/workflows/pr-checks.yml`) must pass on the latest commit. Note: pushes made by the GitHub Actions bot (for example, the Retrain Model workflow committing to a PR branch) do not start PR Checks. If the latest commit is from `github-actions[bot]`, say that the checks did not run on it.
+3. **Feature or model change has a committed retrain.** If the PR changes `src/features.py` or `src/train.py`, the PR must also commit all files listed under "Feature/model changes require a committed retrain" above (three model files, feature snapshots, caches, predictions). Missing model files break the daily predict workflow. A retrain committed by the Retrain Model workflow on the PR branch is acceptable.
+4. **Per-model data consistency.** IFS, NBM, and Ensemble each use their own weather data for history and forecast. Only the listed exceptions (soil features, `prior_report_score`, labels) are shared. Flag any averaging or sharing of weather or precipitation data across models.
+5. **Missing inputs use pessimistic defaults and are flagged.** When a weather, soil, creek, or report input is missing, the code must use a default that lowers the rideability score (wetter, colder, or more recent rain), not one that raises it. The code must also log a warning and record the fallback in `predictions.json` (for example, a field in `signals`). A silent default or an optimistic default (for example, 0 mm rain, or a warm soil temperature) is a PROBLEM.
+6. **`predictions.json` shape.** If the PR changes the structure of `docs/predictions.json`, it must also update `docs/index.html` and `scripts/ci/validate_predictions.py`.
+7. **Workflows and scheduling.** GitHub Actions has no schedules in this repo. The Cloudflare Worker (`cloudflare/worker.js`) dispatches all scheduled runs. A new scheduled workflow needs a matching worker cron or a clear reason. Workflows that commit must not break `daily-predict.yml` or `retrain.yml`.
+8. **No secrets.** No API keys, tokens, or private URLs in code, config, or logs.
+9. **Docs.** If behavior, workflows, or files change, `README.md` and this file must stay correct.
