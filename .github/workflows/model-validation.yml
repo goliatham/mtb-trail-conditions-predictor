@@ -1,0 +1,91 @@
+name: Weekly Model Validation
+
+# Scores last week's published predictions (IFS, NBM, Ensemble) against user
+# votes and MTBProject reports, and checks the weather caches and published
+# features. Opens a GitHub issue when a limit is breached.
+#
+# Schedule: Sunday 15:00 UTC. The Cloudflare worker starts the weekly retrain
+# on Sunday 13:00 UTC (its cron "0 13 * * 1" uses 1 = Sunday). The retrain is
+# skipped when there are no new votes, so this job runs on its own schedule
+# and does not wait for the retrain.
+
+on:
+  schedule:
+    - cron: '0 15 * * 0'
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: 'Report date YYYY-MM-DD (default: today, America/New_York)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: model-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout (full history; the script reads old predictions.json versions)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate models and data
+        id: validate
+        env:
+          VOTES_WORKER_URL: https://mtcp-votes.mr-tony-82.workers.dev
+          AS_OF: ${{ github.event.inputs.as_of }}
+        run: |
+          python scripts/validate_models.py ${AS_OF:+--as-of "$AS_OF"} \
+            --out-md validation_report.md --out-json validation_report.json
+          cat validation_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: |
+            validation_report.md
+            validation_report.json
+
+      - name: Open or update validation issue
+        if: steps.validate.outputs.breach == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK_END: ${{ steps.validate.outputs.week_end }}
+          COUNT: ${{ steps.validate.outputs.breach_count }}
+        run: |
+          title="Model validation: $COUNT problem(s), week ending $WEEK_END"
+          {
+            cat validation_report.md
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > issue_body.md
+
+          gh label create model-validation --color D93F0B \
+            --description "Weekly model validation found a problem" \
+            --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+
+          # One issue per week. A second run in the same week adds a comment.
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label model-validation --state all \
+            --search "\"week ending $WEEK_END\" in:title" --json number --jq '.[0].number // empty')
+
+          if [ -z "$existing" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue_body.md \
+              --label model-validation --assignee "${{ github.repository_owner }}"
+          else
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file issue_body.md
+          fi
