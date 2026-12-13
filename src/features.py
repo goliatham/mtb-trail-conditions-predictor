@@ -13,6 +13,13 @@ PRIOR_REPORT_TAU = 7.0          # decay constant in days (half-life ≈ 4.85 day
 _LABEL_MAP = {0: -1.0, 1: 0.0, 2: 1.0}
 
 
+# Used only when the 14-day history has no soil temperature for a depth.
+# Pessimistic on purpose: above freezing (no frozen-ground case), and in the
+# 4-8 C band where the NBM and ensemble models give their lowest above-freezing
+# scores (the IFS model is flat from 0-10 C). The old default, 10.0 C, scored higher.
+SOIL_TEMP_DEFAULT_C = 5.0
+
+
 def build_features(history: list[dict], forecast_day: dict,
                    trail_id: int = 0, prior_report: dict = None) -> dict:
     """
@@ -64,9 +71,9 @@ def build_features(history: list[dict], forecast_day: dict,
 
     soil_moisture      = soil_values[-1]     if soil_values      else 0.2
     soil_moisture_deep = soil_deep_values[-1] if soil_deep_values else 0.25
-    soil_temp_0cm      = soil_t0_values[-1]  if soil_t0_values   else 10.0
-    soil_temp_6cm      = soil_t6_values[-1]  if soil_t6_values   else 10.0
-    soil_temp_18cm     = soil_t18_values[-1] if soil_t18_values  else 10.0
+    soil_temp_0cm      = soil_t0_values[-1]  if soil_t0_values   else SOIL_TEMP_DEFAULT_C
+    soil_temp_6cm      = soil_t6_values[-1]  if soil_t6_values   else SOIL_TEMP_DEFAULT_C
+    soil_temp_18cm     = soil_t18_values[-1] if soil_t18_values  else SOIL_TEMP_DEFAULT_C
 
     pred_date = date.fromisoformat(forecast_day["date"])
 
@@ -111,6 +118,8 @@ def build_features(history: list[dict], forecast_day: dict,
         "creek_peak_1d_ft":   creek_peak_1d,
         "creek_peak_7d_ft":   creek_peak_7d,
         "creek_peak_14d_ft":  creek_peak_14d,
+        # Not a model input: True when any soil temp above fell back to the default.
+        "soil_temp_defaulted": not (soil_t0_values and soil_t6_values and soil_t18_values),
     }
 
 
