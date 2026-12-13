@@ -1,0 +1,88 @@
+name: Claude PR Review
+
+# Claude reviews each pull request against the checklist in CLAUDE.md
+# ("PR review checklist") and posts its findings as PR comments.
+# It does not change code. The PR Checks workflow finds mechanical errors;
+# this review looks for logic errors.
+#
+# Authentication: add ONE of these repository secrets
+#   ANTHROPIC_API_KEY        (Claude Console API key, billed per use)
+#   CLAUDE_CODE_OAUTH_TOKEN  (Pro/Max plan, from `claude setup-token`)
+# and install the Claude GitHub App: https://github.com/apps/claude
+# If neither secret exists, the job skips the review and passes.
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip drafts. Fork PRs are skipped by the action itself.
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      actions: read   # read PR Checks results
+      checks: read
+      id-token: write # Claude GitHub App authentication
+
+    steps:
+      - name: Check for Claude credentials
+        id: auth
+        env:
+          HAS_AUTH: ${{ secrets.ANTHROPIC_API_KEY != '' || secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: |
+          echo "ok=$HAS_AUTH" >> "$GITHUB_OUTPUT"
+          if [ "$HAS_AUTH" != "true" ]; then
+            echo "::notice::No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret. Claude review skipped."
+          fi
+
+      - name: Checkout
+        if: steps.auth.outputs.ok == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Claude review
+        if: steps.auth.outputs.ok == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          track_progress: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+            BASE BRANCH: ${{ github.event.pull_request.base.ref }}
+            HEAD SHA: ${{ github.event.pull_request.head.sha }}
+
+            The PR branch is checked out in the working directory.
+
+            Review this pull request. Use the "PR review checklist" section
+            of CLAUDE.md as your main guide, and also look for ordinary bugs
+            in the changed code. Read the full diff (`gh pr diff`) and the
+            files it touches before you comment.
+
+            Rules for your output:
+            - Write in short, simple sentences (ASD-STE100 style). Start with
+              the most important finding.
+            - Put one inline comment on each specific problem
+              (mcp__github_inline_comment__create_inline_comment, confirmed: true).
+            - Put a short summary in one top-level comment (`gh pr comment`).
+              Give each checklist item a status: OK, PROBLEM, or N/A.
+            - If you reviewed this PR before, read your earlier comments
+              (`gh pr view --comments`). Report only new problems and
+              problems that are now fixed. Do not repeat old findings.
+            - Report only real problems. Do not praise. Do not suggest
+              style changes unless they cause a bug.
+            - Do not change files, commit, or push.
+
+          claude_args: |
+            --allowedTools "Read,Glob,Grep,mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr checks:*),Bash(gh run list:*),Bash(gh run view:*),Bash(git log:*),Bash(git diff:*),Bash(git show:*)"

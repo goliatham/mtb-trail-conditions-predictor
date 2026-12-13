@@ -42,6 +42,10 @@ Workflows in `.github/workflows/`:
 - `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the three models, predicts, and commits the results.
 - `marginal-day-alert.yml`: after each prediction run, fails on purpose when today's score for a trail is 40% to 74%. The failure email from GitHub is the alert.
 
+- `pr-checks.yml`: on each pull request, checks that the models match `features.py`, trains small sample models, runs `predict.py`, and validates `predictions.json`.
+- `claude-review.yml`: on each pull request, Claude reviews the change against the PR review checklist in `CLAUDE.md` and posts comments. Needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret; without one it skips.
+- `claude.yml`: write `@claude` in a PR or issue comment to ask Claude a question or for a change. Same secrets.
+
 Worker endpoints: `POST /vote`, `GET /votes` (`?all=1` for all votes), `POST /retrained`, `GET /status`, `GET /debug`.
 
 ## Run locally
