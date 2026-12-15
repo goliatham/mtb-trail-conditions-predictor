@@ -62,6 +62,10 @@ def check_day(where, day):
             err(where, f"missing '{key}'")
     if not is_prob(day.get("score")):
         err(where, f"score must be in [0, 1], got {day.get('score')!r}")
+    sig = day.get("signals") or {}
+    for flag in ("soil_temp_defaulted", "air_temp_defaulted"):
+        if flag not in sig or not isinstance(sig[flag], bool):
+            err(where, f"signals.{flag} must be true or false, got {sig.get(flag)!r}")
     slots = day.get("slots")
     if not isinstance(slots, list) or len(slots) != SLOTS:
         err(where, f"slots must be a list of {SLOTS}, got {slots!r:.80}")
