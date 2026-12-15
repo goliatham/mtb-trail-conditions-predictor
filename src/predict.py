@@ -21,6 +21,7 @@ from features import (
     build_features,
     build_intraday_features,
 )
+from lake_level import refresh_lake_level
 from weather import get_forecast, get_historical_forecast
 
 INTRADAY_MODEL_PATH     = Path(__file__).parent.parent / "model" / "model_intraday.joblib"
@@ -702,9 +703,17 @@ def main():
             "recent_report": recent_report,
         }
 
+    # Alum Creek Lake level: display only, not a model input.
+    try:
+        lake = refresh_lake_level()
+    except Exception as e:
+        print(f"  Warning: lake level unavailable ({e})")
+        lake = None
+
     output = {
         "generated_at": datetime.utcnow().isoformat() + "Z",
         "trails": results,
+        "lake": lake,
     }
 
     with open(OUTPUT_PATH, "w") as f:

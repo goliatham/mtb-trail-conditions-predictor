@@ -78,6 +78,42 @@ def check_day(where, day):
             err(where, f"day score {day['score']} is not the mean of slot scores ({mean:.3f})")
 
 
+def is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def check_lake(lake):
+    """`lake` is required; null means the lake level was unavailable."""
+    if lake is None:
+        print("lake: null (unavailable)")
+        return
+    if not isinstance(lake, dict):
+        err("lake", f"must be an object or null, got {lake!r:.80}")
+        return
+    for key in ("elevation_ft", "vs_summer_pool_ft"):
+        if not is_num(lake.get(key)):
+            err("lake", f"{key} must be a number, got {lake.get(key)!r}")
+    for key in ("change_24h_ft", "change_7d_ft"):
+        if lake.get(key) is not None and not is_num(lake[key]):
+            err("lake", f"{key} must be null or a number, got {lake[key]!r}")
+    if lake.get("status") not in ("normal", "above_normal", "high"):
+        err("lake", f"bad status {lake.get('status')!r}")
+    if lake.get("trend") not in (None, "rising", "falling", "steady"):
+        err("lake", f"bad trend {lake.get('trend')!r}")
+    if not isinstance(lake.get("stale"), bool):
+        err("lake", "stale must be a bool")
+    levels = lake.get("levels") or {}
+    for key in ("winter_pool_ft", "summer_pool_ft", "flood_threat_ft"):
+        if not is_num(levels.get(key)):
+            err("lake", f"levels.{key} must be a number")
+    try:
+        datetime.fromisoformat(lake["observed_at"].replace("Z", "+00:00"))
+    except (KeyError, ValueError, AttributeError) as e:
+        err("lake", f"observed_at missing or not ISO 8601 ({e})")
+    if not errors:
+        print(f"lake: {lake.get('elevation_ft')} ft, {lake.get('status')}, {lake.get('trend')}")
+
+
 def main():
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT
     data = json.loads(path.read_text())
@@ -87,6 +123,11 @@ def main():
         print(f"generated_at {gen.isoformat()}")
     except (KeyError, ValueError, AttributeError) as e:
         err("root", f"generated_at missing or not ISO 8601 ({e})")
+
+    if "lake" not in data:
+        err("root", "missing 'lake' (use null when unavailable)")
+    else:
+        check_lake(data["lake"])
 
     trails = data.get("trails")
     if not isinstance(trails, dict) or set(trails) != set(TRAILS):
