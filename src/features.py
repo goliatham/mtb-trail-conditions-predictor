@@ -19,6 +19,27 @@ _LABEL_MAP = {0: -1.0, 1: 0.0, 2: 1.0}
 # scores (the IFS model is flat from 0-10 C). The old default, 10.0 C, scored higher.
 SOIL_TEMP_DEFAULT_C = 5.0
 
+# Used only when the forecast has no air temperature (None). Pessimistic on
+# purpose: cool enough for slow drying, but above freezing (no frozen-ground
+# case). The old defaults (20 / 10 C) were warm, and an exact 0.0 C reading
+# also fell back to them because the code used `or`.
+AIR_TEMP_MAX_DEFAULT_C = 8.0
+AIR_TEMP_MIN_DEFAULT_C = 2.0
+
+
+def _air_temps(forecast_day: dict) -> tuple[float, float, bool]:
+    """Return (temp_max_c, temp_min_c, defaulted). 0.0 C is a valid value."""
+    t_max = forecast_day.get("temp_max_c")
+    t_min = forecast_day.get("temp_min_c")
+    defaulted = t_max is None or t_min is None
+    if t_max is None and t_min is None:
+        t_max, t_min = AIR_TEMP_MAX_DEFAULT_C, AIR_TEMP_MIN_DEFAULT_C
+    elif t_max is None:
+        t_max = max(AIR_TEMP_MAX_DEFAULT_C, t_min)
+    elif t_min is None:
+        t_min = min(AIR_TEMP_MIN_DEFAULT_C, t_max)
+    return t_max, t_min, defaulted
+
 
 def build_features(history: list[dict], forecast_day: dict,
                    trail_id: int = 0, prior_report: dict = None) -> dict:
@@ -88,6 +109,7 @@ def build_features(history: list[dict], forecast_day: dict,
         prior_report_score = 0.0
 
     raw_prob = forecast_day.get("precip_prob_pct")
+    temp_max, temp_min, air_temp_defaulted = _air_temps(forecast_day)
     return {
         "precip_1d_mm":       precip_1d,
         "precip_3d_mm":       precip_3d,
@@ -105,8 +127,8 @@ def build_features(history: list[dict], forecast_day: dict,
         "soil_temp_0cm":      soil_temp_0cm,
         "soil_temp_6cm":      soil_temp_6cm,
         "soil_temp_18cm":     soil_temp_18cm,
-        "temp_max_c":         forecast_day["temp_max_c"] or 20.0,
-        "temp_min_c":         forecast_day["temp_min_c"] or 10.0,
+        "temp_max_c":         temp_max,
+        "temp_min_c":         temp_min,
         "days_since_rain":    days_since_rain,
         "consecutive_dry_days": consecutive_dry,
         "dry_surplus":        dry_surplus,
@@ -120,6 +142,8 @@ def build_features(history: list[dict], forecast_day: dict,
         "creek_peak_14d_ft":  creek_peak_14d,
         # Not a model input: True when any soil temp above fell back to the default.
         "soil_temp_defaulted": not (soil_t0_values and soil_t6_values and soil_t18_values),
+        # Not a model input: True when the forecast air temp max or min was missing.
+        "air_temp_defaulted": air_temp_defaulted,
     }
 
 
@@ -182,8 +206,8 @@ def build_intraday_features(history: list[dict], forecast_day: dict,
     # Temperature at slot hour from hourly; interpolate from daily min/max if absent
     temp_at_slot = next((r["temp_c"] for r in hourly if r.get("hour") == hour and r.get("temp_c") is not None), None)
     if temp_at_slot is None:
-        t_min = forecast_day.get("temp_min_c") or 10.0
-        t_max = forecast_day.get("temp_max_c") or 20.0
+        t_min = base["temp_min_c"]
+        t_max = base["temp_max_c"]
         # rough diurnal: min at 6am, max at 2pm
         frac = max(0.0, min(1.0, (hour - 6) / 8.0)) if hour <= 14 else max(0.0, 1.0 - (hour - 14) / 10.0)
         temp_at_slot = t_min + frac * (t_max - t_min)
