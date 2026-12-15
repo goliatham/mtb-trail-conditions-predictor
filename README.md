@@ -14,6 +14,7 @@ Cloudflare Worker (cron) ──dispatch──> GitHub Actions ──commit──
    - Weather: [Open-Meteo](https://open-meteo.com/) forecast, historical-forecast and archive APIs.
    - Labels: trail condition reports from MTBProject (`src/scraper.py`), plus rider votes stored in Cloudflare KV.
    - Creek level: USGS gauge 03228805 (Alum Creek), daily peak height.
+   - Lake level: Alum Creek Lake elevation from the USACE Huntington District CWMS Data API (`AlumCr-Lake.Elev.Inst.15Minutes.0.OBS`, `src/lake_level.py`). The site shows it in a card above the trails. It is **not** a model feature. `data/lake_level.json` keeps daily mean and max values from 2025-05-01 so that it can be tested as a feature later.
 2. **Features** (`src/features.py`): rain, snow and precipitation totals over 1 to 7 days, soil moisture and temperature, air temperature, dry-day counts, forecast precipitation, the last MTBProject report, creek peaks, and intraday values (hour, rain since midnight, hours since rain).
 3. **Models** (`src/train.py`): three scikit-learn `GradientBoostingClassifier` models with the same features but different weather sources:
 
@@ -68,7 +69,7 @@ If you change `src/features.py` or `src/train.py`, retrain all three models and 
 |---|---|
 | `src/` | Scraper, weather client, features, training and prediction |
 | `model/` | Trained model files |
-| `data/` | Weather caches, feature snapshots, scraped reports, votes, creek gauge |
+| `data/` | Weather caches, feature snapshots, scraped reports, votes, creek gauge, lake level |
 | `docs/` | GitHub Pages site and `predictions.json` |
 | `cloudflare/` | Vote and scheduler worker (`wrangler.toml`, `worker.js`) |
 | `config/trusted_users.txt` | MTBProject users whose reports get extra trust |
