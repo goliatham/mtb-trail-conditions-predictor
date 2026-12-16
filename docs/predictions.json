@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:58:19.923779Z",
+  "generated_at": "2026-12-16T12:56:02.666083Z",
   "trails": {
     "phase1": {
       "trail_name": "Alum Creek Phase 1",
@@ -17,7 +17,8 @@
             "sunrise": "07:47",
             "sunset": "17:07",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 0
           },
           "features": {
             "precip_1d_mm": 0.6,
@@ -36,8 +37,8 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 1.0,
-            "temp_min_c": -3.4667,
+            "temp_max_c": 0.9,
+            "temp_min_c": -3.3667,
             "days_since_rain": 1,
             "consecutive_dry_days": 1,
             "dry_surplus": -2,
@@ -93,8 +94,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.1,
@@ -107,7 +108,7 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 36.0,
-                "temp_at_slot_c": -2.9083
+                "temp_at_slot_c": -2.8333
               },
               "model_scores": {
                 "ifs": 0.981,
@@ -162,8 +163,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.1,
@@ -176,7 +177,7 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 40.0,
-                "temp_at_slot_c": -0.675
+                "temp_at_slot_c": -0.7
               },
               "model_scores": {
                 "ifs": 0.981,
@@ -231,8 +232,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.1,
@@ -245,7 +246,7 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 44.0,
-                "temp_at_slot_c": 0.5533
+                "temp_at_slot_c": 0.4733
               },
               "model_scores": {
                 "ifs": 0.979,
@@ -300,8 +301,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.1,
@@ -354,16 +355,17 @@
           "date": "2026-12-17",
           "day_name": "Tomorrow",
           "signal": "Soil 0.40",
-          "forecast_precip_mm": 0.5666666666666668,
+          "forecast_precip_mm": 1.0333333333333334,
           "signals": {
-            "forecast_precip_mm": 0.6,
+            "forecast_precip_mm": 1.0,
             "precip_2d_mm": 0.6,
             "soil_moisture": 0.397,
             "soil_moisture_deep": 0.397,
             "sunrise": "07:48",
             "sunset": "17:07",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 1
           },
           "features": {
             "precip_1d_mm": 0.1,
@@ -382,15 +384,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 4.0,
+            "temp_max_c": 4.2667,
             "temp_min_c": -3.1333,
             "days_since_rain": 2,
             "consecutive_dry_days": 2,
             "dry_surplus": -1,
-            "forecast_precip_mm": 0.5667,
+            "forecast_precip_mm": 1.0333,
             "prior_report_score": 0.0,
             "trail_id": 0,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 3.34,
             "creek_peak_14d_ft": 3.55
           },
@@ -401,12 +403,12 @@
               "rain_3d_to_7d_mm": 44.8
             },
             "nbm": {
-              "forecast_precip_mm": 0.8,
+              "forecast_precip_mm": 1.3,
               "precip_2d": 0.0,
               "rain_3d_to_7d_mm": 48.0
             },
             "ensemble": {
-              "forecast_precip_mm": 0.6,
+              "forecast_precip_mm": 1.0,
               "precip_2d": 0.7,
               "rain_3d_to_7d_mm": 41.2
             }
@@ -439,25 +441,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": -1,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 60.0,
-                "temp_at_slot_c": -2.2417
+                "temp_at_slot_c": -2.2083
               },
               "model_scores": {
-                "ifs": 0.98,
-                "nbm": 0.319,
+                "ifs": 0.981,
+                "nbm": 0.337,
                 "ensemble": 0.167
               },
               "model_precip": {
@@ -508,25 +510,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": -1,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
-                "precip_midnight_to_slot_mm": 0.02,
-                "precip_3h_before_slot_mm": 0.02,
+                "precip_midnight_to_slot_mm": 0.0,
+                "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 64.0,
-                "temp_at_slot_c": 1.325
+                "temp_at_slot_c": 1.4917
               },
               "model_scores": {
-                "ifs": 0.98,
-                "nbm": 0.391,
+                "ifs": 0.981,
+                "nbm": 0.411,
                 "ensemble": 0.245
               },
               "model_precip": {
@@ -558,7 +560,7 @@
                 0.755,
                 0.245
               ],
-              "precip_midnight_to_slot_mm": 0.1,
+              "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.1,
@@ -577,25 +579,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": -1,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
-                "precip_midnight_to_slot_mm": 0.0633,
-                "precip_3h_before_slot_mm": 0.0367,
+                "precip_midnight_to_slot_mm": 0.0333,
+                "precip_3h_before_slot_mm": 0.0333,
                 "hour": 15,
                 "hours_since_rain": 68.0,
-                "temp_at_slot_c": 3.2867
+                "temp_at_slot_c": 3.5267
               },
               "model_scores": {
-                "ifs": 0.967,
-                "nbm": 0.391,
+                "ifs": 0.968,
+                "nbm": 0.411,
                 "ensemble": 0.245
               },
               "model_precip": {
@@ -612,7 +614,7 @@
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
-                  "fcst": 0.1,
+                  "fcst": 0.0,
                   "precip_2d": 0.7,
                   "hours_since_rain": 68,
                   "rain_3d_to_7d_mm": 41.2
@@ -622,13 +624,13 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.08,
+              "score": 0.066,
               "proba": [
-                0.92,
-                0.08
+                0.934,
+                0.066
               ],
-              "precip_midnight_to_slot_mm": 0.4,
-              "precip_3h_before_slot_mm": 0.3,
+              "precip_midnight_to_slot_mm": 0.8,
+              "precip_3h_before_slot_mm": 0.7,
               "features": {
                 "precip_1d_mm": 0.1,
                 "precip_3d_mm": 37.6667,
@@ -646,26 +648,26 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": -1,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
-                "precip_midnight_to_slot_mm": 0.3567,
-                "precip_3h_before_slot_mm": 0.27,
+                "precip_midnight_to_slot_mm": 0.8,
+                "precip_3h_before_slot_mm": 0.7333,
                 "hour": 19,
                 "hours_since_rain": 72.0,
-                "temp_at_slot_c": 0.4333
+                "temp_at_slot_c": 0.5667
               },
               "model_scores": {
-                "ifs": 0.951,
-                "nbm": 0.175,
-                "ensemble": 0.08
+                "ifs": 0.953,
+                "nbm": 0.188,
+                "ensemble": 0.066
               },
               "model_precip": {
                 "ifs": {
@@ -675,13 +677,13 @@
                   "rain_3d_to_7d_mm": 44.8
                 },
                 "nbm": {
-                  "fcst": 0.3,
+                  "fcst": 0.6,
                   "precip_2d": 0.0,
                   "hours_since_rain": 72,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
-                  "fcst": 0.4,
+                  "fcst": 0.8,
                   "precip_2d": 0.7,
                   "hours_since_rain": 72,
                   "rain_3d_to_7d_mm": 41.2
@@ -689,17 +691,17 @@
               }
             }
           ],
-          "score": 0.184,
+          "score": 0.181,
           "model_scores": {
-            "ifs": 0.97,
-            "nbm": 0.319,
-            "ensemble": 0.184
+            "ifs": 0.971,
+            "nbm": 0.337,
+            "ensemble": 0.181
           }
         },
         {
           "date": "2026-12-18",
           "day_name": "Fri Dec 18",
-          "signal": "3 dry days",
+          "signal": "Soil 0.38",
           "forecast_precip_mm": 0.5666666666666668,
           "signals": {
             "forecast_precip_mm": 0.6,
@@ -709,15 +711,16 @@
             "sunrise": "07:48",
             "sunset": "17:07",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 2
           },
           "features": {
-            "precip_1d_mm": 0.5667,
-            "precip_3d_mm": 1.2667,
-            "precip_7d_mm": 42.8,
-            "rain_1d_mm": 0.5667,
-            "rain_2d_mm": 0.6667,
-            "rain_3d_mm": 0.8667,
+            "precip_1d_mm": 1.0333,
+            "precip_3d_mm": 1.7333,
+            "precip_7d_mm": 43.2667,
+            "rain_1d_mm": 1.0333,
+            "rain_2d_mm": 1.1333,
+            "rain_3d_mm": 1.3333,
             "rain_3d_to_7d_mm": 41.7333,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
@@ -728,15 +731,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 2.2333,
-            "temp_min_c": -1.4333,
+            "temp_max_c": 2.1,
+            "temp_min_c": -1.9333,
             "days_since_rain": 3,
-            "consecutive_dry_days": 3,
-            "dry_surplus": 0,
+            "consecutive_dry_days": 0,
+            "dry_surplus": -3,
             "forecast_precip_mm": 0.5667,
             "prior_report_score": 0.0,
             "trail_id": 0,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.53
           },
@@ -748,33 +751,33 @@
             },
             "nbm": {
               "forecast_precip_mm": 0.2,
-              "precip_2d": 0.8,
+              "precip_2d": 1.3,
               "rain_3d_to_7d_mm": 48.0
             },
             "ensemble": {
               "forecast_precip_mm": 0.6,
-              "precip_2d": 0.7,
-              "rain_3d_to_7d_mm": 41.7
+              "precip_2d": 1.1,
+              "rain_3d_to_7d_mm": 41.8
             }
           },
           "slots": [
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.073,
+              "score": 0.046,
               "proba": [
-                0.927,
-                0.073
+                0.954,
+                0.046
               ],
               "precip_midnight_to_slot_mm": 0.3,
               "precip_3h_before_slot_mm": 0.1,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -785,26 +788,26 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 0,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -3,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.3,
+                "precip_midnight_to_slot_mm": 0.28,
                 "precip_3h_before_slot_mm": 0.12,
                 "hour": 7,
                 "hours_since_rain": 84.0,
-                "temp_at_slot_c": -0.975
+                "temp_at_slot_c": -1.4292
               },
               "model_scores": {
-                "ifs": 0.951,
-                "nbm": 0.278,
-                "ensemble": 0.073
+                "ifs": 0.953,
+                "nbm": 0.234,
+                "ensemble": 0.046
               },
               "model_precip": {
                 "ifs": {
@@ -815,35 +818,35 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 84,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
                   "fcst": 0.3,
-                  "precip_2d": 0.7,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 84,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             },
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.078,
+              "score": 0.049,
               "proba": [
-                0.922,
-                0.078
+                0.951,
+                0.049
               ],
-              "precip_midnight_to_slot_mm": 0.4,
+              "precip_midnight_to_slot_mm": 0.3,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -854,26 +857,26 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 0,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -3,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.36,
+                "precip_midnight_to_slot_mm": 0.34,
                 "precip_3h_before_slot_mm": 0.02,
                 "hour": 11,
                 "hours_since_rain": 88.0,
-                "temp_at_slot_c": 0.8583
+                "temp_at_slot_c": 0.5875
               },
               "model_scores": {
-                "ifs": 0.951,
-                "nbm": 0.278,
-                "ensemble": 0.078
+                "ifs": 0.953,
+                "nbm": 0.234,
+                "ensemble": 0.049
               },
               "model_precip": {
                 "ifs": {
@@ -884,35 +887,35 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 88,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
-                  "fcst": 0.4,
-                  "precip_2d": 0.7,
+                  "fcst": 0.3,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 88,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             },
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.078,
+              "score": 0.049,
               "proba": [
-                0.922,
-                0.078
+                0.951,
+                0.049
               ],
               "precip_midnight_to_slot_mm": 0.4,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -923,26 +926,26 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 0,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -3,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.38,
+                "precip_midnight_to_slot_mm": 0.36,
                 "precip_3h_before_slot_mm": 0.0133,
                 "hour": 15,
                 "hours_since_rain": 92.0,
-                "temp_at_slot_c": 1.8667
+                "temp_at_slot_c": 1.6967
               },
               "model_scores": {
-                "ifs": 0.899,
-                "nbm": 0.278,
-                "ensemble": 0.078
+                "ifs": 0.904,
+                "nbm": 0.234,
+                "ensemble": 0.049
               },
               "model_precip": {
                 "ifs": {
@@ -953,35 +956,35 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 92,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
                   "fcst": 0.4,
-                  "precip_2d": 0.7,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 92,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             },
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.078,
+              "score": 0.049,
               "proba": [
-                0.922,
-                0.078
+                0.951,
+                0.049
               ],
               "precip_midnight_to_slot_mm": 0.4,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -992,26 +995,26 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 0,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -3,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.38,
+                "precip_midnight_to_slot_mm": 0.36,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 96.0,
-                "temp_at_slot_c": 0.4
+                "temp_at_slot_c": 0.0833
               },
               "model_scores": {
-                "ifs": 0.855,
-                "nbm": 0.278,
-                "ensemble": 0.078
+                "ifs": 0.863,
+                "nbm": 0.234,
+                "ensemble": 0.049
               },
               "model_precip": {
                 "ifs": {
@@ -1022,30 +1025,30 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 96,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
                   "fcst": 0.4,
-                  "precip_2d": 0.7,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 96,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             }
           ],
-          "score": 0.077,
+          "score": 0.048,
           "model_scores": {
-            "ifs": 0.914,
-            "nbm": 0.278,
-            "ensemble": 0.077
+            "ifs": 0.918,
+            "nbm": 0.234,
+            "ensemble": 0.048
           }
         },
         {
           "date": "2026-12-19",
           "day_name": "Sat Dec 19",
-          "signal": "4 dry days",
+          "signal": "Soil 0.38",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
@@ -1055,15 +1058,16 @@
             "sunrise": "07:49",
             "sunset": "17:08",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 3
           },
           "features": {
             "precip_1d_mm": 0.5667,
-            "precip_3d_mm": 1.2333,
-            "precip_7d_mm": 43.0,
+            "precip_3d_mm": 1.7,
+            "precip_7d_mm": 43.4667,
             "rain_1d_mm": 0.5667,
-            "rain_2d_mm": 1.1333,
-            "rain_3d_mm": 1.2333,
+            "rain_2d_mm": 1.6,
+            "rain_3d_mm": 1.7,
             "rain_3d_to_7d_mm": 41.4667,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
@@ -1074,15 +1078,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 2.7,
-            "temp_min_c": -2.9667,
+            "temp_max_c": 2.6,
+            "temp_min_c": -3.2667,
             "days_since_rain": 4,
-            "consecutive_dry_days": 4,
-            "dry_surplus": 1,
+            "consecutive_dry_days": 1,
+            "dry_surplus": -2,
             "forecast_precip_mm": 0.0,
             "prior_report_score": 0.0,
             "trail_id": 0,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.38
           },
@@ -1094,12 +1098,12 @@
             },
             "nbm": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 1.0,
+              "precip_2d": 1.5,
               "rain_3d_to_7d_mm": 47.7
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 1.1,
+              "precip_2d": 1.6,
               "rain_3d_to_7d_mm": 41.5
             }
           },
@@ -1116,11 +1120,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -1131,25 +1135,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 1,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 108.0,
-                "temp_at_slot_c": -2.2583
+                "temp_at_slot_c": -2.5333
               },
               "model_scores": {
-                "ifs": 0.851,
-                "nbm": 0.29,
+                "ifs": 0.858,
+                "nbm": 0.256,
                 "ensemble": 0.244
               },
               "model_precip": {
@@ -1161,13 +1165,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 108,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 108,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -1185,11 +1189,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -1200,25 +1204,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 1,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 112.0,
-                "temp_at_slot_c": 0.575
+                "temp_at_slot_c": 0.4
               },
               "model_scores": {
-                "ifs": 0.851,
-                "nbm": 0.359,
+                "ifs": 0.858,
+                "nbm": 0.32,
                 "ensemble": 0.425
               },
               "model_precip": {
@@ -1230,13 +1234,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 112,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 112,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -1254,11 +1258,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -1269,25 +1273,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 1,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 116.0,
-                "temp_at_slot_c": 2.1333
+                "temp_at_slot_c": 2.0133
               },
               "model_scores": {
-                "ifs": 0.816,
-                "nbm": 0.359,
+                "ifs": 0.825,
+                "nbm": 0.32,
                 "ensemble": 0.425
               },
               "model_precip": {
@@ -1299,13 +1303,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 116,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 116,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -1323,11 +1327,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -1338,25 +1342,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 1,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 120.0,
-                "temp_at_slot_c": -0.1333
+                "temp_at_slot_c": -0.3333
               },
               "model_scores": {
-                "ifs": 0.799,
-                "nbm": 0.359,
+                "ifs": 0.808,
+                "nbm": 0.32,
                 "ensemble": 0.425
               },
               "model_precip": {
@@ -1368,13 +1372,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 120,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 120,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -1383,15 +1387,15 @@
           ],
           "score": 0.38,
           "model_scores": {
-            "ifs": 0.829,
-            "nbm": 0.342,
+            "ifs": 0.837,
+            "nbm": 0.304,
             "ensemble": 0.38
           }
         },
         {
           "date": "2026-12-20",
           "day_name": "Sun Dec 20",
-          "signal": "5 dry days",
+          "signal": "Soil 0.37",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
@@ -1401,16 +1405,17 @@
             "sunrise": "07:50",
             "sunset": "17:08",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 4
           },
           "features": {
             "precip_1d_mm": 0.0,
-            "precip_3d_mm": 1.1333,
-            "precip_7d_mm": 43.0,
+            "precip_3d_mm": 1.6,
+            "precip_7d_mm": 43.4667,
             "rain_1d_mm": 0.0,
             "rain_2d_mm": 0.5667,
-            "rain_3d_mm": 1.1333,
-            "rain_3d_to_7d_mm": 42.0333,
+            "rain_3d_mm": 1.6,
+            "rain_3d_to_7d_mm": 42.5,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
@@ -1420,15 +1425,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 7.65,
-            "temp_min_c": -0.15,
+            "temp_max_c": 8.05,
+            "temp_min_c": 0.3,
             "days_since_rain": 5,
-            "consecutive_dry_days": 5,
-            "dry_surplus": 2,
+            "consecutive_dry_days": 2,
+            "dry_surplus": -1,
             "forecast_precip_mm": 0.0,
             "prior_report_score": 0.0,
             "trail_id": 0,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.38
           },
@@ -1441,12 +1446,12 @@
             "nbm": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.2,
-              "rain_3d_to_7d_mm": 48.5
+              "rain_3d_to_7d_mm": 49.0
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.6,
-              "rain_3d_to_7d_mm": 42.0
+              "rain_3d_to_7d_mm": 42.5
             }
           },
           "slots": [
@@ -1462,12 +1467,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -1477,24 +1482,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 2,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 132.0,
-                "temp_at_slot_c": 0.825
+                "temp_at_slot_c": 1.2688
               },
               "model_scores": {
-                "ifs": 0.938,
+                "ifs": 0.942,
                 "nbm": 0.365,
                 "ensemble": 0.567
               },
@@ -1509,13 +1514,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 132,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 132,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             },
@@ -1531,12 +1536,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -1546,24 +1551,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 2,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 136.0,
-                "temp_at_slot_c": 4.725
+                "temp_at_slot_c": 5.1438
               },
               "model_scores": {
-                "ifs": 0.938,
+                "ifs": 0.942,
                 "nbm": 0.365,
                 "ensemble": 0.581
               },
@@ -1578,13 +1583,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 136,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 136,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             },
@@ -1600,12 +1605,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -1615,24 +1620,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 2,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 140.0,
-                "temp_at_slot_c": 6.87
+                "temp_at_slot_c": 7.275
               },
               "model_scores": {
-                "ifs": 0.875,
+                "ifs": 0.881,
                 "nbm": 0.365,
                 "ensemble": 0.581
               },
@@ -1647,13 +1652,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 140,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 140,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             },
@@ -1669,12 +1674,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -1684,24 +1689,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 2,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 144.0,
-                "temp_at_slot_c": 3.75
+                "temp_at_slot_c": 4.175
               },
               "model_scores": {
-                "ifs": 0.773,
+                "ifs": 0.783,
                 "nbm": 0.365,
                 "ensemble": 0.581
               },
@@ -1716,20 +1721,20 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 144,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 144,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             }
           ],
           "score": 0.577,
           "model_scores": {
-            "ifs": 0.881,
+            "ifs": 0.887,
             "nbm": 0.365,
             "ensemble": 0.577
           }
@@ -1737,7 +1742,7 @@
         {
           "date": "2026-12-21",
           "day_name": "Mon Dec 21",
-          "signal": "6 dry days",
+          "signal": "3 dry days",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
@@ -1747,16 +1752,17 @@
             "sunrise": "07:50",
             "sunset": "17:09",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 5
           },
           "features": {
             "precip_1d_mm": 0.0,
             "precip_3d_mm": 0.5667,
-            "precip_7d_mm": 38.8,
+            "precip_7d_mm": 39.2667,
             "rain_1d_mm": 0.0,
             "rain_2d_mm": 0.0,
             "rain_3d_mm": 0.5667,
-            "rain_3d_to_7d_mm": 38.4,
+            "rain_3d_to_7d_mm": 38.8667,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
@@ -1766,15 +1772,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 9.55,
-            "temp_min_c": 0.65,
+            "temp_max_c": 9.0,
+            "temp_min_c": -0.15,
             "days_since_rain": 6,
-            "consecutive_dry_days": 6,
-            "dry_surplus": 3,
+            "consecutive_dry_days": 3,
+            "dry_surplus": 0,
             "forecast_precip_mm": 0.0,
             "prior_report_score": 0.0,
             "trail_id": 0,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.38
           },
@@ -1787,12 +1793,12 @@
             "nbm": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 44.0
+              "rain_3d_to_7d_mm": 44.5
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 38.4
+              "rain_3d_to_7d_mm": 38.9
             }
           },
           "slots": [
@@ -1809,11 +1815,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -1823,24 +1829,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 3,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 156.0,
-                "temp_at_slot_c": 1.7625
+                "temp_at_slot_c": 0.9938
               },
               "model_scores": {
-                "ifs": 0.972,
+                "ifs": 0.974,
                 "nbm": 0.426,
                 "ensemble": 0.567
               },
@@ -1855,13 +1861,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 156,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 156,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             },
@@ -1878,11 +1884,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -1892,24 +1898,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 3,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 160.0,
-                "temp_at_slot_c": 6.2125
+                "temp_at_slot_c": 5.5687
               },
               "model_scores": {
-                "ifs": 0.972,
+                "ifs": 0.974,
                 "nbm": 0.426,
                 "ensemble": 0.581
               },
@@ -1924,13 +1930,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 160,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 160,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             },
@@ -1947,11 +1953,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -1961,24 +1967,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 3,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 164.0,
-                "temp_at_slot_c": 8.66
+                "temp_at_slot_c": 8.085
               },
               "model_scores": {
-                "ifs": 0.972,
+                "ifs": 0.974,
                 "nbm": 0.426,
                 "ensemble": 0.581
               },
@@ -1993,13 +1999,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 164,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 164,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             },
@@ -2016,11 +2022,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -2030,24 +2036,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 3,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 168.0,
-                "temp_at_slot_c": 5.1
+                "temp_at_slot_c": 4.425
               },
               "model_scores": {
-                "ifs": 0.957,
+                "ifs": 0.959,
                 "nbm": 0.426,
                 "ensemble": 0.581
               },
@@ -2062,20 +2068,20 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 168,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 168,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             }
           ],
           "score": 0.577,
           "model_scores": {
-            "ifs": 0.968,
+            "ifs": 0.97,
             "nbm": 0.426,
             "ensemble": 0.577
           }
@@ -2083,8 +2089,8 @@
         {
           "date": "2026-12-22",
           "day_name": "Tue Dec 22",
-          "signal": "7 dry days",
-          "forecast_precip_mm": 0.3333333333333333,
+          "signal": "4 dry days",
+          "forecast_precip_mm": 0.3,
           "signals": {
             "forecast_precip_mm": 0.3,
             "precip_2d_mm": 1.4,
@@ -2093,16 +2099,17 @@
             "sunrise": "07:51",
             "sunset": "17:09",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 6
           },
           "features": {
             "precip_1d_mm": 0.0,
             "precip_3d_mm": 0.0,
-            "precip_7d_mm": 1.8333,
+            "precip_7d_mm": 2.3,
             "rain_1d_mm": 0.0,
             "rain_2d_mm": 0.0,
             "rain_3d_mm": 0.0,
-            "rain_3d_to_7d_mm": 1.4333,
+            "rain_3d_to_7d_mm": 1.9,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
@@ -2113,14 +2120,14 @@
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
             "temp_max_c": 13.35,
-            "temp_min_c": 4.7,
+            "temp_min_c": 4.1,
             "days_since_rain": 7,
-            "consecutive_dry_days": 7,
-            "dry_surplus": 4,
-            "forecast_precip_mm": 0.3333,
+            "consecutive_dry_days": 4,
+            "dry_surplus": 1,
+            "forecast_precip_mm": 0.3,
             "prior_report_score": 0.0,
             "trail_id": 0,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 1.57,
             "creek_peak_14d_ft": 3.38
           },
@@ -2133,12 +2140,12 @@
             "nbm": {
               "forecast_precip_mm": 1.0,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 1.0
+              "rain_3d_to_7d_mm": 1.5
             },
             "ensemble": {
               "forecast_precip_mm": 0.3,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 1.4
+              "rain_3d_to_7d_mm": 1.9
             }
           },
           "slots": [
@@ -2150,16 +2157,16 @@
                 0.309,
                 0.691
               ],
-              "precip_midnight_to_slot_mm": 0.0,
-              "precip_3h_before_slot_mm": 0.0,
+              "precip_midnight_to_slot_mm": -0.0,
+              "precip_3h_before_slot_mm": -0.0,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -2170,23 +2177,23 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 4,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 1,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.0,
-                "precip_3h_before_slot_mm": 0.0,
+                "precip_midnight_to_slot_mm": -0.0333,
+                "precip_3h_before_slot_mm": -0.02,
                 "hour": 7,
                 "hours_since_rain": 175.0,
-                "temp_at_slot_c": 5.7812
+                "temp_at_slot_c": 5.2562
               },
               "model_scores": {
-                "ifs": 0.786,
+                "ifs": 0.824,
                 "nbm": 0.277,
                 "ensemble": 0.691
               },
@@ -2201,13 +2208,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 175,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.0,
+                  "fcst": -0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 175,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             },
@@ -2219,16 +2226,16 @@
                 0.309,
                 0.691
               ],
-              "precip_midnight_to_slot_mm": 0.0,
+              "precip_midnight_to_slot_mm": -0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -2239,23 +2246,23 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 4,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 1,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.0,
+                "precip_midnight_to_slot_mm": -0.04,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 179.0,
-                "temp_at_slot_c": 10.1062
+                "temp_at_slot_c": 9.8812
               },
               "model_scores": {
-                "ifs": 0.786,
+                "ifs": 0.824,
                 "nbm": 0.277,
                 "ensemble": 0.691
               },
@@ -2270,13 +2277,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 179,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.0,
+                  "fcst": -0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 179,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             },
@@ -2288,16 +2295,16 @@
                 0.309,
                 0.691
               ],
-              "precip_midnight_to_slot_mm": 0.0,
+              "precip_midnight_to_slot_mm": -0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -2308,23 +2315,23 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 4,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 1,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.0333,
+                "precip_midnight_to_slot_mm": -0.0067,
                 "precip_3h_before_slot_mm": 0.0333,
                 "hour": 15,
                 "hours_since_rain": 183.0,
-                "temp_at_slot_c": 12.485
+                "temp_at_slot_c": 12.425
               },
               "model_scores": {
-                "ifs": 0.494,
+                "ifs": 0.554,
                 "nbm": 0.277,
                 "ensemble": 0.691
               },
@@ -2339,34 +2346,34 @@
                   "fcst": 0.1,
                   "precip_2d": 0.0,
                   "hours_since_rain": 183,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.0,
+                  "fcst": -0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 183,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             },
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.396,
+              "score": 0.733,
               "proba": [
-                0.604,
-                0.396
+                0.267,
+                0.733
               ],
-              "precip_midnight_to_slot_mm": 0.2,
+              "precip_midnight_to_slot_mm": 0.1,
               "precip_3h_before_slot_mm": 0.1,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -2377,25 +2384,25 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 4,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 1,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.1667,
+                "precip_midnight_to_slot_mm": 0.1267,
                 "precip_3h_before_slot_mm": 0.1,
                 "hour": 19,
                 "hours_since_rain": 187.0,
-                "temp_at_slot_c": 9.025
+                "temp_at_slot_c": 8.725
               },
               "model_scores": {
-                "ifs": 0.454,
+                "ifs": 0.514,
                 "nbm": 0.002,
-                "ensemble": 0.396
+                "ensemble": 0.733
               },
               "model_precip": {
                 "ifs": {
@@ -2408,22 +2415,22 @@
                   "fcst": 0.5,
                   "precip_2d": 0.0,
                   "hours_since_rain": 187,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.2,
+                  "fcst": 0.1,
                   "precip_2d": 0.0,
                   "hours_since_rain": 187,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             }
           ],
-          "score": 0.617,
+          "score": 0.702,
           "model_scores": {
-            "ifs": 0.63,
+            "ifs": 0.679,
             "nbm": 0.208,
-            "ensemble": 0.617
+            "ensemble": 0.702
           }
         }
       ],
@@ -2453,7 +2460,8 @@
             "sunrise": "07:47",
             "sunset": "17:07",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 0
           },
           "features": {
             "precip_1d_mm": 0.6,
@@ -2472,8 +2480,8 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 1.0,
-            "temp_min_c": -3.4667,
+            "temp_max_c": 0.9,
+            "temp_min_c": -3.3667,
             "days_since_rain": 1,
             "consecutive_dry_days": 1,
             "dry_surplus": -1,
@@ -2529,8 +2537,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.1,
@@ -2543,7 +2551,7 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 36.0,
-                "temp_at_slot_c": -2.9083
+                "temp_at_slot_c": -2.8333
               },
               "model_scores": {
                 "ifs": 0.981,
@@ -2598,8 +2606,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.1,
@@ -2612,7 +2620,7 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 40.0,
-                "temp_at_slot_c": -0.675
+                "temp_at_slot_c": -0.7
               },
               "model_scores": {
                 "ifs": 0.981,
@@ -2667,8 +2675,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.1,
@@ -2681,7 +2689,7 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 44.0,
-                "temp_at_slot_c": 0.5533
+                "temp_at_slot_c": 0.4733
               },
               "model_scores": {
                 "ifs": 0.979,
@@ -2736,8 +2744,8 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 1.0,
-                "temp_min_c": -3.4667,
+                "temp_max_c": 0.9,
+                "temp_min_c": -3.3667,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.1,
@@ -2790,16 +2798,17 @@
           "date": "2026-12-17",
           "day_name": "Tomorrow",
           "signal": "Soil 0.40",
-          "forecast_precip_mm": 0.5666666666666668,
+          "forecast_precip_mm": 1.0333333333333334,
           "signals": {
-            "forecast_precip_mm": 0.6,
+            "forecast_precip_mm": 1.0,
             "precip_2d_mm": 0.6,
             "soil_moisture": 0.397,
             "soil_moisture_deep": 0.397,
             "sunrise": "07:48",
             "sunset": "17:07",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 1
           },
           "features": {
             "precip_1d_mm": 0.1,
@@ -2818,15 +2827,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 4.0,
+            "temp_max_c": 4.2667,
             "temp_min_c": -3.1333,
             "days_since_rain": 2,
             "consecutive_dry_days": 2,
             "dry_surplus": 0,
-            "forecast_precip_mm": 0.5667,
+            "forecast_precip_mm": 1.0333,
             "prior_report_score": 0.0,
             "trail_id": 1,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 3.34,
             "creek_peak_14d_ft": 3.55
           },
@@ -2837,12 +2846,12 @@
               "rain_3d_to_7d_mm": 44.8
             },
             "nbm": {
-              "forecast_precip_mm": 0.8,
+              "forecast_precip_mm": 1.3,
               "precip_2d": 0.0,
               "rain_3d_to_7d_mm": 48.0
             },
             "ensemble": {
-              "forecast_precip_mm": 0.6,
+              "forecast_precip_mm": 1.0,
               "precip_2d": 0.7,
               "rain_3d_to_7d_mm": 41.2
             }
@@ -2875,25 +2884,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": 0,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 60.0,
-                "temp_at_slot_c": -2.2417
+                "temp_at_slot_c": -2.2083
               },
               "model_scores": {
-                "ifs": 0.98,
-                "nbm": 0.638,
+                "ifs": 0.981,
+                "nbm": 0.657,
                 "ensemble": 0.353
               },
               "model_precip": {
@@ -2944,25 +2953,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": 0,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
-                "precip_midnight_to_slot_mm": 0.02,
-                "precip_3h_before_slot_mm": 0.02,
+                "precip_midnight_to_slot_mm": 0.0,
+                "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 64.0,
-                "temp_at_slot_c": 1.325
+                "temp_at_slot_c": 1.4917
               },
               "model_scores": {
-                "ifs": 0.98,
-                "nbm": 0.707,
+                "ifs": 0.981,
+                "nbm": 0.724,
                 "ensemble": 0.469
               },
               "model_precip": {
@@ -2994,7 +3003,7 @@
                 0.531,
                 0.469
               ],
-              "precip_midnight_to_slot_mm": 0.1,
+              "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.1,
@@ -3013,25 +3022,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": 0,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
-                "precip_midnight_to_slot_mm": 0.0633,
-                "precip_3h_before_slot_mm": 0.0367,
+                "precip_midnight_to_slot_mm": 0.0333,
+                "precip_3h_before_slot_mm": 0.0333,
                 "hour": 15,
                 "hours_since_rain": 68.0,
-                "temp_at_slot_c": 3.2867
+                "temp_at_slot_c": 3.5267
               },
               "model_scores": {
-                "ifs": 0.967,
-                "nbm": 0.707,
+                "ifs": 0.968,
+                "nbm": 0.724,
                 "ensemble": 0.469
               },
               "model_precip": {
@@ -3048,7 +3057,7 @@
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
-                  "fcst": 0.1,
+                  "fcst": 0.0,
                   "precip_2d": 0.7,
                   "hours_since_rain": 68,
                   "rain_3d_to_7d_mm": 41.2
@@ -3058,13 +3067,13 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.192,
+              "score": 0.161,
               "proba": [
-                0.808,
-                0.192
+                0.839,
+                0.161
               ],
-              "precip_midnight_to_slot_mm": 0.4,
-              "precip_3h_before_slot_mm": 0.3,
+              "precip_midnight_to_slot_mm": 0.8,
+              "precip_3h_before_slot_mm": 0.7,
               "features": {
                 "precip_1d_mm": 0.1,
                 "precip_3d_mm": 37.6667,
@@ -3082,26 +3091,26 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 4.0,
+                "temp_max_c": 4.2667,
                 "temp_min_c": -3.1333,
                 "consecutive_dry_days": 2,
                 "dry_surplus": 0,
-                "forecast_precip_mm": 0.5667,
+                "forecast_precip_mm": 1.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 3.34,
                 "creek_peak_14d_ft": 3.55,
-                "precip_midnight_to_slot_mm": 0.3567,
-                "precip_3h_before_slot_mm": 0.27,
+                "precip_midnight_to_slot_mm": 0.8,
+                "precip_3h_before_slot_mm": 0.7333,
                 "hour": 19,
                 "hours_since_rain": 72.0,
-                "temp_at_slot_c": 0.4333
+                "temp_at_slot_c": 0.5667
               },
               "model_scores": {
-                "ifs": 0.951,
-                "nbm": 0.41,
-                "ensemble": 0.192
+                "ifs": 0.953,
+                "nbm": 0.43,
+                "ensemble": 0.161
               },
               "model_precip": {
                 "ifs": {
@@ -3111,13 +3120,13 @@
                   "rain_3d_to_7d_mm": 44.8
                 },
                 "nbm": {
-                  "fcst": 0.3,
+                  "fcst": 0.6,
                   "precip_2d": 0.0,
                   "hours_since_rain": 72,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
-                  "fcst": 0.4,
+                  "fcst": 0.8,
                   "precip_2d": 0.7,
                   "hours_since_rain": 72,
                   "rain_3d_to_7d_mm": 41.2
@@ -3125,17 +3134,17 @@
               }
             }
           ],
-          "score": 0.371,
+          "score": 0.363,
           "model_scores": {
-            "ifs": 0.97,
-            "nbm": 0.616,
-            "ensemble": 0.371
+            "ifs": 0.971,
+            "nbm": 0.634,
+            "ensemble": 0.363
           }
         },
         {
           "date": "2026-12-18",
           "day_name": "Fri Dec 18",
-          "signal": "3 dry days",
+          "signal": "Soil 0.38",
           "forecast_precip_mm": 0.5666666666666668,
           "signals": {
             "forecast_precip_mm": 0.6,
@@ -3145,15 +3154,16 @@
             "sunrise": "07:48",
             "sunset": "17:07",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 2
           },
           "features": {
-            "precip_1d_mm": 0.5667,
-            "precip_3d_mm": 1.2667,
-            "precip_7d_mm": 42.8,
-            "rain_1d_mm": 0.5667,
-            "rain_2d_mm": 0.6667,
-            "rain_3d_mm": 0.8667,
+            "precip_1d_mm": 1.0333,
+            "precip_3d_mm": 1.7333,
+            "precip_7d_mm": 43.2667,
+            "rain_1d_mm": 1.0333,
+            "rain_2d_mm": 1.1333,
+            "rain_3d_mm": 1.3333,
             "rain_3d_to_7d_mm": 41.7333,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
@@ -3164,15 +3174,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 2.2333,
-            "temp_min_c": -1.4333,
+            "temp_max_c": 2.1,
+            "temp_min_c": -1.9333,
             "days_since_rain": 3,
-            "consecutive_dry_days": 3,
-            "dry_surplus": 1,
+            "consecutive_dry_days": 0,
+            "dry_surplus": -2,
             "forecast_precip_mm": 0.5667,
             "prior_report_score": 0.0,
             "trail_id": 1,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.53
           },
@@ -3184,13 +3194,13 @@
             },
             "nbm": {
               "forecast_precip_mm": 0.2,
-              "precip_2d": 0.8,
+              "precip_2d": 1.3,
               "rain_3d_to_7d_mm": 48.0
             },
             "ensemble": {
               "forecast_precip_mm": 0.6,
-              "precip_2d": 0.7,
-              "rain_3d_to_7d_mm": 41.7
+              "precip_2d": 1.1,
+              "rain_3d_to_7d_mm": 41.8
             }
           },
           "slots": [
@@ -3205,12 +3215,12 @@
               "precip_midnight_to_slot_mm": 0.3,
               "precip_3h_before_slot_mm": 0.1,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3221,25 +3231,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 1,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.3,
+                "precip_midnight_to_slot_mm": 0.28,
                 "precip_3h_before_slot_mm": 0.12,
                 "hour": 7,
                 "hours_since_rain": 84.0,
-                "temp_at_slot_c": -0.975
+                "temp_at_slot_c": -1.4292
               },
               "model_scores": {
-                "ifs": 0.951,
-                "nbm": 0.498,
+                "ifs": 0.953,
+                "nbm": 0.456,
                 "ensemble": 0.177
               },
               "model_precip": {
@@ -3251,15 +3261,15 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 84,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
                   "fcst": 0.3,
-                  "precip_2d": 0.7,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 84,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             },
@@ -3271,15 +3281,15 @@
                 0.813,
                 0.187
               ],
-              "precip_midnight_to_slot_mm": 0.4,
+              "precip_midnight_to_slot_mm": 0.3,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3290,25 +3300,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 1,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.36,
+                "precip_midnight_to_slot_mm": 0.34,
                 "precip_3h_before_slot_mm": 0.02,
                 "hour": 11,
                 "hours_since_rain": 88.0,
-                "temp_at_slot_c": 0.8583
+                "temp_at_slot_c": 0.5875
               },
               "model_scores": {
-                "ifs": 0.951,
-                "nbm": 0.498,
+                "ifs": 0.953,
+                "nbm": 0.456,
                 "ensemble": 0.187
               },
               "model_precip": {
@@ -3320,15 +3330,15 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 88,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
-                  "fcst": 0.4,
-                  "precip_2d": 0.7,
+                  "fcst": 0.3,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 88,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             },
@@ -3343,12 +3353,12 @@
               "precip_midnight_to_slot_mm": 0.4,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3359,25 +3369,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 1,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.38,
+                "precip_midnight_to_slot_mm": 0.36,
                 "precip_3h_before_slot_mm": 0.0133,
                 "hour": 15,
                 "hours_since_rain": 92.0,
-                "temp_at_slot_c": 1.8667
+                "temp_at_slot_c": 1.6967
               },
               "model_scores": {
-                "ifs": 0.899,
-                "nbm": 0.498,
+                "ifs": 0.904,
+                "nbm": 0.456,
                 "ensemble": 0.187
               },
               "model_precip": {
@@ -3389,15 +3399,15 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 92,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
                   "fcst": 0.4,
-                  "precip_2d": 0.7,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 92,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             },
@@ -3412,12 +3422,12 @@
               "precip_midnight_to_slot_mm": 0.4,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2667,
-                "precip_7d_mm": 42.8,
-                "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 0.6667,
-                "rain_3d_mm": 0.8667,
+                "precip_1d_mm": 1.0333,
+                "precip_3d_mm": 1.7333,
+                "precip_7d_mm": 43.2667,
+                "rain_1d_mm": 1.0333,
+                "rain_2d_mm": 1.1333,
+                "rain_3d_mm": 1.3333,
                 "rain_3d_to_7d_mm": 41.7333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3428,25 +3438,25 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.2333,
-                "temp_min_c": -1.4333,
-                "consecutive_dry_days": 3,
-                "dry_surplus": 1,
+                "temp_max_c": 2.1,
+                "temp_min_c": -1.9333,
+                "consecutive_dry_days": 0,
+                "dry_surplus": -2,
                 "forecast_precip_mm": 0.5667,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.53,
-                "precip_midnight_to_slot_mm": 0.38,
+                "precip_midnight_to_slot_mm": 0.36,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 96.0,
-                "temp_at_slot_c": 0.4
+                "temp_at_slot_c": 0.0833
               },
               "model_scores": {
-                "ifs": 0.855,
-                "nbm": 0.498,
+                "ifs": 0.863,
+                "nbm": 0.456,
                 "ensemble": 0.187
               },
               "model_precip": {
@@ -3458,30 +3468,30 @@
                 },
                 "nbm": {
                   "fcst": 0.2,
-                  "precip_2d": 0.8,
+                  "precip_2d": 1.3,
                   "hours_since_rain": 96,
                   "rain_3d_to_7d_mm": 48.0
                 },
                 "ensemble": {
                   "fcst": 0.4,
-                  "precip_2d": 0.7,
+                  "precip_2d": 1.1,
                   "hours_since_rain": 96,
-                  "rain_3d_to_7d_mm": 41.7
+                  "rain_3d_to_7d_mm": 41.8
                 }
               }
             }
           ],
           "score": 0.184,
           "model_scores": {
-            "ifs": 0.914,
-            "nbm": 0.498,
+            "ifs": 0.918,
+            "nbm": 0.456,
             "ensemble": 0.184
           }
         },
         {
           "date": "2026-12-19",
           "day_name": "Sat Dec 19",
-          "signal": "4 dry days",
+          "signal": "Soil 0.38",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
@@ -3491,15 +3501,16 @@
             "sunrise": "07:49",
             "sunset": "17:08",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 3
           },
           "features": {
             "precip_1d_mm": 0.5667,
-            "precip_3d_mm": 1.2333,
-            "precip_7d_mm": 43.0,
+            "precip_3d_mm": 1.7,
+            "precip_7d_mm": 43.4667,
             "rain_1d_mm": 0.5667,
-            "rain_2d_mm": 1.1333,
-            "rain_3d_mm": 1.2333,
+            "rain_2d_mm": 1.6,
+            "rain_3d_mm": 1.7,
             "rain_3d_to_7d_mm": 41.4667,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
@@ -3510,15 +3521,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 2.7,
-            "temp_min_c": -2.9667,
+            "temp_max_c": 2.6,
+            "temp_min_c": -3.2667,
             "days_since_rain": 4,
-            "consecutive_dry_days": 4,
-            "dry_surplus": 2,
+            "consecutive_dry_days": 1,
+            "dry_surplus": -1,
             "forecast_precip_mm": 0.0,
             "prior_report_score": 0.0,
             "trail_id": 1,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.38
           },
@@ -3530,12 +3541,12 @@
             },
             "nbm": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 1.0,
+              "precip_2d": 1.5,
               "rain_3d_to_7d_mm": 47.7
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 1.1,
+              "precip_2d": 1.6,
               "rain_3d_to_7d_mm": 41.5
             }
           },
@@ -3552,11 +3563,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3567,24 +3578,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 2,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 108.0,
-                "temp_at_slot_c": -2.2583
+                "temp_at_slot_c": -2.5333
               },
               "model_scores": {
-                "ifs": 0.928,
+                "ifs": 0.932,
                 "nbm": 0.605,
                 "ensemble": 0.518
               },
@@ -3597,13 +3608,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 108,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 108,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -3621,11 +3632,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3636,24 +3647,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 2,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 112.0,
-                "temp_at_slot_c": 0.575
+                "temp_at_slot_c": 0.4
               },
               "model_scores": {
-                "ifs": 0.928,
+                "ifs": 0.932,
                 "nbm": 0.678,
                 "ensemble": 0.712
               },
@@ -3666,13 +3677,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 112,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 112,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -3690,11 +3701,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3705,24 +3716,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 2,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 116.0,
-                "temp_at_slot_c": 2.1333
+                "temp_at_slot_c": 2.0133
               },
               "model_scores": {
-                "ifs": 0.909,
+                "ifs": 0.914,
                 "nbm": 0.678,
                 "ensemble": 0.712
               },
@@ -3735,13 +3746,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 116,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 116,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -3759,11 +3770,11 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.5667,
-                "precip_3d_mm": 1.2333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.7,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.5667,
-                "rain_2d_mm": 1.1333,
-                "rain_3d_mm": 1.2333,
+                "rain_2d_mm": 1.6,
+                "rain_3d_mm": 1.7,
                 "rain_3d_to_7d_mm": 41.4667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
@@ -3774,24 +3785,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 2.7,
-                "temp_min_c": -2.9667,
-                "consecutive_dry_days": 4,
-                "dry_surplus": 2,
+                "temp_max_c": 2.6,
+                "temp_min_c": -3.2667,
+                "consecutive_dry_days": 1,
+                "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 120.0,
-                "temp_at_slot_c": -0.1333
+                "temp_at_slot_c": -0.3333
               },
               "model_scores": {
-                "ifs": 0.867,
+                "ifs": 0.874,
                 "nbm": 0.678,
                 "ensemble": 0.712
               },
@@ -3804,13 +3815,13 @@
                 },
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 1.0,
+                  "precip_2d": 1.5,
                   "hours_since_rain": 120,
                   "rain_3d_to_7d_mm": 47.7
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 1.1,
+                  "precip_2d": 1.6,
                   "hours_since_rain": 120,
                   "rain_3d_to_7d_mm": 41.5
                 }
@@ -3819,7 +3830,7 @@
           ],
           "score": 0.663,
           "model_scores": {
-            "ifs": 0.908,
+            "ifs": 0.913,
             "nbm": 0.66,
             "ensemble": 0.663
           }
@@ -3827,7 +3838,7 @@
         {
           "date": "2026-12-20",
           "day_name": "Sun Dec 20",
-          "signal": "5 dry days",
+          "signal": "Soil 0.37",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
@@ -3837,16 +3848,17 @@
             "sunrise": "07:50",
             "sunset": "17:08",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 4
           },
           "features": {
             "precip_1d_mm": 0.0,
-            "precip_3d_mm": 1.1333,
-            "precip_7d_mm": 43.0,
+            "precip_3d_mm": 1.6,
+            "precip_7d_mm": 43.4667,
             "rain_1d_mm": 0.0,
             "rain_2d_mm": 0.5667,
-            "rain_3d_mm": 1.1333,
-            "rain_3d_to_7d_mm": 42.0333,
+            "rain_3d_mm": 1.6,
+            "rain_3d_to_7d_mm": 42.5,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
@@ -3856,15 +3868,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 7.65,
-            "temp_min_c": -0.15,
+            "temp_max_c": 8.05,
+            "temp_min_c": 0.3,
             "days_since_rain": 5,
-            "consecutive_dry_days": 5,
-            "dry_surplus": 3,
+            "consecutive_dry_days": 2,
+            "dry_surplus": 0,
             "forecast_precip_mm": 0.0,
             "prior_report_score": 0.0,
             "trail_id": 1,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.38
           },
@@ -3877,12 +3889,12 @@
             "nbm": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.2,
-              "rain_3d_to_7d_mm": 48.5
+              "rain_3d_to_7d_mm": 49.0
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.6,
-              "rain_3d_to_7d_mm": 42.0
+              "rain_3d_to_7d_mm": 42.5
             }
           },
           "slots": [
@@ -3898,12 +3910,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -3913,24 +3925,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 3,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 132.0,
-                "temp_at_slot_c": 0.825
+                "temp_at_slot_c": 1.2688
               },
               "model_scores": {
-                "ifs": 0.938,
+                "ifs": 0.942,
                 "nbm": 0.597,
                 "ensemble": 0.781
               },
@@ -3945,13 +3957,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 132,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 132,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             },
@@ -3967,12 +3979,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -3982,24 +3994,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 3,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 136.0,
-                "temp_at_slot_c": 4.725
+                "temp_at_slot_c": 5.1438
               },
               "model_scores": {
-                "ifs": 0.938,
+                "ifs": 0.942,
                 "nbm": 0.597,
                 "ensemble": 0.791
               },
@@ -4014,13 +4026,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 136,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 136,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             },
@@ -4036,12 +4048,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4051,24 +4063,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 3,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 140.0,
-                "temp_at_slot_c": 6.87
+                "temp_at_slot_c": 7.275
               },
               "model_scores": {
-                "ifs": 0.875,
+                "ifs": 0.881,
                 "nbm": 0.597,
                 "ensemble": 0.791
               },
@@ -4083,13 +4095,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 140,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 140,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             },
@@ -4105,12 +4117,12 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 1.1333,
-                "precip_7d_mm": 43.0,
+                "precip_3d_mm": 1.6,
+                "precip_7d_mm": 43.4667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.5667,
-                "rain_3d_mm": 1.1333,
-                "rain_3d_to_7d_mm": 42.0333,
+                "rain_3d_mm": 1.6,
+                "rain_3d_to_7d_mm": 42.5,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4120,24 +4132,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 7.65,
-                "temp_min_c": -0.15,
-                "consecutive_dry_days": 5,
-                "dry_surplus": 3,
+                "temp_max_c": 8.05,
+                "temp_min_c": 0.3,
+                "consecutive_dry_days": 2,
+                "dry_surplus": 0,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 144.0,
-                "temp_at_slot_c": 3.75
+                "temp_at_slot_c": 4.175
               },
               "model_scores": {
-                "ifs": 0.773,
+                "ifs": 0.783,
                 "nbm": 0.597,
                 "ensemble": 0.791
               },
@@ -4152,20 +4164,20 @@
                   "fcst": 0.0,
                   "precip_2d": 0.2,
                   "hours_since_rain": 144,
-                  "rain_3d_to_7d_mm": 48.5
+                  "rain_3d_to_7d_mm": 49.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.6,
                   "hours_since_rain": 144,
-                  "rain_3d_to_7d_mm": 42.0
+                  "rain_3d_to_7d_mm": 42.5
                 }
               }
             }
           ],
           "score": 0.788,
           "model_scores": {
-            "ifs": 0.881,
+            "ifs": 0.887,
             "nbm": 0.597,
             "ensemble": 0.788
           }
@@ -4173,7 +4185,7 @@
         {
           "date": "2026-12-21",
           "day_name": "Mon Dec 21",
-          "signal": "6 dry days",
+          "signal": "3 dry days",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
@@ -4183,16 +4195,17 @@
             "sunrise": "07:50",
             "sunset": "17:09",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 5
           },
           "features": {
             "precip_1d_mm": 0.0,
             "precip_3d_mm": 0.5667,
-            "precip_7d_mm": 38.8,
+            "precip_7d_mm": 39.2667,
             "rain_1d_mm": 0.0,
             "rain_2d_mm": 0.0,
             "rain_3d_mm": 0.5667,
-            "rain_3d_to_7d_mm": 38.4,
+            "rain_3d_to_7d_mm": 38.8667,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
@@ -4202,15 +4215,15 @@
             "soil_temp_0cm": 3.4,
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
-            "temp_max_c": 9.55,
-            "temp_min_c": 0.65,
+            "temp_max_c": 9.0,
+            "temp_min_c": -0.15,
             "days_since_rain": 6,
-            "consecutive_dry_days": 6,
-            "dry_surplus": 4,
+            "consecutive_dry_days": 3,
+            "dry_surplus": 1,
             "forecast_precip_mm": 0.0,
             "prior_report_score": 0.0,
             "trail_id": 1,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 2.83,
             "creek_peak_14d_ft": 3.38
           },
@@ -4223,12 +4236,12 @@
             "nbm": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 44.0
+              "rain_3d_to_7d_mm": 44.5
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 38.4
+              "rain_3d_to_7d_mm": 38.9
             }
           },
           "slots": [
@@ -4245,11 +4258,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4259,24 +4272,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 4,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 156.0,
-                "temp_at_slot_c": 1.7625
+                "temp_at_slot_c": 0.9938
               },
               "model_scores": {
-                "ifs": 0.975,
+                "ifs": 0.977,
                 "nbm": 0.656,
                 "ensemble": 0.781
               },
@@ -4291,13 +4304,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 156,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 156,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             },
@@ -4314,11 +4327,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4328,24 +4341,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 4,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 160.0,
-                "temp_at_slot_c": 6.2125
+                "temp_at_slot_c": 5.5687
               },
               "model_scores": {
-                "ifs": 0.975,
+                "ifs": 0.977,
                 "nbm": 0.656,
                 "ensemble": 0.791
               },
@@ -4360,13 +4373,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 160,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 160,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             },
@@ -4383,11 +4396,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4397,24 +4410,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 4,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 164.0,
-                "temp_at_slot_c": 8.66
+                "temp_at_slot_c": 8.085
               },
               "model_scores": {
-                "ifs": 0.975,
+                "ifs": 0.977,
                 "nbm": 0.656,
                 "ensemble": 0.791
               },
@@ -4429,13 +4442,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 164,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 164,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             },
@@ -4452,11 +4465,11 @@
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.5667,
-                "precip_7d_mm": 38.8,
+                "precip_7d_mm": 39.2667,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.5667,
-                "rain_3d_to_7d_mm": 38.4,
+                "rain_3d_to_7d_mm": 38.8667,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4466,24 +4479,24 @@
                 "soil_temp_0cm": 3.4,
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
-                "temp_max_c": 9.55,
-                "temp_min_c": 0.65,
-                "consecutive_dry_days": 6,
-                "dry_surplus": 4,
+                "temp_max_c": 9.0,
+                "temp_min_c": -0.15,
+                "consecutive_dry_days": 3,
+                "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 2.83,
                 "creek_peak_14d_ft": 3.38,
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 168.0,
-                "temp_at_slot_c": 5.1
+                "temp_at_slot_c": 4.425
               },
               "model_scores": {
-                "ifs": 0.962,
+                "ifs": 0.964,
                 "nbm": 0.656,
                 "ensemble": 0.791
               },
@@ -4498,20 +4511,20 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 168,
-                  "rain_3d_to_7d_mm": 44.0
+                  "rain_3d_to_7d_mm": 44.5
                 },
                 "ensemble": {
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 168,
-                  "rain_3d_to_7d_mm": 38.4
+                  "rain_3d_to_7d_mm": 38.9
                 }
               }
             }
           ],
           "score": 0.788,
           "model_scores": {
-            "ifs": 0.972,
+            "ifs": 0.974,
             "nbm": 0.656,
             "ensemble": 0.788
           }
@@ -4519,8 +4532,8 @@
         {
           "date": "2026-12-22",
           "day_name": "Tue Dec 22",
-          "signal": "7 dry days",
-          "forecast_precip_mm": 0.3333333333333333,
+          "signal": "4 dry days",
+          "forecast_precip_mm": 0.3,
           "signals": {
             "forecast_precip_mm": 0.3,
             "precip_2d_mm": 1.4,
@@ -4529,16 +4542,17 @@
             "sunrise": "07:51",
             "sunset": "17:09",
             "soil_temp_defaulted": false,
-            "air_temp_defaulted": false
+            "air_temp_defaulted": false,
+            "creek_carried_forward_days": 6
           },
           "features": {
             "precip_1d_mm": 0.0,
             "precip_3d_mm": 0.0,
-            "precip_7d_mm": 1.8333,
+            "precip_7d_mm": 2.3,
             "rain_1d_mm": 0.0,
             "rain_2d_mm": 0.0,
             "rain_3d_mm": 0.0,
-            "rain_3d_to_7d_mm": 1.4333,
+            "rain_3d_to_7d_mm": 1.9,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
@@ -4549,14 +4563,14 @@
             "soil_temp_6cm": 5.4,
             "soil_temp_18cm": 7.0,
             "temp_max_c": 13.35,
-            "temp_min_c": 4.7,
+            "temp_min_c": 4.1,
             "days_since_rain": 7,
-            "consecutive_dry_days": 7,
-            "dry_surplus": 5,
-            "forecast_precip_mm": 0.3333,
+            "consecutive_dry_days": 4,
+            "dry_surplus": 2,
+            "forecast_precip_mm": 0.3,
             "prior_report_score": 0.0,
             "trail_id": 1,
-            "creek_peak_1d_ft": 0.0,
+            "creek_peak_1d_ft": 1.57,
             "creek_peak_7d_ft": 1.57,
             "creek_peak_14d_ft": 3.38
           },
@@ -4569,12 +4583,12 @@
             "nbm": {
               "forecast_precip_mm": 1.0,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 1.0
+              "rain_3d_to_7d_mm": 1.5
             },
             "ensemble": {
               "forecast_precip_mm": 0.3,
               "precip_2d": 0.0,
-              "rain_3d_to_7d_mm": 1.4
+              "rain_3d_to_7d_mm": 1.9
             }
           },
           "slots": [
@@ -4586,16 +4600,16 @@
                 0.141,
                 0.859
               ],
-              "precip_midnight_to_slot_mm": 0.0,
-              "precip_3h_before_slot_mm": 0.0,
+              "precip_midnight_to_slot_mm": -0.0,
+              "precip_3h_before_slot_mm": -0.0,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4606,23 +4620,23 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 5,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 2,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.0,
-                "precip_3h_before_slot_mm": 0.0,
+                "precip_midnight_to_slot_mm": -0.0333,
+                "precip_3h_before_slot_mm": -0.02,
                 "hour": 7,
                 "hours_since_rain": 175.0,
-                "temp_at_slot_c": 5.7812
+                "temp_at_slot_c": 5.2562
               },
               "model_scores": {
-                "ifs": 0.786,
+                "ifs": 0.824,
                 "nbm": 0.497,
                 "ensemble": 0.859
               },
@@ -4637,13 +4651,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 175,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.0,
+                  "fcst": -0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 175,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             },
@@ -4655,16 +4669,16 @@
                 0.141,
                 0.859
               ],
-              "precip_midnight_to_slot_mm": 0.0,
+              "precip_midnight_to_slot_mm": -0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4675,23 +4689,23 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 5,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 2,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.0,
+                "precip_midnight_to_slot_mm": -0.04,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 179.0,
-                "temp_at_slot_c": 10.1062
+                "temp_at_slot_c": 9.8812
               },
               "model_scores": {
-                "ifs": 0.786,
+                "ifs": 0.824,
                 "nbm": 0.497,
                 "ensemble": 0.859
               },
@@ -4706,13 +4720,13 @@
                   "fcst": 0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 179,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.0,
+                  "fcst": -0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 179,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             },
@@ -4724,16 +4738,16 @@
                 0.141,
                 0.859
               ],
-              "precip_midnight_to_slot_mm": 0.0,
+              "precip_midnight_to_slot_mm": -0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4744,23 +4758,23 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 5,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 2,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.0333,
+                "precip_midnight_to_slot_mm": -0.0067,
                 "precip_3h_before_slot_mm": 0.0333,
                 "hour": 15,
                 "hours_since_rain": 183.0,
-                "temp_at_slot_c": 12.485
+                "temp_at_slot_c": 12.425
               },
               "model_scores": {
-                "ifs": 0.494,
+                "ifs": 0.554,
                 "nbm": 0.497,
                 "ensemble": 0.859
               },
@@ -4775,34 +4789,34 @@
                   "fcst": 0.1,
                   "precip_2d": 0.0,
                   "hours_since_rain": 183,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.0,
+                  "fcst": -0.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 183,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             },
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.641,
+              "score": 0.882,
               "proba": [
-                0.359,
-                0.641
+                0.118,
+                0.882
               ],
-              "precip_midnight_to_slot_mm": 0.2,
+              "precip_midnight_to_slot_mm": 0.1,
               "precip_3h_before_slot_mm": 0.1,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
-                "precip_7d_mm": 1.8333,
+                "precip_7d_mm": 2.3,
                 "rain_1d_mm": 0.0,
                 "rain_2d_mm": 0.0,
                 "rain_3d_mm": 0.0,
-                "rain_3d_to_7d_mm": 1.4333,
+                "rain_3d_to_7d_mm": 1.9,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
@@ -4813,25 +4827,25 @@
                 "soil_temp_6cm": 5.4,
                 "soil_temp_18cm": 7.0,
                 "temp_max_c": 13.35,
-                "temp_min_c": 4.7,
-                "consecutive_dry_days": 7,
-                "dry_surplus": 5,
-                "forecast_precip_mm": 0.3333,
+                "temp_min_c": 4.1,
+                "consecutive_dry_days": 4,
+                "dry_surplus": 2,
+                "forecast_precip_mm": 0.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
-                "creek_peak_1d_ft": 0.0,
+                "creek_peak_1d_ft": 1.57,
                 "creek_peak_7d_ft": 1.57,
                 "creek_peak_14d_ft": 3.38,
-                "precip_midnight_to_slot_mm": 0.1667,
+                "precip_midnight_to_slot_mm": 0.1267,
                 "precip_3h_before_slot_mm": 0.1,
                 "hour": 19,
                 "hours_since_rain": 187.0,
-                "temp_at_slot_c": 9.025
+                "temp_at_slot_c": 8.725
               },
               "model_scores": {
-                "ifs": 0.454,
+                "ifs": 0.514,
                 "nbm": 0.005,
-                "ensemble": 0.641
+                "ensemble": 0.882
               },
               "model_precip": {
                 "ifs": {
@@ -4844,22 +4858,22 @@
                   "fcst": 0.5,
                   "precip_2d": 0.0,
                   "hours_since_rain": 187,
-                  "rain_3d_to_7d_mm": 1.0
+                  "rain_3d_to_7d_mm": 1.5
                 },
                 "ensemble": {
-                  "fcst": 0.2,
+                  "fcst": 0.1,
                   "precip_2d": 0.0,
                   "hours_since_rain": 187,
-                  "rain_3d_to_7d_mm": 1.4
+                  "rain_3d_to_7d_mm": 1.9
                 }
               }
             }
           ],
-          "score": 0.804,
+          "score": 0.865,
           "model_scores": {
-            "ifs": 0.63,
+            "ifs": 0.679,
             "nbm": 0.374,
-            "ensemble": 0.804
+            "ensemble": 0.865
           }
         }
       ],
@@ -4873,81 +4887,5 @@
         "comment": "4 days ago: Some Mud, Fallen Trees - A few puddles and slick spots; about six-inches of flowing water at the creek crossing; downed tree at head height just after the early climb with the wooden feature in the middle."
       }
     }
-  },
-  "lake": {
-    "name": "Alum Creek Lake",
-    "elevation_ft": 887.47,
-    "observed_at": "2026-12-16T07:45:00Z",
-    "stale": false,
-    "change_24h_ft": 0.48,
-    "change_7d_ft": 1.68,
-    "trend": "rising",
-    "vs_summer_pool_ft": -0.53,
-    "status": "normal",
-    "levels": {
-      "winter_pool_ft": 885.0,
-      "summer_pool_ft": 888.0,
-      "flood_threat_ft": 892.0,
-      "record_ft": 898.9
-    },
-    "daily_mean_14d": [
-      {
-        "date": "2026-12-02",
-        "ft": 885.84
-      },
-      {
-        "date": "2026-12-03",
-        "ft": 885.55
-      },
-      {
-        "date": "2026-12-04",
-        "ft": 885.28
-      },
-      {
-        "date": "2026-12-05",
-        "ft": 885.32
-      },
-      {
-        "date": "2026-12-06",
-        "ft": 885.39
-      },
-      {
-        "date": "2026-12-07",
-        "ft": 885.92
-      },
-      {
-        "date": "2026-12-08",
-        "ft": 885.91
-      },
-      {
-        "date": "2026-12-09",
-        "ft": 885.68
-      },
-      {
-        "date": "2026-12-10",
-        "ft": 885.45
-      },
-      {
-        "date": "2026-12-11",
-        "ft": 885.38
-      },
-      {
-        "date": "2026-12-12",
-        "ft": 885.41
-      },
-      {
-        "date": "2026-12-13",
-        "ft": 885.42
-      },
-      {
-        "date": "2026-12-14",
-        "ft": 885.9
-      },
-      {
-        "date": "2026-12-15",
-        "ft": 887.23
-      }
-    ],
-    "source": "USACE Huntington District (CWMS)"
   }
 }
