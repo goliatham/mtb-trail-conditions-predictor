@@ -13,7 +13,7 @@ Cloudflare Worker (cron) ──dispatch──> GitHub Actions ──commit──
 1. **Data sources**
    - Weather: [Open-Meteo](https://open-meteo.com/) forecast, historical-forecast and archive APIs.
    - Labels: trail condition reports from MTBProject (`src/scraper.py`), plus rider votes stored in Cloudflare KV.
-   - Creek level: USGS gauge 03228805 (Alum Creek), daily peak height.
+   - Creek level: USGS gauge 03228805 (Alum Creek), daily peak height. The gauge has data only up to yesterday. For days with no reading (forecast days, or a failed refresh), `predict.py` holds the last observed peak, and `signals.creek_carried_forward_days` in `predictions.json` gives the number of held days (-1 = no gauge data). `scripts/eval_creek_feature.py` tests the creek features (December 2026 result: removing them makes the Ensemble model much worse, so they stay).
    - Lake level: Alum Creek Lake daily mean and max elevation from the USACE Huntington District CWMS Data API (`src/lake_level.py`, cache `data/lake_level.json` from 2025-05-01). It is **not** a model feature and is not shown on the site. `scripts/eval_lake_feature.py` tests it as a feature candidate (December 2026 result: better for IFS, worse for NBM and Ensemble, so not added).
 2. **Features** (`src/features.py`): rain, snow and precipitation totals over 1 to 7 days, soil moisture and temperature, air temperature, dry-day counts, forecast precipitation, the last MTBProject report, creek peaks, and intraday values (hour, rain since midnight, hours since rain).
 3. **Models** (`src/train.py`): three scikit-learn `GradientBoostingClassifier` models with the same features but different weather sources:
