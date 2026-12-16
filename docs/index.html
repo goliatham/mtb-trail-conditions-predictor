@@ -303,29 +303,6 @@
     .warn-table td:first-child { text-align: left; color: #9ca3af; padding-left: 0; }
     .warn-table tr:not(:first-child) td { border-top: 1px solid rgba(255,255,255,0.07); }
 
-    .lake-card {
-      max-width: 900px;
-      margin: 0 auto 24px;
-      background: #1a1d27;
-      border: 1px solid #2a2d3a;
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .lake-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .lake-title { font-size: 0.85rem; font-weight: 600; color: #c9d1e8; }
-    .lake-elev { font-size: 1.3rem; font-weight: 700; color: #fff; }
-    .lake-elev small { font-size: 0.75rem; font-weight: 400; color: #9ca3af; }
-    .lake-pill { font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-    .lake-sub { font-size: 0.78rem; color: #9ca3af; margin-top: 4px; }
-    .lake-gauge { position: relative; height: 8px; border-radius: 4px; margin: 14px 0 18px;
-      background: linear-gradient(to right, #1e3a5f 0%, #2563eb 40%, #f59e0b 80%, #ef4444 100%); }
-    .lake-mark { position: absolute; top: -4px; width: 2px; height: 16px; background: #6b7280; }
-    .lake-mark span { position: absolute; top: 17px; left: 50%; transform: translateX(-50%);
-      font-size: 0.62rem; color: #6b7280; white-space: nowrap; }
-    .lake-now { position: absolute; top: -5px; width: 18px; height: 18px; margin-left: -9px;
-      border-radius: 50%; background: #fff; border: 3px solid #0f1117; }
-    .lake-spark { display: block; width: 100%; height: 36px; margin-top: 4px; }
-    .lake-note { font-size: 0.68rem; color: #6b7280; margin-top: 6px; }
     .error-msg { text-align: center; color: #ef4444; padding: 40px; font-size: 0.9rem; }
     .loading { text-align: center; color: #6b7280; padding: 60px; }
   </style>
@@ -335,8 +312,6 @@
     <h1>Alum Creek Trail Conditions</h1>
     <div class="updated" id="updated-time"></div>
   </header>
-
-  <div class="lake-card" id="lake" hidden></div>
 
   <div class="trails" id="trails">
     <div class="loading">Loading predictions…</div>
@@ -637,71 +612,6 @@
         </div>`;
     }
 
-    // --- Alum Creek Lake level (display only, not a model input) ---
-
-    const LAKE_PILL = {
-      normal:       { text: 'Normal',       bg: '#1f2937', fg: '#9ca3af' },
-      above_normal: { text: 'Above normal', bg: '#78350f', fg: '#fcd34d' },
-      high:         { text: 'High',         bg: '#7f1d1d', fg: '#fca5a5' },
-    };
-
-    function ftStr(v) { return (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(2) + ' ft'; }
-
-    function lakeSpark(points) {
-      if (!points || points.length < 2) return '';
-      const vals = points.map(p => p.ft);
-      const lo = Math.min(...vals) - 0.1, hi = Math.max(...vals) + 0.1;
-      const w = 300, h = 36;
-      const xy = vals.map((v, i) =>
-        `${(i / (vals.length - 1) * w).toFixed(1)},${(h - (v - lo) / (hi - lo) * h).toFixed(1)}`);
-      return `<svg class="lake-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img"
-                aria-label="Daily mean lake level, last ${vals.length} days">
-                <polyline points="${xy.join(' ')}" fill="none" stroke="#60a5fa" stroke-width="2"
-                  vector-effect="non-scaling-stroke"/></svg>`;
-    }
-
-    function renderLake(lake) {
-      const el = document.getElementById('lake');
-      el.hidden = false;
-      if (!lake) {
-        el.innerHTML = '<div class="lake-title">Alum Creek Lake</div>'
-          + '<div class="lake-sub">Lake level unavailable (USACE data could not be read).</div>';
-        return;
-      }
-      const lv = lake.levels;
-      const lo = lv.winter_pool_ft - 1, hi = lv.flood_threat_ft + 1;
-      const pos = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)).toFixed(1) + '%';
-      const pill = LAKE_PILL[lake.status] || LAKE_PILL.normal;
-      const arrow = { rising: '▲', falling: '▼', steady: '▬' }[lake.trend] || '';
-      const parts = [];
-      if (lake.change_24h_ft !== null) parts.push(`${arrow} ${lake.trend} ${ftStr(lake.change_24h_ft)} in 24 h`);
-      if (lake.change_7d_ft !== null) parts.push(`${ftStr(lake.change_7d_ft)} in 7 days`);
-      const vs = lake.vs_summer_pool_ft;
-      parts.push(Math.abs(vs) < 0.05 ? 'at summer pool'
-        : `${Math.abs(vs).toFixed(1)} ft ${vs > 0 ? 'above' : 'below'} summer pool`);
-      const obs = new Date(lake.observed_at);
-      el.innerHTML = `
-        <div class="lake-top">
-          <div class="lake-title">Alum Creek Lake level</div>
-          <span class="lake-pill" style="background:${pill.bg};color:${pill.fg}">${pill.text}</span>
-        </div>
-        <div class="lake-elev">${lake.elevation_ft.toFixed(2)} <small>ft</small></div>
-        <div class="lake-sub">${parts.join(' · ')}</div>
-        <div class="lake-gauge">
-          <div class="lake-mark" style="left:${pos(lv.winter_pool_ft)}"><span>winter ${lv.winter_pool_ft}</span></div>
-          <div class="lake-mark" style="left:${pos(lv.summer_pool_ft)}"><span>summer ${lv.summer_pool_ft}</span></div>
-          <div class="lake-mark" style="left:${pos(lv.flood_threat_ft)}"><span>flood ${lv.flood_threat_ft}</span></div>
-          <div class="lake-now" style="left:${pos(lake.elevation_ft)}" title="${lake.elevation_ft} ft"></div>
-        </div>
-        ${lakeSpark(lake.daily_mean_14d)}
-        <div class="lake-note">
-          ${lake.stale ? '<span style="color:#f59e0b">⚠ Reading is old. </span>' : ''}
-          Read ${obs.toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}.
-          A high or rising lake means the Corps is holding flood water: the ground near the shore is wet.
-          Not used by the models. Source: ${lake.source}.
-        </div>`;
-    }
-
     function formatUpdated(isoStr) {
       try {
         const d = new Date(isoStr);
@@ -731,8 +641,6 @@
         const el = document.getElementById('updated-time');
         el.innerHTML = `<span class="updated-dot" style="background:${dotColor}"></span>${text}`
           + (stale ? '<span class="stale-warning">⚠ Predictions may be outdated</span>' : '');
-
-        if ('lake' in data) renderLake(data.lake);
 
         document.getElementById('trails').innerHTML =
           Object.entries(data.trails).map(([k, v]) => renderTrail(k, v)).join('');

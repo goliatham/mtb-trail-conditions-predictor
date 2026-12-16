@@ -14,7 +14,7 @@ Cloudflare Worker (cron) ──dispatch──> GitHub Actions ──commit──
    - Weather: [Open-Meteo](https://open-meteo.com/) forecast, historical-forecast and archive APIs.
    - Labels: trail condition reports from MTBProject (`src/scraper.py`), plus rider votes stored in Cloudflare KV.
    - Creek level: USGS gauge 03228805 (Alum Creek), daily peak height.
-   - Lake level: Alum Creek Lake elevation from the USACE Huntington District CWMS Data API (`AlumCr-Lake.Elev.Inst.15Minutes.0.OBS`, `src/lake_level.py`). The site shows it in a card above the trails. It is **not** a model feature. `data/lake_level.json` keeps daily mean and max values from 2025-05-01 so that it can be tested as a feature later.
+   - Lake level: Alum Creek Lake daily mean and max elevation from the USACE Huntington District CWMS Data API (`src/lake_level.py`, cache `data/lake_level.json` from 2025-05-01). It is **not** a model feature and is not shown on the site. `scripts/eval_lake_feature.py` tests it as a feature candidate (December 2026 result: better for IFS, worse for NBM and Ensemble, so not added).
 2. **Features** (`src/features.py`): rain, snow and precipitation totals over 1 to 7 days, soil moisture and temperature, air temperature, dry-day counts, forecast precipitation, the last MTBProject report, creek peaks, and intraday values (hour, rain since midnight, hours since rain).
 3. **Models** (`src/train.py`): three scikit-learn `GradientBoostingClassifier` models with the same features but different weather sources:
 
@@ -74,4 +74,5 @@ If you change `src/features.py` or `src/train.py`, retrain all three models and 
 | `cloudflare/` | Vote and scheduler worker (`wrangler.toml`, `worker.js`) |
 | `config/trusted_users.txt` | MTBProject users whose reports get extra trust |
 | `scripts/model_comparison.py` | Compares the three models |
+| `scripts/eval_lake_feature.py` | Tests lake level as a model feature (offline, writes nothing) |
 | `scripts/validate_models.py` | Weekly accuracy and data health report (no dependencies) |

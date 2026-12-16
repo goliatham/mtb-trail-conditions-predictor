@@ -4,8 +4,9 @@ The lake is a flood-control reservoir. After heavy rain the Corps holds water
 back, and the lake rises above its normal pool. A high or rising lake shows
 that the watershed around the trails is wet.
 
-This module is display-only: the lake level is NOT a model feature. It keeps a
-daily cache in data/lake_level.json so that we can test it as a feature later.
+The lake level is NOT a model feature and is not shown on the site. This
+module keeps a daily cache in data/lake_level.json so that it can be tested
+as a feature (scripts/eval_lake_feature.py).
 """
 
 import json
@@ -89,10 +90,9 @@ def _status(ft: float) -> str:
 
 
 def refresh_lake_level(now: datetime = None) -> dict:
-    """Update the daily cache and return the `lake` block for predictions.json.
+    """Update the daily cache and return a summary of the latest reading.
 
-    Returns None if no current reading is available. The caller must then
-    write `lake: null`; the site shows "unavailable".
+    Returns None if no current reading is available.
     """
     now = now or datetime.now(timezone.utc)
     today_local = now.astimezone(LOCAL_TZ).date()
@@ -128,7 +128,7 @@ def refresh_lake_level(now: datetime = None) -> dict:
     try:
         recent = _fetch(datetime.combine(recent_start, datetime.min.time(), LOCAL_TZ), now)
     except Exception as e:
-        print(f"  Warning: lake level fetch failed ({e}); site will show 'unavailable'")
+        print(f"  Warning: lake level fetch failed ({e}); daily history not updated")
         recent = []
     for d, stats in _daily(recent).items():
         if recent_start.isoformat() <= d < today_local.isoformat():

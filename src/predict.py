@@ -709,17 +709,19 @@ def main():
             "recent_report": recent_report,
         }
 
-    # Alum Creek Lake level: display only, not a model input.
+    # Alum Creek Lake level: only keeps the daily history in data/lake_level.json
+    # (a model feature candidate, see scripts/eval_lake_feature.py). Not a model
+    # input and not shown on the site.
     try:
         lake = refresh_lake_level()
+        if lake:
+            print(f"  Lake level: {lake['elevation_ft']} ft ({lake['trend']})")
     except Exception as e:
-        print(f"  Warning: lake level unavailable ({e})")
-        lake = None
+        print(f"  Warning: lake level refresh failed ({e})")
 
     output = {
         "generated_at": datetime.utcnow().isoformat() + "Z",
         "trails": results,
-        "lake": lake,
     }
 
     with open(OUTPUT_PATH, "w") as f:
