@@ -66,6 +66,9 @@ def check_day(where, day):
     for flag in ("soil_temp_defaulted", "air_temp_defaulted"):
         if flag not in sig or not isinstance(sig[flag], bool):
             err(where, f"signals.{flag} must be true or false, got {sig.get(flag)!r}")
+    gap = sig.get("creek_carried_forward_days")
+    if not isinstance(gap, int) or isinstance(gap, bool) or gap < -1:
+        err(where, f"signals.creek_carried_forward_days must be an int >= -1, got {gap!r}")
     slots = day.get("slots")
     if not isinstance(slots, list) or len(slots) != SLOTS:
         err(where, f"slots must be a list of {SLOTS}, got {slots!r:.80}")

@@ -428,6 +428,25 @@ def _inject_creek_gauge(history: list) -> None:
         entry["creek_peak_ft"] = daily_peak.get(entry.get("date"))
 
 
+def _carry_creek_forward(history: list) -> tuple:
+    """Fill trailing days with no gauge reading with the last observed peak.
+
+    The gauge has data only up to yesterday (or less if the refresh failed),
+    and forecast days have none. An empty value makes creek_peak_1d_ft 0.0,
+    which the models read as a dry creek: an optimistic default. Holding the
+    last observed peak is pessimistic, because the creek mostly falls after a
+    peak. Returns (last observed peak or None, number of trailing days filled).
+    """
+    last_i = next((i for i in range(len(history) - 1, -1, -1)
+                   if history[i].get("creek_peak_ft") is not None), None)
+    if last_i is None:
+        return None, 0
+    last = history[last_i]["creek_peak_ft"]
+    for entry in history[last_i + 1:]:
+        entry["creek_peak_ft"] = last
+    return last, len(history) - 1 - last_i
+
+
 def main():
     OUTPUT_PATH.parent.mkdir(exist_ok=True)
     intraday_model     = joblib.load(INTRADAY_MODEL_PATH)     if INTRADAY_MODEL_PATH.exists()     else None
@@ -496,6 +515,16 @@ def main():
     _inject_creek_gauge(history)
     _inject_creek_gauge(history_nbm)
     _inject_creek_gauge(history_ens)
+    # The gauge is shared by all three models (it is not weather data), so one
+    # carried-forward value serves each history.
+    creek_last, creek_gap = _carry_creek_forward(history_ens)
+    _carry_creek_forward(history)
+    _carry_creek_forward(history_nbm)
+    if creek_last is None:
+        print("  WARNING: no creek gauge data in history; creek features default to 0.0 ft")
+    elif creek_gap:
+        print(f"  WARNING: creek gauge has no data for the last {creek_gap} history day(s); "
+              f"holding last peak {creek_last} ft")
 
     with open(LAST_FORECAST_PATH, "w") as f:
         json.dump({
@@ -549,6 +578,9 @@ def main():
                             "soil_moisture_deep": (src_forecast[j].get("soil_moisture_deep")
                                                    if src_forecast[j].get("soil_moisture_deep") is not None
                                                    else last_deep),
+                            # No gauge reading for future days: hold the last
+                            # observed peak (see _carry_creek_forward).
+                            "creek_peak_ft":      creek_last,
                         }
                         for j in range(_i)
                     ]
@@ -598,6 +630,9 @@ def main():
                     "sunset": fday_ens.get("sunset"),
                     "soil_temp_defaulted": feats_ens["soil_temp_defaulted"],
                     "air_temp_defaulted": feats_ens["air_temp_defaulted"],
+                    # Days before this one with no gauge reading that use the
+                    # last observed creek peak. -1 = no gauge data at all.
+                    "creek_carried_forward_days": (creek_gap + i) if creek_last is not None else -1,
                 },
                 "features": {k: round(v, 4) if isinstance(v, float) else v
                              for k, v in feats_ens.items() if k in FEATURE_COLUMNS},
