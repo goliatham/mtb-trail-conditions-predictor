@@ -1,0 +1,45 @@
+name: Deploy Worker
+
+# Deploys cloudflare/worker.js (the votes and scheduler worker) with wrangler.
+# Runs when a push to main changes cloudflare/, or by hand from the Actions tab.
+# Needs the CLOUDFLARE_API_TOKEN secret (template "Edit Cloudflare Workers").
+# CLOUDFLARE_ACCOUNT_ID is optional; set it if the token can see more than one account.
+# Worker secrets (GITHUB_TOKEN) are kept: wrangler deploy does not change them.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check for token
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN secret is not set. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare
+          command: deploy
