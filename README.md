@@ -43,10 +43,9 @@ Workflows in `.github/workflows/`:
 - `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the three models, predicts, and commits the results.
 - `marginal-day-alert.yml`: after each prediction run, opens a GitHub issue when today's score for a trail is 40% to 74%.
 - `model-validation.yml`: every Sunday at 15:00 UTC, runs `scripts/validate_models.py`. It scores last week's published IFS, NBM and Ensemble predictions against the owner's votes (the ground truth; MTBProject reports are a secondary table) and gives accuracy, Brier score, AUC and bias and checks the weather caches and published features (missing dates, null soil fields, default soil temperatures). When a limit is breached, it opens an issue with the label `model-validation`. You can also start it by hand from the Actions tab.
-- `pr-checks.yml`: on each pull request, checks the model files against `features.py`, trains on a small sample and runs `predict.py`.
-
 - `pr-checks.yml`: on each pull request, checks that the models match `features.py`, trains small sample models, runs `predict.py`, and validates `predictions.json`.
 - `claude-review.yml`: on each pull request, Claude reviews the change against the PR review checklist in `CLAUDE.md` and posts comments. Needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret; without one it skips.
+- `deploy-worker.yml`: deploys `cloudflare/worker.js` with wrangler when a push to `main` changes `cloudflare/`, or by hand from the Actions tab. Needs the `CLOUDFLARE_API_TOKEN` secret (optional `CLOUDFLARE_ACCOUNT_ID`).
 - `claude.yml`: write `@claude` in a PR or issue comment to ask Claude a question or for a change. Same secrets.
 
 Worker endpoints: `POST /vote`, `DELETE /vote?trail=&date=&slot=` (clears one vote; the site calls it when you tap a selected dot again), `GET /votes` (`?all=1` for all votes), `POST /retrained`, `GET /status`, `GET /debug`.
