@@ -100,7 +100,7 @@ export default {
   async fetch(request, env) {
     const cors = {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
     };
 
@@ -126,6 +126,20 @@ export default {
       const key = `${trail}:${date}:${slot}`;
       await env.VOTES.put(key, JSON.stringify(vote));
       return json({ ok: true });
+    }
+
+    // DELETE /vote?trail=&date=&slot= — clear a single slot vote
+    if (request.method === 'DELETE' && url.pathname === '/vote') {
+      const trail = url.searchParams.get('trail');
+      const date = url.searchParams.get('date');
+      const slot = url.searchParams.get('slot');
+      if (!date || !trail || !slot) {
+        return json({ error: 'missing params: date, trail, slot' }, 400);
+      }
+      const key = `${trail}:${date}:${slot}`;
+      if (!isVoteKey(key)) return json({ error: 'invalid key' }, 400);
+      await env.VOTES.delete(key);
+      return json({ ok: true, deleted: key });
     }
 
     // GET /votes — return all votes (?all=1) or only new since last retrain

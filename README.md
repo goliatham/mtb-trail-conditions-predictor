@@ -49,7 +49,7 @@ Workflows in `.github/workflows/`:
 - `claude-review.yml`: on each pull request, Claude reviews the change against the PR review checklist in `CLAUDE.md` and posts comments. Needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret; without one it skips.
 - `claude.yml`: write `@claude` in a PR or issue comment to ask Claude a question or for a change. Same secrets.
 
-Worker endpoints: `POST /vote`, `GET /votes` (`?all=1` for all votes), `POST /retrained`, `GET /status`, `GET /debug`.
+Worker endpoints: `POST /vote`, `DELETE /vote?trail=&date=&slot=` (clears one vote; the site calls it when you tap a selected dot again), `GET /votes` (`?all=1` for all votes), `POST /retrained`, `GET /status`, `GET /debug`.
 
 ## Run locally
 
