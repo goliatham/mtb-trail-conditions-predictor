@@ -319,7 +319,7 @@
 
   <footer>
     <div class="feedback-hint">
-      Green/red dots below today's slots = your actual observed conditions.<br>
+      Green/red dots below today's slots = your actual observed conditions. Tap a selected dot again to clear it.<br>
       Votes sync automatically — model retrains weekly using your feedback.
     </div>
   </footer>
@@ -347,7 +347,24 @@
       return entry ? entry.vote : null;
     }
 
+    function clearFeedback(date, trail, slot, btn) {
+      const log = getFeedbackLog().filter(e => !(e.date === date && e.trail === trail && e.slot === slot));
+      localStorage.setItem(FEEDBACK_KEY, JSON.stringify(log));
+      delete remoteVotesMap[`${trail}:${date}:${slot}`];
+
+      if (VOTES_URL) {
+        const q = new URLSearchParams({ trail, date, slot });
+        fetch(VOTES_URL + '/vote?' + q, { method: 'DELETE' }).catch(() => {});
+      }
+
+      btn.closest('.slot-feedback').querySelectorAll('.fb-dot').forEach(d => {
+        d.classList.remove('active', 'dim');
+      });
+    }
+
     function recordFeedback(date, trail, trailId, hour, slot, score, vote, btn) {
+      // Tap the active dot again to clear the vote.
+      if (btn.classList.contains('active')) { clearFeedback(date, trail, slot, btn); return; }
       const log = getFeedbackLog();
       const idx = log.findIndex(e => e.date === date && e.trail === trail && e.slot === slot);
       const entry = { date, trail, trail_id: trailId, slot, hour, vote, model_score: score,
