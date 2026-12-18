@@ -33,7 +33,7 @@ jobs:
       - name: Committed models match features.py
         run: python scripts/ci/check_model_features.py
 
-      - name: Train all three models on a small sample
+      - name: Train the NBM and Ensemble models on a small sample
         run: python scripts/ci/train_sample.py --labels 60 --feedback 120
 
       - name: Run predictions with the sample models

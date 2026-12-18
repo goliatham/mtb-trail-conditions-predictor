@@ -13,13 +13,10 @@ Lake features tested (all use only days BEFORE the predicted day):
   lake_surge_ft      yesterday minus the minimum of the 30 days before
 
 Usage:
-    python scripts/eval_lake_feature.py [ifs|nbm|ensemble] ...
+    python scripts/eval_lake_feature.py [nbm|ensemble] ...
 
 Notes:
-  - Runs offline. If the weather cache misses dates, those labels are skipped
-    (train.py would fetch them).
-  - Feature snapshots are not used (IFS only), so IFS numbers differ a little
-    from a real IFS training run. The comparison is still like for like.
+  - Runs offline. If the weather cache misses dates, those labels are skipped.
 """
 import json
 import sys
@@ -60,8 +57,6 @@ def build_rows(source):
     train.GradientBoostingClassifier = Capture
     train.cross_val_score = lambda *a, **k: np.array([0.0])
     train.joblib.dump = lambda *a, **k: None
-    train.get_historical_forecast = lambda *a, **k: ([], {})
-    train.load_snapshots = lambda: {"intraday": {}}
     real_open = open
 
     def no_write_open(path, mode="r", *a, **k):  # keep the weather caches untouched
@@ -140,5 +135,5 @@ def evaluate(source):
 
 
 if __name__ == "__main__":
-    for src in sys.argv[1:] or ["ifs", "nbm", "ensemble"]:
+    for src in sys.argv[1:] or ["nbm", "ensemble"]:
         evaluate(src)

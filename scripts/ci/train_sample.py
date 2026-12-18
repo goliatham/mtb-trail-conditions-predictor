@@ -1,7 +1,7 @@
-"""CI only: train all three intraday models on a small, fixed sample of labels.
+"""CI only: train the NBM and Ensemble intraday models on a small, fixed sample of labels.
 
-The sample is taken from labels whose 14-day history is already in the IFS
-weather cache, so the run makes no weather API calls. train.py is imported
+The sample is taken from labels whose 14-day history is already in both the
+NBM and the Ensemble weather caches, so the run makes no weather API calls. train.py is imported
 unchanged; only its label and feedback loaders are replaced.
 
 Usage:
@@ -32,10 +32,11 @@ def main():
     parser.add_argument("--feedback", type=int, default=120)
     args = parser.parse_args()
 
-    cache = json.loads(train.WEATHER_CACHE_PATH.read_text())
-    cached = sorted(cache.get("hf_daily", {}))
+    caches = [set(json.loads(src["cache"].read_text()).get("hf_daily", {}))
+              for src in train.SOURCES.values()]
+    cached = sorted(set.intersection(*caches))
     if not cached:
-        sys.exit("IFS weather cache is empty")
+        sys.exit("NBM and Ensemble weather caches have no common dates")
     first_ok = (date.fromisoformat(cached[0]) + timedelta(days=train.HISTORY_DAYS)).isoformat()
     last_ok = cached[-1]
 
@@ -56,14 +57,12 @@ def main():
     train.load_labels = lambda: label_sample
     train.load_feedback = lambda: feedback_sample
 
-    for source in ("ifs", "nbm", "ensemble"):
+    for source in sorted(train.SOURCES):
         print(f"\n===== train --source {source} (sample) =====")
         sys.argv = ["train.py", "--source", source]
         train.main()
 
-    for path in (train.INTRADAY_MODEL_PATH,
-                 train.INTRADAY_MODEL_PATH.parent / "model_intraday_nbm.joblib",
-                 train.INTRADAY_MODEL_PATH.parent / "model_intraday_ensemble.joblib"):
+    for path in (src["model"] for src in train.SOURCES.values()):
         if not path.exists():
             sys.exit(f"Model not written: {path}")
 

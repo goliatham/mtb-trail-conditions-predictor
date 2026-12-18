@@ -14,18 +14,17 @@ Cloudflare Worker (cron) ──dispatch──> GitHub Actions ──commit──
    - Weather: [Open-Meteo](https://open-meteo.com/) forecast, historical-forecast and archive APIs.
    - Labels: trail condition reports from MTBProject (`src/scraper.py`), plus rider votes stored in Cloudflare KV.
    - Creek level: USGS gauge 03228805 (Alum Creek), daily peak height. The gauge has data only up to yesterday. For days with no reading (forecast days, or a failed refresh), `predict.py` holds the last observed peak, and `signals.creek_carried_forward_days` in `predictions.json` gives the number of held days (-1 = no gauge data). `scripts/eval_creek_feature.py` tests the creek features (December 2026 result: removing them makes the Ensemble model much worse, so they stay).
-   - Lake level: Alum Creek Lake daily mean and max elevation from the USACE Huntington District CWMS Data API (`src/lake_level.py`, cache `data/lake_level.json` from 2025-05-01). It is **not** a model feature and is not shown on the site. `scripts/eval_lake_feature.py` tests it as a feature candidate (December 2026 result: better for IFS, worse for NBM and Ensemble, so not added).
+   - Lake level: Alum Creek Lake daily mean and max elevation from the USACE Huntington District CWMS Data API (`src/lake_level.py`, cache `data/lake_level.json` from 2025-05-01). It is **not** a model feature and is not shown on the site. `scripts/eval_lake_feature.py` tests it as a feature candidate (December 2026 result: worse for NBM and Ensemble, so not added).
 2. **Features** (`src/features.py`): rain, snow and precipitation totals over 1 to 7 days, soil moisture and temperature, air temperature, dry-day counts, forecast precipitation, the last MTBProject report, creek peaks, and intraday values (hour, rain since midnight, hours since rain).
-3. **Models** (`src/train.py`): three scikit-learn `GradientBoostingClassifier` models with the same features but different weather sources:
+3. **Models** (`src/train.py`): two scikit-learn `GradientBoostingClassifier` models with the same features but different weather sources:
 
    | Model | Weather source | File |
    |---|---|---|
-   | IFS | ECMWF IFS 0.25° (`ecmwf_ifs025`) | `model/model_intraday.joblib` |
    | NBM | NOAA National Blend of Models (`ncep_nbm_conus`) | `model/model_intraday_nbm.joblib` |
    | Ensemble | Average of NBM, Météo-France and JMA | `model/model_intraday_ensemble.joblib` |
 
-   Each model uses its own weather data for training and for forecasts. Soil data comes from ECMWF IFS for all three models. See `CLAUDE.md` for the full rule.
-4. **Predictions** (`src/predict.py`): fetches the forecasts, builds features, scores each trail, day and slot with all three models, and writes `docs/predictions.json`.
+   Each model uses its own weather data for training and for forecasts. Soil data (moisture and temperature) comes from ECMWF IFS 0.25° (`ecmwf_ifs025`) for both models; no other IFS data is used. The IFS model was removed in December 2026 because its weather data was the least accurate of the three sources. See `CLAUDE.md` for the full rule.
+4. **Predictions** (`src/predict.py`): fetches the forecasts, builds features, scores each trail, day and slot with both models, and writes `docs/predictions.json`. Ensemble is the primary score. If the Ensemble model cannot run, NBM is the primary score and `signals.primary_model` is `"nbm"`.
 5. **Site** (`docs/`): GitHub Pages serves `docs/index.html`, which reads `predictions.json` and sends votes to the worker. `docs/feature_importances.html` shows feature importance for each model.
 
 ## Automation
@@ -40,9 +39,9 @@ The Cloudflare Worker (`cloudflare/worker.js`, name `mtcp-votes`) starts the pre
 Workflows in `.github/workflows/`:
 
 - `daily-predict.yml`: runs `predict.py` and commits the updated predictions and caches.
-- `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the three models, predicts, and commits the results.
+- `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the two models, predicts, and commits the results.
 - `marginal-day-alert.yml`: after each prediction run, opens a GitHub issue when today's score for a trail is 40% to 74%.
-- `model-validation.yml`: every Sunday at 15:00 UTC, runs `scripts/validate_models.py`. It scores last week's published IFS, NBM and Ensemble predictions against the owner's votes (the ground truth; MTBProject reports are a secondary table) and gives accuracy, Brier score, AUC and bias and checks the weather caches and published features (missing dates, null soil fields, default soil temperatures). When a limit is breached, it opens an issue with the label `model-validation`. You can also start it by hand from the Actions tab.
+- `model-validation.yml`: every Sunday at 15:00 UTC, runs `scripts/validate_models.py`. It scores last week's published NBM and Ensemble predictions against the owner's votes (the ground truth; MTBProject reports are a secondary table) and gives accuracy, Brier score, AUC and bias and checks the weather caches and published features (missing dates, null soil fields, default soil temperatures). When a limit is breached, it opens an issue with the label `model-validation`. You can also start it by hand from the Actions tab.
 - `pr-checks.yml`: on each pull request, checks that the models match `features.py`, trains small sample models, runs `predict.py`, and validates `predictions.json`.
 - `claude-review.yml`: on each pull request, Claude reviews the change against the PR review checklist in `CLAUDE.md` and posts comments. Needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret; without one it skips.
 - `deploy-worker.yml`: deploys `cloudflare/worker.js` with wrangler when a push to `main` changes `cloudflare/`, or by hand from the Actions tab. Needs the `CLOUDFLARE_API_TOKEN` secret (optional `CLOUDFLARE_ACCOUNT_ID`).
@@ -54,13 +53,13 @@ Worker endpoints: `POST /vote`, `DELETE /vote?trail=&date=&slot=` (clears one vo
 
 ```bash
 pip install -r requirements.txt
-python src/train.py                      # IFS model
+python src/fetch_alt_weather.py          # extend the NBM and Ensemble weather caches
 python src/train.py --source nbm
-python src/train.py --source ensemble
+python src/train.py --source ensemble    # also the default source
 VOTES_WORKER_URL=https://mtcp-votes.mr-tony-82.workers.dev python src/predict.py
 ```
 
-If you change `src/features.py` or `src/train.py`, retrain all three models and commit the model files with the code. `CLAUDE.md` lists the files.
+If you change `src/features.py` or `src/train.py`, retrain both models and commit the model files with the code. `CLAUDE.md` lists the files.
 
 ## Repository layout
 
@@ -72,6 +71,6 @@ If you change `src/features.py` or `src/train.py`, retrain all three models and 
 | `docs/` | GitHub Pages site and `predictions.json` |
 | `cloudflare/` | Vote and scheduler worker (`wrangler.toml`, `worker.js`) |
 | `config/trusted_users.txt` | MTBProject users whose reports get extra trust |
-| `scripts/model_comparison.py` | Compares the three models |
+| `scripts/model_comparison.py` | Compares the NWP weather models against votes |
 | `scripts/eval_lake_feature.py` | Tests lake level as a model feature (offline, writes nothing) |
 | `scripts/validate_models.py` | Weekly accuracy and data health report (no dependencies) |

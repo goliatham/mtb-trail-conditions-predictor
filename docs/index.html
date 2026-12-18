@@ -444,32 +444,33 @@
 
     function warnIcon(s) {
       const ms = s.model_scores;
-      if (!ms || ms.ifs === undefined || ms.nbm === undefined) return '';
-      if (Math.abs(ms.ifs - ms.nbm) < 0.25) return '';
+      // Warn when the NBM and Ensemble models disagree by 25 points or more.
+      if (!ms || ms.nbm == null || ms.ensemble == null) return '';
+      if (Math.abs(ms.nbm - ms.ensemble) < 0.25) return '';
       const mp = s.model_precip || {};
-      const mpi = mp.ifs || {}, mpn = mp.nbm || {}, mpe = mp.ensemble || {};
+      const mpn = mp.nbm || {}, mpe = mp.ensemble || {};
       return `
         <div class="warn-wrap">
           <button class="warn-btn" onclick="toggleWarn(event,this)">⚠️</button>
           <div class="warn-tip">
             <table class="warn-table">
               <tr>
-                <th></th><th><a href="feature_importances.html" target="_blank">IFS</a></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>
+                <th></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>
               </tr><tr>
                 <td>%</td>
-                <td>${pct(ms.ifs)}</td><td>${pct(ms.nbm)}</td><td>${pct(ms.ensemble)}</td>
+                <td>${pct(ms.nbm)}</td><td>${pct(ms.ensemble)}</td>
               </tr><tr>
                 <td>fcst</td>
-                <td>${mmStr(mpi.fcst)}</td><td>${mmStr(mpn.fcst)}</td><td>${mmStr(mpe.fcst)}</td>
+                <td>${mmStr(mpn.fcst)}</td><td>${mmStr(mpe.fcst)}</td>
               </tr><tr>
                 <td>2d</td>
-                <td>${mmStr(mpi.precip_2d)}</td><td>${mmStr(mpn.precip_2d)}</td><td>${mmStr(mpe.precip_2d)}</td>
+                <td>${mmStr(mpn.precip_2d)}</td><td>${mmStr(mpe.precip_2d)}</td>
               </tr><tr>
                 <td>dry</td>
-                <td>${hrsStr(mpi.hours_since_rain)}</td><td>${hrsStr(mpn.hours_since_rain)}</td><td>${hrsStr(mpe.hours_since_rain)}</td>
+                <td>${hrsStr(mpn.hours_since_rain)}</td><td>${hrsStr(mpe.hours_since_rain)}</td>
               </tr><tr>
                 <td>3-7d</td>
-                <td>${mmStr(mpi.rain_3d_to_7d_mm)}</td><td>${mmStr(mpn.rain_3d_to_7d_mm)}</td><td>${mmStr(mpe.rain_3d_to_7d_mm)}</td>
+                <td>${mmStr(mpn.rain_3d_to_7d_mm)}</td><td>${mmStr(mpe.rain_3d_to_7d_mm)}</td>
               </tr>
             </table>
           </div>
@@ -542,34 +543,35 @@
 
     function warnIconDay(day) {
       const ms = day.model_scores;
-      if (!ms || ms.ifs === undefined || ms.nbm === undefined) return '';
-      if (Math.abs(ms.ifs - ms.nbm) < 0.25) return '';
+      // Warn when the NBM and Ensemble models disagree by 25 points or more.
+      if (!ms || ms.nbm == null || ms.ensemble == null) return '';
+      if (Math.abs(ms.nbm - ms.ensemble) < 0.25) return '';
       const msi = (day.model_signals || {});
-      const mi = msi.ifs || {}, mn = msi.nbm || {}, me = msi.ensemble || {};
+      const mn = msi.nbm || {}, me = msi.ensemble || {};
       const s0mp = (day.slots && day.slots[0] && day.slots[0].model_precip) || {};
-      const hsi = (s0mp.ifs || {}).hours_since_rain, hsn = (s0mp.nbm || {}).hours_since_rain, hse = (s0mp.ensemble || {}).hours_since_rain;
+      const hsn = (s0mp.nbm || {}).hours_since_rain, hse = (s0mp.ensemble || {}).hours_since_rain;
       return `
         <div class="warn-wrap">
           <button class="warn-btn" onclick="toggleWarn(event,this)">⚠️</button>
           <div class="warn-tip">
             <table class="warn-table">
               <tr>
-                <th></th><th><a href="feature_importances.html" target="_blank">IFS</a></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>
+                <th></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>
               </tr><tr>
                 <td>%</td>
-                <td>${pct(ms.ifs)}</td><td>${pct(ms.nbm)}</td><td>${pct(ms.ensemble)}</td>
+                <td>${pct(ms.nbm)}</td><td>${pct(ms.ensemble)}</td>
               </tr><tr>
                 <td>fcst</td>
-                <td>${mmStr(mi.forecast_precip_mm)}</td><td>${mmStr(mn.forecast_precip_mm)}</td><td>${mmStr(me.forecast_precip_mm)}</td>
+                <td>${mmStr(mn.forecast_precip_mm)}</td><td>${mmStr(me.forecast_precip_mm)}</td>
               </tr><tr>
                 <td>2d</td>
-                <td>${mmStr(mi.precip_2d)}</td><td>${mmStr(mn.precip_2d)}</td><td>${mmStr(me.precip_2d)}</td>
+                <td>${mmStr(mn.precip_2d)}</td><td>${mmStr(me.precip_2d)}</td>
               </tr><tr>
                 <td>dry</td>
-                <td>${hrsStr(hsi)}</td><td>${hrsStr(hsn)}</td><td>${hrsStr(hse)}</td>
+                <td>${hrsStr(hsn)}</td><td>${hrsStr(hse)}</td>
               </tr><tr>
                 <td>3-7d</td>
-                <td>${mmStr(mi.rain_3d_to_7d_mm)}</td><td>${mmStr(mn.rain_3d_to_7d_mm)}</td><td>${mmStr(me.rain_3d_to_7d_mm)}</td>
+                <td>${mmStr(mn.rain_3d_to_7d_mm)}</td><td>${mmStr(me.rain_3d_to_7d_mm)}</td>
               </tr>
             </table>
           </div>

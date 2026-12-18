@@ -1,4 +1,4 @@
-"""Weekly validation of the three trail models (IFS, NBM, Ensemble).
+"""Weekly validation of the trail models (NBM and Ensemble; IFS was removed in December 2026).
 
 Part 1: Accuracy. Scores the predictions that the site published (the git
 history of docs/predictions.json) against what riders reported:
@@ -43,7 +43,7 @@ PRED_PATH = "docs/predictions.json"
 FEEDBACK_PATH = "data/user_feedback.json"
 LOCAL_TZ = ZoneInfo("America/New_York")
 
-MODELS = ["ensemble", "nbm", "ifs"]       # ensemble is the primary (published) model
+MODELS = ["ensemble", "nbm"]              # ensemble is the primary (published) model
 PRIMARY = "ensemble"
 SLOT_HOURS = {"7am": 7, "11am": 11, "3pm": 15, "7pm": 19}
 REPORT_SLOT = "3pm"                       # MTBProject reports are mostly posted in the afternoon
@@ -260,7 +260,7 @@ def score_window(labels, snaps, start, end, horizon, source=None):
         sc = slot_scores(snap, d, trail, slot)
         if not sc:
             continue
-        # Score only slots where all three models have a value, so the
+        # Score only slots where both models have a value, so the
         # models are compared on the same samples.
         if any(sc.get(m) is None for m in MODELS):
             continue
@@ -323,24 +323,13 @@ def check_caches(as_of):
         p = DATA / fn
         return json.loads(p.read_text()) if p.exists() else None
 
-    main = load("weather_cache.json")
-    if main is None:
-        problems.append("`weather_cache.json` is missing.")
-    else:
-        # predict.py reads the last 14 days of IFS history from `daily`.
-        problems += check_section("weather_cache.json daily", main.get("daily"),
-                                  start, as_of + timedelta(days=6),
-                                  require_until=as_of - timedelta(days=1))
-        # hf_daily only grows to the last label date, so check gaps and nulls only.
-        problems += check_section("weather_cache.json hf_daily", main.get("hf_daily"),
-                                  start, as_of)
     for fn in ("weather_cache_nbm.json", "weather_cache_ensemble.json"):
         c = load(fn)
         if c is None:
             problems.append(f"`{fn}` is missing.")
             continue
-        # predict.py falls back to IFS history when these are short, which
-        # breaks the per-model data rule in CLAUDE.md.
+        # predict.py fetches the days after the cache end live; a short cache
+        # means more API calls and a higher risk of a missing history day.
         problems += check_section(f"{fn} hf_daily", c.get("hf_daily"), start, as_of,
                                   require_until=as_of - timedelta(days=LIMITS["cache_max_age_days"]))
     return problems
@@ -502,7 +491,7 @@ def main():
     md.append(f"- Predictions: {len(snaps)} published versions of `{PRED_PATH}` from git history. "
               "Day-ahead uses the last version published the day before. A score of 0.5 or more "
               "counts as \"rideable\" for accuracy.")
-    md.append("- Only slots where all three models have a score are counted, so the models are "
+    md.append("- Only slots where both models have a score are counted, so the models are "
               "compared on the same samples.")
     md += [f"- {n}" for n in vote_notes]
     md.append(f"- Limits: {json.dumps(LIMITS)}")

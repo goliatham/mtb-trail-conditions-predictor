@@ -6,7 +6,7 @@ loss and AUC with and without the creek gauge features. Folds are blocks of
 whole dates, so slots of one day never sit in both train and test.
 
 Usage:
-    python scripts/eval_creek_feature.py [ifs|nbm|ensemble] ...
+    python scripts/eval_creek_feature.py [nbm|ensemble] ...
 """
 import sys
 from pathlib import Path
@@ -60,5 +60,5 @@ def evaluate(source, seeds=(42, 7, 123)):
 
 
 if __name__ == "__main__":
-    for src in sys.argv[1:] or ["ifs", "nbm", "ensemble"]:
+    for src in sys.argv[1:] or ["nbm", "ensemble"]:
         evaluate(src)

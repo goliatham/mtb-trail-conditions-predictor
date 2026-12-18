@@ -17,14 +17,22 @@ from features import (
     TIME_SLOTS,
     build_intraday_features,
 )
-from weather import get_historical_forecast
 
 DATA_PATH    = Path(__file__).parent.parent / "data" / "mtb_scrape_raw.csv"
 DOCS_PATH    = Path(__file__).parent.parent / "docs"
 FEEDBACK_PATH = Path(__file__).parent.parent / "data" / "user_feedback.json"
-SNAPSHOTS_PATH = Path(__file__).parent.parent / "data" / "feature_snapshots.json"
-WEATHER_CACHE_PATH = Path(__file__).parent.parent / "data" / "weather_cache.json"
-INTRADAY_MODEL_PATH = Path(__file__).parent.parent / "model" / "model_intraday.joblib"
+DATA_DIR     = Path(__file__).parent.parent / "data"
+MODEL_DIR    = Path(__file__).parent.parent / "model"
+# One model per weather source. Each model uses only its own weather cache
+# (soil fields in both caches come from ecmwf_ifs025, see CLAUDE.md).
+# The IFS model was removed in December 2026: its weather was the least
+# accurate of the three sources.
+SOURCES = {
+    "nbm":      {"cache": DATA_DIR / "weather_cache_nbm.json",
+                 "model": MODEL_DIR / "model_intraday_nbm.joblib",      "name": "NBM"},
+    "ensemble": {"cache": DATA_DIR / "weather_cache_ensemble.json",
+                 "model": MODEL_DIR / "model_intraday_ensemble.joblib", "name": "Ensemble"},
+}
 CREEK_GAUGE_PATH = Path(__file__).parent.parent / "data" / "creek_gauge.json"
 HISTORY_DAYS = 14
 
@@ -44,25 +52,6 @@ def load_feedback():
         return []
     with open(FEEDBACK_PATH) as f:
         return json.load(f)
-
-
-def load_snapshots():
-    if not SNAPSHOTS_PATH.exists():
-        return {"intraday": {}}
-    with open(SNAPSHOTS_PATH) as f:
-        return json.load(f)
-
-
-def load_weather_cache():
-    if not WEATHER_CACHE_PATH.exists():
-        return {"daily": {}, "hourly": {}}
-    with open(WEATHER_CACHE_PATH) as f:
-        return json.load(f)
-
-
-def save_weather_cache(cache):
-    with open(WEATHER_CACHE_PATH, "w") as f:
-        json.dump(cache, f, indent=2)
 
 
 def _get_history(label_date, weather_by_date):
@@ -85,32 +74,19 @@ def _get_hourly(label_date, hourly_by_date):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--source", default="ifs", choices=["ifs", "nbm", "ensemble"],
-        help="Weather source: ifs (default), nbm, or ensemble",
+        "--source", default="ensemble", choices=sorted(SOURCES),
+        help="Weather source: ensemble (default) or nbm",
     )
     args = parser.parse_args()
 
-    _data_dir = WEATHER_CACHE_PATH.parent
-    _model_dir = INTRADAY_MODEL_PATH.parent
-    if args.source == "nbm":
-        cache_path = _data_dir / "weather_cache_nbm.json"
-        model_out  = _model_dir / "model_intraday_nbm.joblib"
-        use_snapshots = False
-    elif args.source == "ensemble":
-        cache_path = _data_dir / "weather_cache_ensemble.json"
-        model_out  = _model_dir / "model_intraday_ensemble.joblib"
-        use_snapshots = False
-    else:
-        cache_path = WEATHER_CACHE_PATH
-        model_out  = INTRADAY_MODEL_PATH
-        use_snapshots = True
+    cache_path = SOURCES[args.source]["cache"]
+    model_out  = SOURCES[args.source]["model"]
 
     print(f"Source: {args.source}  |  cache: {cache_path.name}  |  out: {model_out.name}")
-    _model_dir.mkdir(exist_ok=True)
+    MODEL_DIR.mkdir(exist_ok=True)
 
     labels = load_labels()
-    snapshots = load_snapshots() if use_snapshots else {"intraday": {}}
-    print(f"Loaded {len(labels)} labeled records, {len(snapshots.get('intraday', {}))} intraday snapshots")
+    print(f"Loaded {len(labels)} labeled records")
 
     # Pre-compute the most recent prior report for each (trail_id, date)
     by_trail = defaultdict(list)
@@ -149,48 +125,10 @@ def main():
     all_dates = [bulk_start + timedelta(days=i) for i in range((bulk_end - bulk_start).days + 1)]
     missing = [d for d in all_dates if d.isoformat() not in hf_daily]
 
-    if missing and args.source == "ifs":
-        fetch_start, fetch_end = missing[0], missing[-1]
-        print(f"Fetching historical forecast {fetch_start} → {fetch_end} ({len(missing)} new days)...")
-        daily_list, new_hourly = get_historical_forecast(fetch_start, fetch_end, model="ecmwf_ifs025")
-        for r in daily_list:
-            hf_daily[r["date"]] = r
-        for d, records in new_hourly.items():
-            hf_hourly[d] = records
-        weather_cache["hf_daily"]  = hf_daily
-        weather_cache["hf_hourly"] = hf_hourly
-        with open(cache_path, "w") as f:
-            json.dump(weather_cache, f, indent=2)
-        print("Weather cache updated.")
-    elif missing:
+    if missing:
         print(f"Warning: {len(missing)} dates missing from {cache_path.name} — run fetch_alt_weather.py first")
     else:
         print(f"Weather cache hit — {len(all_dates)} days already cached.")
-
-    # One-shot backfill: patch new fields (rain_mm, snow_cm, soil_temp_*, temp_c in hourly)
-    # into existing IFS cache entries that pre-date this feature addition.
-    if args.source == "ifs" and hf_daily and any("rain_mm" not in v for v in hf_daily.values()):
-        cached_dates = sorted(hf_daily.keys())
-        bf_start = date.fromisoformat(cached_dates[0])
-        bf_end   = date.fromisoformat(cached_dates[-1])
-        print(f"Backfilling new weather fields ({bf_start} → {bf_end})...")
-        bf_daily, bf_hourly = get_historical_forecast(bf_start, bf_end, model="ecmwf_ifs025")
-        new_fields = ("rain_mm", "snow_cm", "soil_temp_0cm", "soil_temp_6cm", "soil_temp_18cm")
-        for r in bf_daily:
-            if r["date"] in hf_daily:
-                for field in new_fields:
-                    if field in r:
-                        hf_daily[r["date"]][field] = r[field]
-        for d, records in bf_hourly.items():
-            if d in hf_hourly:
-                for i, rec in enumerate(hf_hourly[d]):
-                    if i < len(records) and records[i].get("temp_c") is not None:
-                        rec["temp_c"] = records[i]["temp_c"]
-        weather_cache["hf_daily"]  = hf_daily
-        weather_cache["hf_hourly"] = hf_hourly
-        with open(cache_path, "w") as f:
-            json.dump(weather_cache, f, indent=2)
-        print(f"  Backfilled {len(bf_daily)} daily entries.")
 
     # Augment daily entries with creek gauge peak
     if CREEK_GAUGE_PATH.exists():
@@ -224,7 +162,6 @@ def main():
             continue
 
         prior = prior_report_map.get((rec["trail_id"], rec["date"]))
-        snap_key = f"{rec['trail_key']}:{rec['date']}"
 
         # Intraday rows — 4 slots per date using historical hourly precip
         hourly = _get_hourly(label_date, hourly_by_date)
@@ -232,11 +169,7 @@ def main():
             prev_hourly = [h for i in range(1, 8)
                            if (h := hourly_by_date.get((label_date - timedelta(days=i)).isoformat()))]
             for hour in TIME_SLOTS:
-                intra_snap = snapshots["intraday"].get(f"{snap_key}:{hour}")
-                if intra_snap and all(c in intra_snap for c in INTRADAY_FEATURE_COLUMNS):
-                    ifeats = intra_snap
-                else:
-                    ifeats = build_intraday_features(history, day_weather, hourly, hour, trail_id, prior, prev_hourly)
+                ifeats = build_intraday_features(history, day_weather, hourly, hour, trail_id, prior, prev_hourly)
                 slot_label = day_label
                 intraday_rows.append([ifeats[col] for col in INTRADAY_FEATURE_COLUMNS])
                 intraday_targets.append(slot_label)
@@ -283,14 +216,9 @@ def main():
                 continue
 
             fb_prior = prior_report_map.get((str(trail_id), fb["date"]))
-            fb_trail_key = "phase1" if trail_id == 0 else "phase2"
-            intra_snap = snapshots["intraday"].get(f"{fb_trail_key}:{fb['date']}:{hour}")
-            if intra_snap and all(c in intra_snap for c in INTRADAY_FEATURE_COLUMNS):
-                ifeats = intra_snap
-            else:
-                fb_prev_hourly = [h for i in range(1, 8)
-                                  if (h := hourly_by_date.get((fb_date - timedelta(days=i)).isoformat()))]
-                ifeats = build_intraday_features(history, day_weather, hourly, hour, trail_id, fb_prior, fb_prev_hourly)
+            fb_prev_hourly = [h for i in range(1, 8)
+                              if (h := hourly_by_date.get((fb_date - timedelta(days=i)).isoformat()))]
+            ifeats = build_intraday_features(history, day_weather, hourly, hour, trail_id, fb_prior, fb_prev_hourly)
             intraday_rows.append([ifeats[col] for col in INTRADAY_FEATURE_COLUMNS])
             intraday_targets.append(slot_label)
             intraday_weights.append(3.0)  # direct observation — no morning discount
@@ -327,19 +255,14 @@ def main():
 
 def write_feature_importances():
     """Write docs/feature_importances.html with per-model intraday feature importance table."""
-    model_dir = INTRADAY_MODEL_PATH.parent
-    model_files = {
-        "IFS":      INTRADAY_MODEL_PATH,
-        "NBM":      model_dir / "model_intraday_nbm.joblib",
-        "Ensemble": model_dir / "model_intraday_ensemble.joblib",
-    }
+    model_files = {SOURCES[k]["name"]: SOURCES[k]["model"] for k in ("ensemble", "nbm")}
     loaded = {name: joblib.load(p) for name, p in model_files.items() if p.exists()}
     if not loaded:
         return
 
     cols = INTRADAY_FEATURE_COLUMNS
     imps = {name: dict(zip(cols, m.feature_importances_)) for name, m in loaded.items()}
-    sorted_cols = sorted(cols, key=lambda c: imps.get("IFS", imps[next(iter(imps))]).get(c, 0), reverse=True)
+    sorted_cols = sorted(cols, key=lambda c: imps[next(iter(imps))].get(c, 0), reverse=True)
 
     col_names = list(loaded.keys())
     header_cells = "".join(f'<th onclick="sortBy({i+1})" data-col="{i+1}">{n} <span class="arrow"></span></th>' for i, n in enumerate(col_names))
@@ -399,7 +322,7 @@ def write_feature_importances():
     th.classList.add('sorted');
     th.querySelector('.arrow').textContent = dir ? '▲' : '▼';
   }}
-  // default: sort by IFS desc
+  // default: sort by the first model (Ensemble) desc
   sortBy(1);
 </script>
 </body>

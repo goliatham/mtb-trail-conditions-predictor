@@ -1,10 +1,11 @@
 """Fetch historical weather for alternative models and build parallel training caches.
 
 Usage:
-    python3 src/fetch_alt_weather.py                         # default: IFS cache start → yesterday
+    python3 src/fetch_alt_weather.py                         # default: earliest cached date → yesterday
     python3 src/fetch_alt_weather.py --start 2025-05-10 --end 2026-07-10
 """
 import argparse
+import csv
 import json
 import sys
 from datetime import date, timedelta
@@ -14,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from weather import get_historical_forecast
 
 BUILDERS = Path(__file__).parent.parent
-MAIN_CACHE = BUILDERS / "data" / "weather_cache.json"
+LABELS_CSV = BUILDERS / "data" / "mtb_scrape_raw.csv"
+HISTORY_DAYS = 14  # same as train.HISTORY_DAYS
 NBM_CACHE  = BUILDERS / "data" / "weather_cache_nbm.json"
 ENS_CACHE  = BUILDERS / "data" / "weather_cache_ensemble.json"
 
@@ -41,23 +43,13 @@ def save_cache(path, cache):
         json.dump(cache, f, indent=2)
 
 
-def overlay_soil(daily_list, main_hf_daily):
-    """Copy soil moisture + soil temp from main (ecmwf_ifs025) cache when model doesn't provide them."""
-    for entry in daily_list:
-        d = entry["date"]
-        if d in main_hf_daily:
-            main = main_hf_daily[d]
-            for field in _SOIL_FIELDS:
-                if entry.get(field) is None:
-                    entry[field] = main.get(field)
-
-
 class IfsSoil:
     """Soil moisture + soil temp from ecmwf_ifs025, fetched once per run.
 
-    Soil features are shared across all three models and always come from
-    ecmwf_ifs025 (see CLAUDE.md). The main cache only reaches the last label
-    date, so this fetches soil for the full cache range directly.
+    Soil features are shared by the NBM and Ensemble models and always come
+    from ecmwf_ifs025 (see CLAUDE.md), because the other NWP models do not
+    give reliable soil data. Only soil is taken from ecmwf_ifs025: the IFS
+    weather (rain, temperature) is not used by any model.
     """
 
     def __init__(self):
@@ -77,7 +69,8 @@ class IfsSoil:
             if self._map is None or dates[0] not in self._map or dates[-1] not in self._map:
                 self._load(date.fromisoformat(dates[0]), date.fromisoformat(dates[-1]))
         except Exception as e:
-            print(f"  ERROR refreshing ecmwf soil: {e}")
+            print(f"  WARNING: ecmwf_ifs025 soil refresh failed ({e}); new {label} "
+                  f"entries keep null soil, and features.py uses its pessimistic defaults")
             return
         updated = 0
         for d, entry in hf_daily.items():
@@ -94,6 +87,28 @@ class IfsSoil:
 def _avg(entries, field):
     vals = [e[field] for e in entries if e.get(field) is not None]
     return sum(vals) / len(vals) if vals else None
+
+
+def ensemble_daily_entry(date_str, entries):
+    """Average one day of daily weather across the ensemble models' entries.
+
+    Soil is left null: it comes from ecmwf_ifs025 (IfsSoil, or predict.py).
+    predict.py uses this too, so live history matches the training cache.
+    """
+    return {
+        "date":               date_str,
+        "precip_mm":          _avg(entries, "precip_mm"),
+        "rain_mm":            _avg(entries, "rain_mm"),
+        "snow_cm":            _avg(entries, "snow_cm"),
+        "temp_max_c":         _avg(entries, "temp_max_c"),
+        "temp_min_c":         _avg(entries, "temp_min_c"),
+        "soil_moisture":      None,
+        "soil_moisture_deep": None,
+        "soil_temp_0cm":      None,
+        "soil_temp_6cm":      None,
+        "soil_temp_18cm":     None,
+        "precip_prob_pct":    _avg(entries, "precip_prob_pct"),
+    }
 
 
 def _avg_hourly(model_hourlies, date_str):
@@ -136,31 +151,34 @@ def _patch_new_fields(hf_daily, hf_hourly, patch_daily, patch_hourly):
     return patched
 
 
+def _default_start():
+    """Earliest date in either cache, else HISTORY_DAYS before the first label."""
+    cached = [d for p in (NBM_CACHE, ENS_CACHE) for d in load_cache(p)["hf_daily"]]
+    if cached:
+        return date.fromisoformat(min(cached))
+    if LABELS_CSV.exists():
+        with open(LABELS_CSV, newline="", encoding="utf-8") as f:
+            dates = [r["date"] for r in csv.DictReader(f) if r.get("date")]
+        if dates:
+            return date.fromisoformat(min(dates)) - timedelta(days=HISTORY_DAYS)
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description="Extend NBM and ensemble weather caches.")
     parser.add_argument("--start", type=date.fromisoformat, default=None,
-                        help="Start date YYYY-MM-DD (default: earliest date in IFS cache)")
+                        help="Start date YYYY-MM-DD (default: earliest date in the NBM or "
+                             "ensemble cache, or 14 days before the first label)")
     parser.add_argument("--end", type=date.fromisoformat, default=None,
                         help="End date YYYY-MM-DD (default: yesterday)")
     args = parser.parse_args()
 
-    # Load main IFS cache
-    if not MAIN_CACHE.exists():
-        print("Main IFS cache not found — run train.py first.")
-        return
-    with open(MAIN_CACHE) as f:
-        main_cache = json.load(f)
-    main_hf_daily  = main_cache.get("hf_daily",  {})
-    main_hf_hourly = main_cache.get("hf_hourly", {})
-
-    ifs_dates = sorted(main_hf_daily.keys())
-    if not ifs_dates:
-        print("Main cache is empty, nothing to fetch.")
-        return
-
     # Determine date range
-    start = args.start or date.fromisoformat(ifs_dates[0])
+    start = args.start or _default_start()
     end   = args.end   or (date.today() - timedelta(days=1))
+    if start is None:
+        print("No cached dates and no labels, nothing to fetch.")
+        return
 
     if start > end:
         print(f"Start {start} is after end {end}, nothing to do.")
@@ -193,8 +211,7 @@ def main():
             daily_list, hourly_by_date = get_historical_forecast(
                 fetch_start, fetch_end, model="ncep_nbm_conus"
             )
-            # NBM doesn't provide soil moisture/temp — overlay from main cache
-            overlay_soil(daily_list, main_hf_daily)
+            # NBM doesn't provide soil moisture/temp: IfsSoil.refresh() below adds it
             for r in daily_list:
                 nbm_hf_daily[r["date"]] = r
             for d, records in hourly_by_date.items():
@@ -214,19 +231,17 @@ def main():
         print(f"  Backfilling new fields for NBM ({bf_start} → {bf_end})...")
         try:
             bf_daily, bf_hourly = get_historical_forecast(bf_start, bf_end, model="ncep_nbm_conus")
-            overlay_soil(bf_daily, main_hf_daily)
             patched = _patch_new_fields(nbm_hf_daily, nbm_hf_hourly, bf_daily, bf_hourly)
             print(f"  Patched {patched} field-values in NBM cache.")
         except Exception as e:
             print(f"  ERROR backfilling NBM: {e}")
 
-    # Fill any remaining gaps from main cache
-    for d in all_dates:
-        if d not in nbm_hf_daily and d in main_hf_daily:
-            print(f"  Gap fill from main cache: {d}")
-            nbm_hf_daily[d] = dict(main_hf_daily[d])
-        if d not in nbm_hf_hourly and d in main_hf_hourly:
-            nbm_hf_hourly[d] = main_hf_hourly[d]
+    # Days that NBM did not return stay missing (no fill from another model,
+    # see the per-model data rule in CLAUDE.md). The next run fetches them again.
+    still_missing = [d for d in all_dates if d not in nbm_hf_daily]
+    if still_missing:
+        print(f"  WARNING: {len(still_missing)} NBM day(s) still missing, "
+              f"first {still_missing[0]}, last {still_missing[-1]}")
 
     ifs_soil.refresh(nbm_hf_daily, "NBM")
 
@@ -260,7 +275,6 @@ def main():
                 daily_list, hourly_by_date = get_historical_forecast(
                     ens_fetch_start, ens_fetch_end, model=mdl
                 )
-                overlay_soil(daily_list, main_hf_daily)
                 model_dailies[mdl]  = {r["date"]: r for r in daily_list}
                 model_hourlies[mdl] = hourly_by_date
                 print(f"    Got {len(daily_list)} days")
@@ -277,26 +291,11 @@ def main():
                 if d in model_dailies.get(m, {})
             ]
             if not entries:
-                if d in main_hf_daily:
-                    ens_hf_daily[d] = dict(main_hf_daily[d])
+                # No fill from another model; the next run fetches it again.
+                print(f"  WARNING: no ensemble model returned {d}")
                 continue
 
-            main_entry  = main_hf_daily.get(d, {})
-            ens_hf_daily[d] = {
-                "date":               d,
-                "precip_mm":          _avg(entries, "precip_mm"),
-                "rain_mm":            _avg(entries, "rain_mm"),
-                "snow_cm":            _avg(entries, "snow_cm"),
-                "temp_max_c":         _avg(entries, "temp_max_c"),
-                "temp_min_c":         _avg(entries, "temp_min_c"),
-                # soil from main cache here; IfsSoil.refresh() below overwrites it
-                "soil_moisture":      main_entry.get("soil_moisture"),
-                "soil_moisture_deep": main_entry.get("soil_moisture_deep"),
-                "soil_temp_0cm":      main_entry.get("soil_temp_0cm"),
-                "soil_temp_6cm":      main_entry.get("soil_temp_6cm"),
-                "soil_temp_18cm":     main_entry.get("soil_temp_18cm"),
-                "precip_prob_pct":    _avg(entries, "precip_prob_pct"),
-            }
+            ens_hf_daily[d] = ensemble_daily_entry(d, entries)
 
         # Ensemble hourly: average precip + temp — only for missing dates
         for d in missing_ens:
@@ -304,8 +303,6 @@ def main():
                 averaged = _avg_hourly(model_hourlies, d)
                 if averaged:
                     ens_hf_hourly[d] = averaged
-                elif d in main_hf_hourly:
-                    ens_hf_hourly[d] = main_hf_hourly[d]
 
     # Backfill new fields into existing ensemble entries
     ens_needs_backfill = any("rain_mm" not in v for v in ens_hf_daily.values()) if ens_hf_daily else False
@@ -314,15 +311,17 @@ def main():
         bf_start, bf_end = date.fromisoformat(bf_dates[0]), date.fromisoformat(bf_dates[-1])
         print(f"\n=== Backfilling new fields in ensemble ({bf_start} → {bf_end}) ===")
         model_patch = {}
+        model_patch_hourly = {}
         for mdl in ENSEMBLE_MODELS:
             try:
                 dl, hl = get_historical_forecast(bf_start, bf_end, model=mdl)
-                overlay_soil(dl, main_hf_daily)
                 model_patch[mdl] = {r["date"]: r for r in dl}
+                model_patch_hourly[mdl] = hl
                 print(f"  {mdl}: {len(dl)} days")
             except Exception as e:
                 print(f"  {mdl}: ERROR {e}")
                 model_patch[mdl] = {}
+                model_patch_hourly[mdl] = {}
         patched = 0
         for d, entry in ens_hf_daily.items():
             if entry.get("rain_mm") is not None:
@@ -333,14 +332,14 @@ def main():
                 entry["snow_cm"] = _avg(entries, "snow_cm")
                 patched += 1
         print(f"  Patched rain/snow for {patched} ensemble entries.")
-        # Also patch temp_c into hourly entries
+        # Also patch the ensemble-average temp_c into hourly entries
         for d, records in ens_hf_hourly.items():
-            main_h = main_hf_hourly.get(d, [])
+            avg_h = _avg_hourly(model_patch_hourly, d)
             for i, rec in enumerate(records):
-                if rec.get("temp_c") is None and i < len(main_h) and main_h[i].get("temp_c") is not None:
-                    rec["temp_c"] = main_h[i]["temp_c"]
+                if rec.get("temp_c") is None and i < len(avg_h) and avg_h[i].get("temp_c") is not None:
+                    rec["temp_c"] = avg_h[i]["temp_c"]
 
-    # Soil for ALL ensemble entries comes from ecmwf_ifs025 (moisture + temps)
+    # Soil for ALL ensemble entries comes from ecmwf_ifs025 (moisture + temps only)
     ifs_soil.refresh(ens_hf_daily, "ensemble")
 
     ens_cache["hf_daily"]  = ens_hf_daily
