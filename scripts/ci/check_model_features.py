@@ -14,7 +14,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from features import INTRADAY_FEATURE_COLUMNS  # noqa: E402
 
 MODELS = [
-    ROOT / "model" / "model_intraday.joblib",
     ROOT / "model" / "model_intraday_nbm.joblib",
     ROOT / "model" / "model_intraday_ensemble.joblib",
 ]
@@ -38,7 +37,7 @@ def main():
             print(f"OK  {path.name}: {len(names)} features")
     if errors:
         print("\n".join(["FAIL"] + errors + [
-            "Retrain with src/train.py (all three --source values) and commit model/."]))
+            "Retrain with src/train.py --source nbm and --source ensemble, and commit model/."]))
         sys.exit(1)
 
 

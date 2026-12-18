@@ -31,11 +31,11 @@ HIGH_SIGNAL_MODELS = [m for m in MODELS if m in {
 
 BUILDERS      = Path(__file__).parent.parent
 DATA_DIR      = BUILDERS / "data"
-IFS_CACHE     = DATA_DIR / "weather_cache.json"
+NBM_CACHE     = DATA_DIR / "weather_cache_nbm.json"
 ENS_CACHE     = DATA_DIR / "weather_cache_ensemble.json"
 FETCH_CACHE   = DATA_DIR / "_model_comparison_fetch.json"
 
-# Full training range start (must match earliest hf_daily in IFS cache)
+# Full training range start (must match earliest hf_daily in the NBM cache)
 HISTORY_START = date(2025, 5, 10)
 
 
@@ -167,12 +167,13 @@ def _run_train(source: str) -> str:
 
 def run_cv_per_model(model_data: dict, hist_available: dict):
     """
-    For each model that has full training-range history, patch the IFS cache
-    and run train.py --source ifs. Also test the high-signal ensemble.
+    For each model that has full training-range history, patch the NBM cache
+    precip and run train.py --source nbm. Also test the high-signal ensemble.
+    (Before December 2026 this patched the IFS cache, which was removed.)
     """
-    print("\n=== CV per individual model (patching IFS cache precip) ===")
-    orig_ifs = json.loads(IFS_CACHE.read_text())
-    ifs_hf   = orig_ifs.get("hf_daily", {})
+    print("\n=== CV per individual model (patching NBM cache precip) ===")
+    orig_nbm = json.loads(NBM_CACHE.read_text())
+    nbm_hf   = orig_nbm.get("hf_daily", {})
 
     print(f"{'Model':<22} {'Hist avail':>12} {'CV (daily)':>16}")
     print("-" * 55)
@@ -187,18 +188,18 @@ def run_cv_per_model(model_data: dict, hist_available: dict):
             print(f"{model:<22} {'YES':>12}  {'NO FETCH DATA':>16}")
             continue
 
-        patched_hf = {d: dict(e) for d, e in ifs_hf.items()}
+        patched_hf = {d: dict(e) for d, e in nbm_hf.items()}
         for d, precip in data.items():
             if d in patched_hf:
                 patched_hf[d]["precip_mm"] = precip
                 patched_hf[d]["rain_mm"]   = precip
 
-        IFS_CACHE.write_text(json.dumps({**orig_ifs, "hf_daily": patched_hf}))
-        cv = _run_train("ifs")
+        NBM_CACHE.write_text(json.dumps({**orig_nbm, "hf_daily": patched_hf}))
+        cv = _run_train("nbm")
         print(f"{model:<22} {'YES':>12}  {cv:>16}")
 
-    IFS_CACHE.write_text(json.dumps(orig_ifs))
-    print("(IFS cache restored)")
+    NBM_CACHE.write_text(json.dumps(orig_nbm, indent=2))
+    print("(NBM cache restored)")
 
     # --- High-signal ensemble ---
     print(f"\n=== High-signal ensemble CV (models: {', '.join(HIGH_SIGNAL_MODELS)}) ===")
@@ -225,7 +226,7 @@ def run_cv_per_model(model_data: dict, hist_available: dict):
     print("(Ensemble cache restored)")
 
     print("\n=== Baseline (current caches) ===")
-    for src in ["ifs", "nbm", "ensemble"]:
+    for src in ["nbm", "ensemble"]:
         cv = _run_train(src)
         print(f"  {src:<10} {cv}")
 

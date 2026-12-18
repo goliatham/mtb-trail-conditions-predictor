@@ -14,7 +14,8 @@ DEFAULT = ROOT / "docs" / "predictions.json"
 TRAILS = ("phase1", "phase2")
 MIN_DAYS = 7
 SLOTS = 4
-MODEL_KEYS = {"ifs", "nbm", "ensemble"}
+MODEL_KEYS = {"nbm", "ensemble"}
+PRIMARY_MODELS = {"ensemble", "nbm"}   # nbm only when the Ensemble model cannot run
 
 errors = []
 
@@ -31,11 +32,11 @@ def check_scores(where, scores):
     if not isinstance(scores, dict) or set(scores) != MODEL_KEYS:
         err(where, f"model_scores keys must be {sorted(MODEL_KEYS)}, got {scores!r}")
         return
-    if not is_prob(scores["ensemble"]):
-        err(where, f"model_scores.ensemble must be in [0, 1], got {scores['ensemble']!r}")
-    for k in ("ifs", "nbm"):
+    for k in sorted(MODEL_KEYS):
         if scores[k] is not None and not is_prob(scores[k]):
             err(where, f"model_scores.{k} must be null or in [0, 1], got {scores[k]!r}")
+    if all(scores[k] is None for k in MODEL_KEYS):
+        err(where, "model_scores has no score")
 
 
 def check_slot(where, slot):
@@ -66,6 +67,14 @@ def check_day(where, day):
     for flag in ("soil_temp_defaulted", "air_temp_defaulted"):
         if flag not in sig or not isinstance(sig[flag], bool):
             err(where, f"signals.{flag} must be true or false, got {sig.get(flag)!r}")
+    primary = sig.get("primary_model")
+    if primary not in PRIMARY_MODELS:
+        err(where, f"signals.primary_model must be one of {sorted(PRIMARY_MODELS)}, got {primary!r}")
+    elif isinstance(day.get("model_scores"), dict) and day["model_scores"].get(primary) != day.get("score"):
+        err(where, f"score must equal model_scores.{primary}")
+    ms = day.get("model_signals")
+    if not isinstance(ms, dict) or set(ms) != MODEL_KEYS:
+        err(where, f"model_signals keys must be {sorted(MODEL_KEYS)}")
     gap = sig.get("creek_carried_forward_days")
     if not isinstance(gap, int) or isinstance(gap, bool) or gap < -1:
         err(where, f"signals.creek_carried_forward_days must be an int >= -1, got {gap!r}")
