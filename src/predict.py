@@ -453,6 +453,14 @@ def _confirmed_history(src_forecast: list, src_history: list, before: str,
                                    else last_surface),
             "soil_moisture_deep": (f.get("soil_moisture_deep") if f.get("soil_moisture_deep") is not None
                                    else last_deep),
+            # Soil temperature of each forecast day (ecmwf_ifs025, at midnight).
+            # Without these, build_features() took the last history day's
+            # value, so every forecast day had the same soil temperature.
+            # A missing value stays None; build_features() then uses the
+            # latest earlier day (main() logs a warning for that case).
+            "soil_temp_0cm":      f.get("soil_temp_0cm"),
+            "soil_temp_6cm":      f.get("soil_temp_6cm"),
+            "soil_temp_18cm":     f.get("soil_temp_18cm"),
             # No gauge reading for future days: hold the last observed peak
             # (see _carry_creek_forward).
             "creek_peak_ft":      creek_last,
@@ -586,6 +594,12 @@ def main():
                          if r.get("soil_moisture") is not None), 0.20)
     last_deep = next((r.get("soil_moisture_deep") for r in reversed(soil_history)
                       if r.get("soil_moisture_deep") is not None), 0.25)
+
+    no_soil_temp = [f["date"] for f in soil_forecast
+                    if any(f.get(c) is None for c in ("soil_temp_0cm", "soil_temp_6cm", "soil_temp_18cm"))]
+    if no_soil_temp:
+        print(f"  WARNING: ecmwf_ifs025 forecast has no soil temp for {', '.join(no_soil_temp)}; "
+              "later days use the latest earlier soil temp")
 
     for key, trail in TRAILS.items():
         recent_report = fetch_recent_report(trail["id"])
