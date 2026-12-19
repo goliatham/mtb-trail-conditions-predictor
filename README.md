@@ -73,4 +73,5 @@ If you change `src/features.py` or `src/train.py`, retrain both models and commi
 | `config/trusted_users.txt` | MTBProject users whose reports get extra trust |
 | `scripts/model_comparison.py` | Compares the NWP weather models against votes |
 | `scripts/eval_lake_feature.py` | Tests lake level as a model feature (offline, writes nothing) |
+| `tests/` | Unit tests; run each file with `python` (PR Checks runs them) |
 | `scripts/validate_models.py` | Weekly accuracy and data health report (no dependencies) |

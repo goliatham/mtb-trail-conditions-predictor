@@ -73,9 +73,12 @@ python src/train.py --source ensemble
 
 # Predict
 VOTES_WORKER_URL=https://mtcp-votes.mr-tony-82.workers.dev python src/predict.py
+
+# Unit tests (no pytest needed; PR Checks runs them too)
+for t in tests/test_*.py; do python "$t"; done
 ```
 
-There is no automated test suite.
+Each test file in `tests/` runs on its own with `python`.
 
 ## Conventions & Patterns
 
