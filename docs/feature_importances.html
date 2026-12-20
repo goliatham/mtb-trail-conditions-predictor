@@ -5,7 +5,7 @@
 <title>Feature Importances — MTCP</title>
 <style>
   body { font-family: monospace; padding: 1.5rem; background: #111; color: #eee; }
-  h2 { margin-bottom: 0.25rem; }
+  h2 { margin-bottom: 0.25rem; margin-top: 2rem; }
   p.sub { color: #888; margin-top: 0; font-size: 0.85rem; }
   table { border-collapse: collapse; margin-top: 1rem; }
   th, td { padding: 4px 14px; text-align: left; border-bottom: 1px solid #333; }
@@ -19,10 +19,11 @@
 </style>
 </head>
 <body>
-<h2>Intraday model — feature importances</h2>
-<p class="sub">Click a column to sort &middot; updated 2026-12-18</p>
+<p class="sub">Updated 2026-12-20</p>
+<h2 id="intraday">Intraday model — feature importances</h2>
+<p class="sub">NBM and Ensemble (gradient boosting) &middot; click a column to sort</p>
 <table id="t">
-<thead><tr><th onclick="sortBy(0)" data-col="0">Feature <span class="arrow"></span></th><th onclick="sortBy(1)" data-col="1">Ensemble <span class="arrow"></span></th><th onclick="sortBy(2)" data-col="2">NBM <span class="arrow"></span></th></tr></thead>
+<thead><tr><th onclick="sortBy('t', 0)">Feature <span class="arrow"></span></th><th onclick="sortBy('t', 1)">Ensemble <span class="arrow"></span></th><th onclick="sortBy('t', 2)">NBM <span class="arrow"></span></th></tr></thead>
 <tbody>
 <tr><td>forecast_precip_mm</td><td>0.396</td><td>0.294</td></tr>
 <tr><td>soil_moisture_deep</td><td>0.128</td><td>0.194</td></tr>
@@ -57,12 +58,30 @@
 <tr><td>consecutive_dry_days</td><td>0.000</td><td>0.000</td></tr>
 </tbody>
 </table>
+<h2 id="soil">Soil model — feature weights</h2>
+<p class="sub">Logistic regression (third score in the popup, never primary) &middot; weight = share of |coefficient|
+&middot; effect = coefficient per 1 std (+ better riding, &minus; worse)</p>
+<table id="s">
+<thead><tr><th onclick="sortBy('s', 0)">Feature <span class="arrow"></span></th><th onclick="sortBy('s', 1)">Soil weight <span class="arrow"></span></th><th onclick="sortBy('s', 2)">Effect <span class="arrow"></span></th></tr></thead>
+<tbody>
+<tr><td>min_temp_12h_c</td><td>0.279</td><td>-2.394</td></tr>
+<tr><td>slot_soil_moisture_0_9cm</td><td>0.176</td><td>-1.509</td></tr>
+<tr><td>slot_soil_moisture_0_1cm</td><td>0.176</td><td>-1.509</td></tr>
+<tr><td>hours_above0_since_freeze</td><td>0.118</td><td>+1.014</td></tr>
+<tr><td>slot_soil_temp_0cm</td><td>0.089</td><td>+0.762</td></tr>
+<tr><td>temp_at_slot_c</td><td>0.084</td><td>-0.718</td></tr>
+<tr><td>frozen_hours_12h</td><td>0.076</td><td>+0.650</td></tr>
+<tr><td>slot_soil_temp_6cm</td><td>0.002</td><td>-0.013</td></tr>
+</tbody>
+</table>
 <script>
   var asc = {};
-  function sortBy(col) {
-    var tb = document.querySelector('#t tbody');
+  function sortBy(id, col) {
+    var table = document.getElementById(id);
+    var tb = table.querySelector('tbody');
     var rows = Array.from(tb.rows);
-    var dir = asc[col] = !asc[col];
+    var key = id + col;
+    var dir = asc[key] = !asc[key];
     rows.sort(function(a, b) {
       var av = a.cells[col].textContent.trim();
       var bv = b.cells[col].textContent.trim();
@@ -71,16 +90,18 @@
       return dir ? cmp : -cmp;
     });
     rows.forEach(function(r) { tb.appendChild(r); });
-    document.querySelectorAll('th').forEach(function(th) {
+    table.querySelectorAll('th').forEach(function(th) {
       th.classList.remove('sorted');
       th.querySelector('.arrow').textContent = '';
     });
-    var th = document.querySelectorAll('th')[col];
+    var th = table.querySelectorAll('th')[col];
     th.classList.add('sorted');
     th.querySelector('.arrow').textContent = dir ? '▲' : '▼';
   }
-  // default: sort by the first model (Ensemble) desc
-  sortBy(1);
+  // default: intraday by the first model (Ensemble) desc, Soil by weight desc
+  // (asc starts true so the first sort is descending)
+  if (document.getElementById('t')) { asc['t1'] = true; sortBy('t', 1); }
+  if (document.getElementById('s')) { asc['s1'] = true; sortBy('s', 1); }
 </script>
 </body>
 </html>

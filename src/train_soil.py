@@ -92,6 +92,9 @@ def main():
     joblib.dump(model, SOIL_MODEL_PATH)
     print(f"Saved -> {SOIL_MODEL_PATH}")
 
+    from train import write_feature_importances
+    write_feature_importances()
+
 
 if __name__ == "__main__":
     main()
