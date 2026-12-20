@@ -39,6 +39,9 @@ jobs:
       - name: Train the NBM and Ensemble models on a small sample
         run: python scripts/ci/train_sample.py --labels 60 --feedback 120
 
+      - name: Train the soil model
+        run: python src/train_soil.py
+
       - name: Run predictions with the sample models
         run: |
           rm -f docs/predictions.json

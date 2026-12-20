@@ -45,6 +45,9 @@ jobs:
           python src/train.py --source nbm
           python src/train.py --source ensemble
 
+      - name: Retrain soil model (third score on the site, not primary)
+        run: python src/train_soil.py
+
       - name: Run predictions with new model
         run: |
           VOTES_WORKER_URL=https://mtcp-votes.mr-tony-82.workers.dev python src/predict.py
@@ -57,6 +60,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add model/ data/mtb_scrape_raw.csv data/user_feedback.json docs/predictions.json docs/feature_importances.html data/last_forecast.json data/feature_snapshots.json data/weather_cache_nbm.json data/weather_cache_ensemble.json data/creek_gauge.json data/lake_level.json
+          git add model/ data/mtb_scrape_raw.csv data/user_feedback.json docs/predictions.json docs/feature_importances.html data/last_forecast.json data/feature_snapshots.json data/weather_cache_nbm.json data/weather_cache_ensemble.json data/creek_gauge.json data/lake_level.json data/soil_hourly_ifs.json
           git diff --staged --quiet || git commit -m "chore: retrain model — ${{ github.event.inputs.reason }}"
           git push

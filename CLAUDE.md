@@ -71,6 +71,9 @@ python src/fetch_alt_weather.py
 python src/train.py --source nbm
 python src/train.py --source ensemble
 
+# Soil model (third score in the site popup, never primary)
+python src/train_soil.py
+
 # Predict
 VOTES_WORKER_URL=https://mtcp-votes.mr-tony-82.workers.dev python src/predict.py
 
@@ -108,6 +111,8 @@ There are two ML models: NBM and Ensemble (primary). The IFS model (`ecmwf_ifs02
 | `precip_2d`, `rain_3d_to_7d_mm`, `hours_since_rain` | From NBM data | From ensemble data |
 
 If the Ensemble model cannot run (no forecast, or a history day is missing), `predict.py` makes NBM the primary model and sets `signals.primary_model` to `"nbm"` in `predictions.json`.
+
+**Soil model** (`src/soil_model.py`, `model/model_soil.joblib`): a third, non-primary score shown only in the site popup. It uses `ecmwf_ifs025` soil at the slot hour (`data/soil_hourly_ifs.json` for training, a live hourly fetch in `predict.py`) and NBM air temperature only. If you change `src/soil_model.py` or `src/train_soil.py`, run `python src/train_soil.py` and commit `model/model_soil.joblib` and `data/soil_hourly_ifs.json`; `scripts/ci/check_model_features.py` checks the model against `SOIL_FEATURE_COLUMNS`.
 
 **Intentional exceptions — these ARE shared across both models:**
 

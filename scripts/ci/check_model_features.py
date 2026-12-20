@@ -12,32 +12,35 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from features import INTRADAY_FEATURE_COLUMNS  # noqa: E402
+from soil_model import SOIL_FEATURE_COLUMNS, SOIL_MODEL_PATH  # noqa: E402
 
 MODELS = [
-    ROOT / "model" / "model_intraday_nbm.joblib",
-    ROOT / "model" / "model_intraday_ensemble.joblib",
+    (ROOT / "model" / "model_intraday_nbm.joblib", INTRADAY_FEATURE_COLUMNS),
+    (ROOT / "model" / "model_intraday_ensemble.joblib", INTRADAY_FEATURE_COLUMNS),
+    (SOIL_MODEL_PATH, SOIL_FEATURE_COLUMNS),
 ]
 
 
 def main():
     errors = []
-    for path in MODELS:
+    for path, columns in MODELS:
         if not path.exists():
             errors.append(f"{path.name}: file is missing")
             continue
         model = joblib.load(path)
         names = list(getattr(model, "feature_names_in_", []))
-        if names != INTRADAY_FEATURE_COLUMNS:
-            missing = sorted(set(INTRADAY_FEATURE_COLUMNS) - set(names))
-            extra = sorted(set(names) - set(INTRADAY_FEATURE_COLUMNS))
-            errors.append(f"{path.name}: features do not match features.py "
+        if names != columns:
+            missing = sorted(set(columns) - set(names))
+            extra = sorted(set(names) - set(columns))
+            errors.append(f"{path.name}: features do not match the code "
                           f"(missing {missing}, extra {extra}, order differs: "
                           f"{not missing and not extra})")
         else:
             print(f"OK  {path.name}: {len(names)} features")
     if errors:
         print("\n".join(["FAIL"] + errors + [
-            "Retrain with src/train.py --source nbm and --source ensemble, and commit model/."]))
+            "Retrain with src/train.py --source nbm and --source ensemble (and src/train_soil.py "
+            "for model_soil.joblib), and commit model/."]))
         sys.exit(1)
 
 

@@ -25,6 +25,7 @@ from features import (
 )
 from fetch_alt_weather import ENSEMBLE_MODELS, _avg_hourly, ensemble_daily_entry
 from lake_level import refresh_lake_level
+from soil_model import SOIL_FEATURE_COLUMNS, SOIL_MODEL_PATH, build_soil_features, fetch_soil_forecast
 from weather import get_forecast, get_historical_forecast
 
 # Two models: NBM and Ensemble (primary). The IFS model was removed in
@@ -316,6 +317,24 @@ def _overlay_soil(entries: list, soil_entries: list) -> None:
                 entry[field] = src[field]
 
 
+def predict_soil_slots(soil_model, soil_hourly: dict, day: str, hourly: list, prev_hourly: list) -> list:
+    """Soil-model score and inputs for each slot; (None, None) where an input is missing."""
+    out = []
+    for hour in TIME_SLOTS:
+        f = build_soil_features(soil_hourly, day, hour, hourly, prev_hourly) if (soil_model and hourly) else None
+        if f is None:
+            out.append((None, None))
+            continue
+        X = pd.DataFrame([[f[c] for c in SOIL_FEATURE_COLUMNS]], columns=SOIL_FEATURE_COLUMNS)
+        out.append((round(float(soil_model.predict_proba(X)[0][1]), 3), {
+            "moisture_0_9cm": round(f["slot_soil_moisture_0_9cm"], 3),
+            "soil_temp_0cm": round(f["slot_soil_temp_0cm"], 1),
+            "frozen_hours_12h": f["frozen_hours_12h"],
+            "hours_above0_since_freeze": f["hours_above0_since_freeze"],
+        }))
+    return out
+
+
 def _load_ens_history(today: date) -> tuple:
     """Return 14 days of ensemble weather history and the number of missing days.
 
@@ -487,6 +506,8 @@ def main():
     intraday_model_nbm = joblib.load(INTRADAY_MODEL_PATH_NBM) if INTRADAY_MODEL_PATH_NBM.exists() else None
     intraday_model_ens = joblib.load(INTRADAY_MODEL_PATH_ENS) if INTRADAY_MODEL_PATH_ENS.exists() else None
     models = {"nbm": intraday_model_nbm, "ensemble": intraday_model_ens}
+    # Soil model: a third score shown on the site, never the primary model.
+    soil_model = joblib.load(SOIL_MODEL_PATH) if SOIL_MODEL_PATH.exists() else None
 
     today    = date.today()
     tomorrow = today + timedelta(days=1)
@@ -501,6 +522,14 @@ def main():
         today - timedelta(days=14), today - timedelta(days=1),
         model="ecmwf_ifs025",
     )
+    soil_hourly = {}
+    if soil_model is None:
+        print("  WARNING: model/model_soil.joblib is missing; soil model scores are null")
+    else:
+        try:
+            soil_hourly = fetch_soil_forecast()
+        except Exception as e:
+            print(f"  WARNING: hourly ecmwf_ifs025 soil fetch failed ({e}); soil model scores are null")
 
     # ── NBM ───────────────────────────────────────────────────────────────
     print("Fetching NBM forecast/history...")
@@ -680,6 +709,15 @@ def main():
                 for k, v in per.items() if models[k] and v["hourly"]
             }
 
+            pn = per.get("nbm") or {}
+            soil_slots = predict_soil_slots(soil_model, soil_hourly, day_date,
+                                            pn.get("hourly") or [], pn.get("ph") or [])
+            soil_missing = any(sc is None for sc, _ in soil_slots)
+            day_entry["signals"]["soil_model_missing"] = soil_missing
+            if soil_missing and soil_model is not None:
+                print(f"  WARNING: {key} {day_date}: soil model has no input for "
+                      f"{sum(sc is None for sc, _ in soil_slots)} slot(s); those soil scores are null")
+
             if primary in slots:
                 main_slots = slots[primary]
                 # Annotate each slot with both scores and per-model forecast precip
@@ -688,6 +726,8 @@ def main():
                         k: slots[k][j]["score"] if k in slots else None
                         for k in ("nbm", "ensemble")
                     }
+                    slot["model_scores"]["soil"] = soil_slots[j][0]
+                    slot["soil_inputs"] = soil_slots[j][1]
                     slot["model_precip"] = {
                         k: ({"fcst": slots[k][j]["precip_midnight_to_slot_mm"],
                              "precip_2d": rain[k][0], "hours_since_rain": _hsr(slots[k], j),
@@ -711,6 +751,8 @@ def main():
                 day_entry["slots"] = main_slots
                 day_entry["score"] = day_scores[primary]
                 day_entry["model_scores"] = {k: day_scores.get(k) for k in ("nbm", "ensemble")}
+                day_entry["model_scores"]["soil"] = (
+                    None if soil_missing else round(sum(sc for sc, _ in soil_slots) / len(soil_slots), 3))
             else:
                 day_entry["score"] = None
 

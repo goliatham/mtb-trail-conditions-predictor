@@ -15,6 +15,8 @@ TRAILS = ("phase1", "phase2")
 MIN_DAYS = 7
 SLOTS = 4
 MODEL_KEYS = {"nbm", "ensemble"}
+SCORE_KEYS = MODEL_KEYS | {"soil"}      # "soil" = soil model (src/soil_model.py), never primary
+SOIL_INPUT_KEYS = {"moisture_0_9cm", "soil_temp_0cm", "frozen_hours_12h", "hours_above0_since_freeze"}
 PRIMARY_MODELS = {"ensemble", "nbm"}   # nbm only when the Ensemble model cannot run
 
 errors = []
@@ -29,10 +31,10 @@ def is_prob(v):
 
 
 def check_scores(where, scores):
-    if not isinstance(scores, dict) or set(scores) != MODEL_KEYS:
-        err(where, f"model_scores keys must be {sorted(MODEL_KEYS)}, got {scores!r}")
+    if not isinstance(scores, dict) or set(scores) != SCORE_KEYS:
+        err(where, f"model_scores keys must be {sorted(SCORE_KEYS)}, got {scores!r}")
         return
-    for k in sorted(MODEL_KEYS):
+    for k in sorted(SCORE_KEYS):
         if scores[k] is not None and not is_prob(scores[k]):
             err(where, f"model_scores.{k} must be null or in [0, 1], got {scores[k]!r}")
     if all(scores[k] is None for k in MODEL_KEYS):
@@ -54,6 +56,14 @@ def check_slot(where, slot):
     mp = slot.get("model_precip")
     if mp is not None and (not isinstance(mp, dict) or set(mp) != MODEL_KEYS):
         err(where, f"model_precip keys must be {sorted(MODEL_KEYS)}")
+    si = slot.get("soil_inputs", "absent")
+    if si == "absent":
+        err(where, "missing 'soil_inputs' (null when the soil model has no score)")
+    elif si is not None and (not isinstance(si, dict) or set(si) != SOIL_INPUT_KEYS):
+        err(where, f"soil_inputs keys must be {sorted(SOIL_INPUT_KEYS)}")
+    elif "model_scores" in slot and isinstance(slot["model_scores"], dict) \
+            and (si is None) != (slot["model_scores"].get("soil") is None):
+        err(where, "soil_inputs must be null exactly when model_scores.soil is null")
 
 
 def check_day(where, day):
@@ -64,7 +74,7 @@ def check_day(where, day):
     if not is_prob(day.get("score")):
         err(where, f"score must be in [0, 1], got {day.get('score')!r}")
     sig = day.get("signals") or {}
-    for flag in ("soil_temp_defaulted", "air_temp_defaulted"):
+    for flag in ("soil_temp_defaulted", "air_temp_defaulted", "soil_model_missing"):
         if flag not in sig or not isinstance(sig[flag], bool):
             err(where, f"signals.{flag} must be true or false, got {sig.get(flag)!r}")
     primary = sig.get("primary_model")
