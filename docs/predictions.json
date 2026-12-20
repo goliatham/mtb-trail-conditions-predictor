@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:11:32.313390Z",
+  "generated_at": "2026-12-20T20:55:41.543303Z",
   "trails": {
     "phase1": {
       "trail_name": "Alum Creek Phase 1",
@@ -19,7 +19,8 @@
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 0,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -39,8 +40,8 @@
             "soil_temp_0cm": -2.1,
             "soil_temp_6cm": 1.0,
             "soil_temp_18cm": 2.9,
-            "temp_max_c": 7.2333,
-            "temp_min_c": 0.0333,
+            "temp_max_c": 7.0667,
+            "temp_min_c": -0.1,
             "days_since_rain": 5,
             "consecutive_dry_days": 4,
             "dry_surplus": 1,
@@ -67,7 +68,7 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.27,
+              "score": 0.248,
               "proba": [
                 0.73,
                 0.27
@@ -91,8 +92,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
@@ -105,16 +106,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 132.0,
-                "temp_at_slot_c": 0.9333
+                "temp_at_slot_c": 0.7958
               },
               "model_scores": {
                 "nbm": 0.376,
                 "ensemble": 0.27,
-                "soil": 0.231
+                "soil": 0.248
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.365,
-                "soil_temp_0cm": -0.8,
+                "moisture_0_9cm": 0.361,
+                "soil_temp_0cm": -1.5,
                 "frozen_hours_12h": 7,
                 "hours_above0_since_freeze": 6
               },
@@ -136,7 +137,7 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.474,
+              "score": 0.199,
               "proba": [
                 0.526,
                 0.474
@@ -160,8 +161,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
@@ -174,16 +175,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 136.0,
-                "temp_at_slot_c": 4.5333
+                "temp_at_slot_c": 4.3792
               },
               "model_scores": {
                 "nbm": 0.376,
                 "ensemble": 0.474,
-                "soil": 0.181
+                "soil": 0.199
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.362,
-                "soil_temp_0cm": 6.1,
+                "moisture_0_9cm": 0.36,
+                "soil_temp_0cm": 6.5,
                 "frozen_hours_12h": 3,
                 "hours_above0_since_freeze": 10
               },
@@ -205,7 +206,7 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.474,
+              "score": 0.119,
               "proba": [
                 0.526,
                 0.474
@@ -229,8 +230,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
@@ -243,16 +244,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 140.0,
-                "temp_at_slot_c": 6.5133
+                "temp_at_slot_c": 6.35
               },
               "model_scores": {
                 "nbm": 0.376,
                 "ensemble": 0.474,
-                "soil": 0.104
+                "soil": 0.119
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.36,
-                "soil_temp_0cm": 7.9,
+                "moisture_0_9cm": 0.358,
+                "soil_temp_0cm": 8.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 14
               },
@@ -274,7 +275,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.474,
+              "score": 0.164,
               "proba": [
                 0.526,
                 0.474
@@ -298,8 +299,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 1,
                 "forecast_precip_mm": 0.0,
@@ -312,16 +313,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 144.0,
-                "temp_at_slot_c": 3.6333
+                "temp_at_slot_c": 3.4833
               },
               "model_scores": {
                 "nbm": 0.376,
                 "ensemble": 0.474,
-                "soil": 0.142
+                "soil": 0.164
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.359,
-                "soil_temp_0cm": 4.7,
+                "moisture_0_9cm": 0.355,
+                "soil_temp_0cm": 4.6,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 18
               },
@@ -341,12 +342,12 @@
               }
             }
           ],
-          "score": 0.423,
           "model_scores": {
             "nbm": 0.376,
             "ensemble": 0.423,
-            "soil": 0.165
-          }
+            "soil": 0.183
+          },
+          "score": 0.183
         },
         {
           "date": "2026-12-21",
@@ -363,7 +364,8 @@
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 1,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -382,9 +384,9 @@
             "soil_moisture_deep": 0.3688,
             "soil_temp_0cm": 0.2,
             "soil_temp_6cm": 1.2,
-            "soil_temp_18cm": 2.7,
-            "temp_max_c": 7.5667,
-            "temp_min_c": 1.2667,
+            "soil_temp_18cm": 2.9,
+            "temp_max_c": 7.3333,
+            "temp_min_c": 1.6333,
             "days_since_rain": 6,
             "consecutive_dry_days": 5,
             "dry_surplus": 2,
@@ -411,10 +413,10 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.616,
+              "score": 0.364,
               "proba": [
-                0.384,
-                0.616
+                0.254,
+                0.746
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
@@ -434,9 +436,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -449,16 +451,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 156.0,
-                "temp_at_slot_c": 2.0542
+                "temp_at_slot_c": 2.3458
               },
               "model_scores": {
                 "nbm": 0.472,
-                "ensemble": 0.616,
-                "soil": 0.349
+                "ensemble": 0.746,
+                "soil": 0.364
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.357,
-                "soil_temp_0cm": 1.3,
+                "moisture_0_9cm": 0.355,
+                "soil_temp_0cm": 1.8,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 30
               },
@@ -480,7 +482,7 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.746,
+              "score": 0.552,
               "proba": [
                 0.254,
                 0.746
@@ -503,9 +505,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -518,16 +520,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 160.0,
-                "temp_at_slot_c": 5.2042
+                "temp_at_slot_c": 5.1958
               },
               "model_scores": {
                 "nbm": 0.472,
                 "ensemble": 0.746,
-                "soil": 0.539
+                "soil": 0.552
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.355,
-                "soil_temp_0cm": 7.3,
+                "moisture_0_9cm": 0.353,
+                "soil_temp_0cm": 7.6,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 34
               },
@@ -549,7 +551,7 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.746,
+              "score": 0.632,
               "proba": [
                 0.254,
                 0.746
@@ -572,9 +574,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -587,16 +589,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 164.0,
-                "temp_at_slot_c": 6.9367
+                "temp_at_slot_c": 6.7633
               },
               "model_scores": {
                 "nbm": 0.472,
                 "ensemble": 0.746,
-                "soil": 0.616
+                "soil": 0.632
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.353,
-                "soil_temp_0cm": 8.9,
+                "moisture_0_9cm": 0.351,
+                "soil_temp_0cm": 9.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 38
               },
@@ -618,7 +620,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.746,
+              "score": 0.65,
               "proba": [
                 0.254,
                 0.746
@@ -641,9 +643,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -656,16 +658,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 168.0,
-                "temp_at_slot_c": 4.4167
+                "temp_at_slot_c": 4.4833
               },
               "model_scores": {
                 "nbm": 0.472,
                 "ensemble": 0.746,
-                "soil": 0.657
+                "soil": 0.65
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.352,
-                "soil_temp_0cm": 0.5,
+                "moisture_0_9cm": 0.35,
+                "soil_temp_0cm": -0.5,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 42
               },
@@ -685,12 +687,12 @@
               }
             }
           ],
-          "score": 0.714,
           "model_scores": {
             "nbm": 0.472,
-            "ensemble": 0.714,
-            "soil": 0.54
-          }
+            "ensemble": 0.746,
+            "soil": 0.549
+          },
+          "score": 0.549
         },
         {
           "date": "2026-12-22",
@@ -700,14 +702,15 @@
           "signals": {
             "forecast_precip_mm": 0.0,
             "precip_2d_mm": 0.0,
-            "soil_moisture": 0.357,
+            "soil_moisture": 0.355,
             "soil_moisture_deep": 0.362,
             "sunrise": "07:51",
             "sunset": "17:09",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 2,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -722,13 +725,13 @@
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.49,
-            "soil_moisture": 0.357,
-            "soil_moisture_deep": 0.3624,
-            "soil_temp_0cm": 2.8,
-            "soil_temp_6cm": 3.9,
+            "soil_moisture": 0.355,
+            "soil_moisture_deep": 0.3622,
+            "soil_temp_0cm": 3.5,
+            "soil_temp_6cm": 4.1,
             "soil_temp_18cm": 4.4,
-            "temp_max_c": 11.1,
-            "temp_min_c": 2.2333,
+            "temp_max_c": 10.9333,
+            "temp_min_c": 2.7,
             "days_since_rain": 7,
             "consecutive_dry_days": 6,
             "dry_surplus": 3,
@@ -755,7 +758,7 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.877,
+              "score": 0.671,
               "proba": [
                 0.123,
                 0.877
@@ -774,13 +777,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -793,16 +796,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 175.0,
-                "temp_at_slot_c": 3.3417
+                "temp_at_slot_c": 3.7292
               },
               "model_scores": {
                 "nbm": 0.378,
                 "ensemble": 0.877,
-                "soil": 0.627
+                "soil": 0.671
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.352,
-                "soil_temp_0cm": 1.6,
+                "moisture_0_9cm": 0.35,
+                "soil_temp_0cm": 1.5,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -824,7 +827,7 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.877,
+              "score": 0.702,
               "proba": [
                 0.123,
                 0.877
@@ -843,13 +846,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -862,16 +865,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 179.0,
-                "temp_at_slot_c": 7.775
+                "temp_at_slot_c": 7.8458
               },
               "model_scores": {
                 "nbm": 0.378,
                 "ensemble": 0.877,
-                "soil": 0.656
+                "soil": 0.702
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.351,
-                "soil_temp_0cm": 8.6,
+                "moisture_0_9cm": 0.349,
+                "soil_temp_0cm": 8.4,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -893,7 +896,7 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.877,
+              "score": 0.7,
               "proba": [
                 0.123,
                 0.877
@@ -912,13 +915,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -931,16 +934,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 183.0,
-                "temp_at_slot_c": 10.2133
+                "temp_at_slot_c": 10.11
               },
               "model_scores": {
                 "nbm": 0.378,
                 "ensemble": 0.877,
-                "soil": 0.664
+                "soil": 0.7
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.346,
-                "soil_temp_0cm": 11.6,
+                "moisture_0_9cm": 0.347,
+                "soil_temp_0cm": 12.1,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -962,7 +965,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.905,
+              "score": 0.687,
               "proba": [
                 0.095,
                 0.905
@@ -981,13 +984,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -1000,16 +1003,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 187.0,
-                "temp_at_slot_c": 6.6667
+                "temp_at_slot_c": 6.8167
               },
               "model_scores": {
                 "nbm": 0.429,
                 "ensemble": 0.905,
-                "soil": 0.634
+                "soil": 0.687
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.346,
-                "soil_temp_0cm": 6.8,
+                "moisture_0_9cm": 0.344,
+                "soil_temp_0cm": 6.9,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -1029,29 +1032,30 @@
               }
             }
           ],
-          "score": 0.884,
           "model_scores": {
             "nbm": 0.391,
             "ensemble": 0.884,
-            "soil": 0.645
-          }
+            "soil": 0.69
+          },
+          "score": 0.69
         },
         {
           "date": "2026-12-23",
           "day_name": "Wed Dec 23",
-          "signal": "17.3mm rain forecast",
-          "forecast_precip_mm": 17.266666666666666,
+          "signal": "19.3mm rain forecast",
+          "forecast_precip_mm": 19.3,
           "signals": {
-            "forecast_precip_mm": 17.3,
+            "forecast_precip_mm": 19.3,
             "precip_2d_mm": 0.0,
-            "soil_moisture": 0.352,
-            "soil_moisture_deep": 0.357,
+            "soil_moisture": 0.35,
+            "soil_moisture_deep": 0.356,
             "sunrise": "07:51",
             "sunset": "17:10",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 3,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -1066,17 +1070,17 @@
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0233,
-            "soil_moisture": 0.352,
-            "soil_moisture_deep": 0.3574,
-            "soil_temp_0cm": 0.8,
-            "soil_temp_6cm": 2.5,
+            "soil_moisture": 0.35,
+            "soil_moisture_deep": 0.3563,
+            "soil_temp_0cm": 0.5,
+            "soil_temp_6cm": 2.3,
             "soil_temp_18cm": 4.7,
-            "temp_max_c": 14.1667,
-            "temp_min_c": 7.1667,
+            "temp_max_c": 13.9667,
+            "temp_min_c": 7.1,
             "days_since_rain": 8,
             "consecutive_dry_days": 7,
             "dry_surplus": 4,
-            "forecast_precip_mm": 17.2667,
+            "forecast_precip_mm": 19.3,
             "prior_report_score": 0.0,
             "trail_id": 0,
             "creek_peak_1d_ft": 3.53,
@@ -1085,12 +1089,12 @@
           },
           "model_signals": {
             "nbm": {
-              "forecast_precip_mm": 20.8,
+              "forecast_precip_mm": 19.6,
               "precip_2d": 0.0,
               "rain_3d_to_7d_mm": 1.2
             },
             "ensemble": {
-              "forecast_precip_mm": 17.3,
+              "forecast_precip_mm": 19.3,
               "precip_2d": 0.0,
               "rain_3d_to_7d_mm": 1.1
             }
@@ -1099,13 +1103,13 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.125,
+              "score": 0.092,
               "proba": [
-                0.875,
-                0.125
+                0.906,
+                0.094
               ],
-              "precip_midnight_to_slot_mm": 6.7,
-              "precip_3h_before_slot_mm": 4.7,
+              "precip_midnight_to_slot_mm": 7.0,
+              "precip_3h_before_slot_mm": 5.1,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
@@ -1118,47 +1122,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 4,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 6.7333,
-                "precip_3h_before_slot_mm": 4.6533,
+                "precip_midnight_to_slot_mm": 6.9667,
+                "precip_3h_before_slot_mm": 5.0867,
                 "hour": 7,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 8.0417
+                "temp_at_slot_c": 7.9583
               },
               "model_scores": {
                 "nbm": 0.03,
-                "ensemble": 0.125,
-                "soil": 0.054
+                "ensemble": 0.094,
+                "soil": 0.092
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.383,
-                "soil_temp_0cm": 6.9,
+                "moisture_0_9cm": 0.371,
+                "soil_temp_0cm": 6.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 7.0,
+                  "fcst": 4.5,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 6.7,
+                  "fcst": 7.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -1168,13 +1172,13 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.042,
+              "score": 0.009,
               "proba": [
-                0.958,
-                0.042
+                0.969,
+                0.031
               ],
-              "precip_midnight_to_slot_mm": 11.7,
-              "precip_3h_before_slot_mm": 3.1,
+              "precip_midnight_to_slot_mm": 13.6,
+              "precip_3h_before_slot_mm": 4.5,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
@@ -1187,47 +1191,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 4,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 11.67,
-                "precip_3h_before_slot_mm": 3.13,
+                "precip_midnight_to_slot_mm": 13.57,
+                "precip_3h_before_slot_mm": 4.53,
                 "hour": 11,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 11.5417
+                "temp_at_slot_c": 11.3917
               },
               "model_scores": {
                 "nbm": 0.03,
-                "ensemble": 0.042,
+                "ensemble": 0.031,
                 "soil": 0.009
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.434,
-                "soil_temp_0cm": 10.4,
+                "moisture_0_9cm": 0.435,
+                "soil_temp_0cm": 9.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 12.0,
+                  "fcst": 10.2,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 11.7,
+                  "fcst": 13.6,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -1237,13 +1241,13 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.047,
+              "score": 0.015,
               "proba": [
-                0.953,
-                0.047
+                0.965,
+                0.035
               ],
-              "precip_midnight_to_slot_mm": 15.1,
-              "precip_3h_before_slot_mm": 2.5,
+              "precip_midnight_to_slot_mm": 17.6,
+              "precip_3h_before_slot_mm": 2.9,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
@@ -1256,47 +1260,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 4,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 15.1167,
-                "precip_3h_before_slot_mm": 2.5033,
+                "precip_midnight_to_slot_mm": 17.5833,
+                "precip_3h_before_slot_mm": 2.9033,
                 "hour": 15,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 13.4667
+                "temp_at_slot_c": 13.28
               },
               "model_scores": {
                 "nbm": 0.03,
-                "ensemble": 0.047,
+                "ensemble": 0.035,
                 "soil": 0.015
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.419,
-                "soil_temp_0cm": 13.9,
+                "moisture_0_9cm": 0.422,
+                "soil_temp_0cm": 12.1,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 16.0,
+                  "fcst": 15.3,
                   "precip_2d": 0.0,
                   "hours_since_rain": 2,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 15.1,
+                  "fcst": 17.6,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -1306,12 +1310,12 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.047,
+              "score": 0.007,
               "proba": [
-                0.953,
-                0.047
+                0.965,
+                0.035
               ],
-              "precip_midnight_to_slot_mm": 17.5,
+              "precip_midnight_to_slot_mm": 20.1,
               "precip_3h_before_slot_mm": 1.8,
               "features": {
                 "precip_1d_mm": 0.0,
@@ -1325,47 +1329,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 4,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 17.5167,
+                "precip_midnight_to_slot_mm": 20.05,
                 "precip_3h_before_slot_mm": 1.7833,
                 "hour": 19,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 10.6667
+                "temp_at_slot_c": 10.5333
               },
               "model_scores": {
                 "nbm": 0.032,
-                "ensemble": 0.047,
-                "soil": 0.016
+                "ensemble": 0.035,
+                "soil": 0.007
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.41,
-                "soil_temp_0cm": 12.5,
+                "moisture_0_9cm": 0.438,
+                "soil_temp_0cm": 11.8,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 17.6,
+                  "fcst": 16.5,
                   "precip_2d": 0.0,
                   "hours_since_rain": 6,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 17.5,
+                  "fcst": 20.1,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -1373,54 +1377,55 @@
               }
             }
           ],
-          "score": 0.065,
           "model_scores": {
             "nbm": 0.03,
-            "ensemble": 0.065,
-            "soil": 0.024
-          }
+            "ensemble": 0.049,
+            "soil": 0.031
+          },
+          "score": 0.031
         },
         {
           "date": "2026-12-24",
           "day_name": "Thu Dec 24",
-          "signal": "6.4mm rain forecast",
-          "forecast_precip_mm": 6.433333333333334,
+          "signal": "6.0mm rain forecast",
+          "forecast_precip_mm": 6.033333333333334,
           "signals": {
-            "forecast_precip_mm": 6.4,
-            "precip_2d_mm": 17.3,
-            "soil_moisture": 0.346,
+            "forecast_precip_mm": 6.0,
+            "precip_2d_mm": 19.3,
+            "soil_moisture": 0.344,
             "soil_moisture_deep": 0.353,
             "sunrise": "07:52",
             "sunset": "17:10",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 4,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
-            "precip_1d_mm": 17.2667,
-            "precip_3d_mm": 17.2667,
-            "precip_7d_mm": 18.3,
-            "rain_1d_mm": 17.2667,
-            "rain_2d_mm": 17.2667,
-            "rain_3d_mm": 17.2667,
+            "precip_1d_mm": 19.3,
+            "precip_3d_mm": 19.3,
+            "precip_7d_mm": 20.3333,
+            "rain_1d_mm": 19.3,
+            "rain_2d_mm": 19.3,
+            "rain_3d_mm": 19.3,
             "rain_3d_to_7d_mm": 1.0333,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0,
-            "soil_moisture": 0.346,
-            "soil_moisture_deep": 0.3532,
-            "soil_temp_0cm": 5.8,
-            "soil_temp_6cm": 6.1,
-            "soil_temp_18cm": 6.1,
-            "temp_max_c": 10.05,
-            "temp_min_c": -0.65,
+            "soil_moisture": 0.344,
+            "soil_moisture_deep": 0.353,
+            "soil_temp_0cm": 4.6,
+            "soil_temp_6cm": 5.7,
+            "soil_temp_18cm": 6.2,
+            "temp_max_c": 10.3,
+            "temp_min_c": -0.6,
             "days_since_rain": 0,
             "consecutive_dry_days": 0,
             "dry_surplus": -3,
-            "forecast_precip_mm": 6.4333,
+            "forecast_precip_mm": 6.0333,
             "prior_report_score": 0.0,
             "trail_id": 0,
             "creek_peak_1d_ft": 3.53,
@@ -1429,13 +1434,13 @@
           },
           "model_signals": {
             "nbm": {
-              "forecast_precip_mm": 3.8,
-              "precip_2d": 20.8,
+              "forecast_precip_mm": 2.6,
+              "precip_2d": 19.6,
               "rain_3d_to_7d_mm": 1.2
             },
             "ensemble": {
-              "forecast_precip_mm": 6.4,
-              "precip_2d": 17.3,
+              "forecast_precip_mm": 6.0,
+              "precip_2d": 19.3,
               "rain_3d_to_7d_mm": 1.0
             }
           },
@@ -1443,68 +1448,68 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.015,
+              "score": 0.197,
               "proba": [
                 0.985,
                 0.015
               ],
-              "precip_midnight_to_slot_mm": 4.8,
-              "precip_3h_before_slot_mm": 1.5,
+              "precip_midnight_to_slot_mm": 3.7,
+              "precip_3h_before_slot_mm": 1.3,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 4.8467,
-                "precip_3h_before_slot_mm": 1.4867,
+                "precip_midnight_to_slot_mm": 3.68,
+                "precip_3h_before_slot_mm": 1.2533,
                 "hour": 7,
-                "hours_since_rain": 1.0,
-                "temp_at_slot_c": 0.6875
+                "hours_since_rain": 6.0,
+                "temp_at_slot_c": 0.7625
               },
               "model_scores": {
-                "nbm": 0.018,
+                "nbm": 0.029,
                 "ensemble": 0.015,
-                "soil": 0.211
+                "soil": 0.197
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.406,
-                "soil_temp_0cm": -0.6,
+                "moisture_0_9cm": 0.41,
+                "soil_temp_0cm": 1.6,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 2.9,
-                  "precip_2d": 20.8,
+                  "fcst": 2.4,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 6,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 4.8,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 1,
+                  "fcst": 3.7,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 6,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
@@ -1512,68 +1517,68 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.024,
+              "score": 0.418,
               "proba": [
                 0.976,
                 0.024
               ],
-              "precip_midnight_to_slot_mm": 5.4,
-              "precip_3h_before_slot_mm": 0.1,
+              "precip_midnight_to_slot_mm": 4.1,
+              "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 5.42,
-                "precip_3h_before_slot_mm": 0.1,
+                "precip_midnight_to_slot_mm": 4.0867,
+                "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
-                "hours_since_rain": 4.0,
-                "temp_at_slot_c": 6.0375
+                "hours_since_rain": 10.0,
+                "temp_at_slot_c": 6.2125
               },
               "model_scores": {
-                "nbm": 0.018,
+                "nbm": 0.036,
                 "ensemble": 0.024,
-                "soil": 0.368
+                "soil": 0.418
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.401,
-                "soil_temp_0cm": 0.4,
+                "moisture_0_9cm": 0.404,
+                "soil_temp_0cm": 2.1,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 3.5,
-                  "precip_2d": 20.8,
+                  "fcst": 2.6,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 10,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 5.4,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 4,
+                  "fcst": 4.1,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 10,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
@@ -1581,68 +1586,68 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.024,
+              "score": 0.018,
               "proba": [
                 0.976,
                 0.024
               ],
-              "precip_midnight_to_slot_mm": 5.5,
-              "precip_3h_before_slot_mm": 0.1,
+              "precip_midnight_to_slot_mm": 4.1,
+              "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 5.52,
-                "precip_3h_before_slot_mm": 0.0667,
+                "precip_midnight_to_slot_mm": 4.0867,
+                "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
-                "hours_since_rain": 8.0,
-                "temp_at_slot_c": 8.98
+                "hours_since_rain": 14.0,
+                "temp_at_slot_c": 9.21
               },
               "model_scores": {
-                "nbm": 0.018,
+                "nbm": 0.036,
                 "ensemble": 0.024,
-                "soil": 0.422
+                "soil": 0.018
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.396,
-                "soil_temp_0cm": 0.7,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 48
+                "moisture_0_9cm": 0.397,
+                "soil_temp_0cm": 2.5,
+                "frozen_hours_12h": 2,
+                "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 3.8,
-                  "precip_2d": 20.8,
+                  "fcst": 2.6,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 14,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 5.5,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 8,
+                  "fcst": 4.1,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 14,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
@@ -1650,117 +1655,118 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.024,
+              "score": 0.046,
               "proba": [
                 0.976,
                 0.024
               ],
-              "precip_midnight_to_slot_mm": 5.5,
+              "precip_midnight_to_slot_mm": 4.1,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 0,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 5.52,
+                "precip_midnight_to_slot_mm": 4.0867,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
-                "hours_since_rain": 12.0,
-                "temp_at_slot_c": 4.7
+                "hours_since_rain": 18.0,
+                "temp_at_slot_c": 4.85
               },
               "model_scores": {
-                "nbm": 0.029,
+                "nbm": 0.048,
                 "ensemble": 0.024,
-                "soil": 0.017
+                "soil": 0.046
               },
               "soil_inputs": {
                 "moisture_0_9cm": 0.393,
-                "soil_temp_0cm": -1.9,
-                "frozen_hours_12h": 2,
+                "soil_temp_0cm": -1.8,
+                "frozen_hours_12h": 6,
                 "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 3.8,
-                  "precip_2d": 20.8,
+                  "fcst": 2.6,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 18,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 5.5,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 12,
+                  "fcst": 4.1,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 18,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
             }
           ],
-          "score": 0.022,
           "model_scores": {
-            "nbm": 0.021,
+            "nbm": 0.037,
             "ensemble": 0.022,
-            "soil": 0.254
-          }
+            "soil": 0.17
+          },
+          "score": 0.17
         },
         {
           "date": "2026-12-25",
           "day_name": "Fri Dec 25",
-          "signal": "6.4mm rain yesterday",
+          "signal": "6.0mm rain yesterday",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
-            "precip_2d_mm": 23.7,
-            "soil_moisture": 0.422,
-            "soil_moisture_deep": 0.414,
+            "precip_2d_mm": 25.3,
+            "soil_moisture": 0.424,
+            "soil_moisture_deep": 0.424,
             "sunrise": "07:52",
             "sunset": "17:11",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 5,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
-            "precip_1d_mm": 6.4333,
-            "precip_3d_mm": 23.7,
-            "precip_7d_mm": 24.0,
-            "rain_1d_mm": 6.4333,
-            "rain_2d_mm": 23.7,
-            "rain_3d_mm": 23.7,
+            "precip_1d_mm": 6.0333,
+            "precip_3d_mm": 25.3333,
+            "precip_7d_mm": 25.6333,
+            "rain_1d_mm": 6.0333,
+            "rain_2d_mm": 25.3333,
+            "rain_3d_mm": 25.3333,
             "rain_3d_to_7d_mm": 0.3,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0,
-            "soil_moisture": 0.422,
-            "soil_moisture_deep": 0.4139,
-            "soil_temp_0cm": 10.9,
-            "soil_temp_6cm": 10.4,
-            "soil_temp_18cm": 8.8,
-            "temp_max_c": 3.5,
-            "temp_min_c": -2.4,
+            "soil_moisture": 0.424,
+            "soil_moisture_deep": 0.424,
+            "soil_temp_0cm": 12.6,
+            "soil_temp_6cm": 11.2,
+            "soil_temp_18cm": 8.6,
+            "temp_max_c": 3.0,
+            "temp_min_c": -2.35,
             "days_since_rain": 0,
             "consecutive_dry_days": 0,
             "dry_surplus": -3,
@@ -1774,12 +1780,12 @@
           "model_signals": {
             "nbm": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 24.6,
+              "precip_2d": 22.2,
               "rain_3d_to_7d_mm": 0.0
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 23.7,
+              "precip_2d": 25.3,
               "rain_3d_to_7d_mm": 0.3
             }
           },
@@ -1787,32 +1793,32 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.058,
+              "score": 0.312,
               "proba": [
-                0.942,
-                0.058
+                0.938,
+                0.062
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
                 "forecast_precip_mm": 0.0,
@@ -1824,31 +1830,31 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
-                "hours_since_rain": 24.0,
-                "temp_at_slot_c": -1.6625
+                "hours_since_rain": 30.0,
+                "temp_at_slot_c": -1.6813
               },
               "model_scores": {
-                "nbm": 0.1,
-                "ensemble": 0.058,
-                "soil": 0.334
+                "nbm": 0.088,
+                "ensemble": 0.062,
+                "soil": 0.312
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.385,
-                "soil_temp_0cm": -3.4,
+                "moisture_0_9cm": 0.387,
+                "soil_temp_0cm": -3.3,
                 "frozen_hours_12h": 12,
                 "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 30,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 24,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 30,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
@@ -1856,32 +1862,32 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.062,
+              "score": 0.332,
               "proba": [
-                0.938,
-                0.062
+                0.923,
+                0.077
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
                 "forecast_precip_mm": 0.0,
@@ -1893,31 +1899,31 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
-                "hours_since_rain": 28.0,
-                "temp_at_slot_c": 1.2875
+                "hours_since_rain": 34.0,
+                "temp_at_slot_c": 0.9937
               },
               "model_scores": {
-                "nbm": 0.224,
-                "ensemble": 0.062,
-                "soil": 0.35
+                "nbm": 0.2,
+                "ensemble": 0.077,
+                "soil": 0.332
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.382,
-                "soil_temp_0cm": -1.3,
+                "moisture_0_9cm": 0.384,
+                "soil_temp_0cm": -0.9,
                 "frozen_hours_12h": 12,
-                "hours_above0_since_freeze": 1
+                "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 34,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 28,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 34,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
@@ -1925,32 +1931,32 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.152,
+              "score": 0.265,
               "proba": [
-                0.848,
-                0.152
+                0.831,
+                0.169
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
                 "forecast_precip_mm": 0.0,
@@ -1962,31 +1968,31 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
-                "hours_since_rain": 32.0,
-                "temp_at_slot_c": 2.91
+                "hours_since_rain": 38.0,
+                "temp_at_slot_c": 2.465
               },
               "model_scores": {
-                "nbm": 0.224,
-                "ensemble": 0.152,
-                "soil": 0.27
+                "nbm": 0.2,
+                "ensemble": 0.169,
+                "soil": 0.265
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.378,
-                "soil_temp_0cm": 0.0,
-                "frozen_hours_12h": 8,
-                "hours_above0_since_freeze": 5
+                "moisture_0_9cm": 0.382,
+                "soil_temp_0cm": -0.6,
+                "frozen_hours_12h": 9,
+                "hours_above0_since_freeze": 4
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 38,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 32,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 38,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
@@ -1994,7 +2000,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.077,
+              "score": 0.174,
               "proba": [
                 0.923,
                 0.077
@@ -2002,24 +2008,24 @@
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -3,
                 "forecast_precip_mm": 0.0,
@@ -2031,42 +2037,42 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
-                "hours_since_rain": 36.0,
-                "temp_at_slot_c": 0.55
+                "hours_since_rain": 42.0,
+                "temp_at_slot_c": 0.325
               },
               "model_scores": {
-                "nbm": 0.224,
+                "nbm": 0.2,
                 "ensemble": 0.077,
-                "soil": 0.162
+                "soil": 0.174
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.377,
-                "soil_temp_0cm": -4.1,
-                "frozen_hours_12h": 4,
-                "hours_above0_since_freeze": 9
+                "moisture_0_9cm": 0.379,
+                "soil_temp_0cm": -4.5,
+                "frozen_hours_12h": 5,
+                "hours_above0_since_freeze": 8
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 42,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 36,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 42,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
             }
           ],
-          "score": 0.087,
           "model_scores": {
-            "nbm": 0.193,
-            "ensemble": 0.087,
-            "soil": 0.279
-          }
+            "nbm": 0.172,
+            "ensemble": 0.096,
+            "soil": 0.271
+          },
+          "score": 0.271
         },
         {
           "date": "2026-12-26",
@@ -2075,36 +2081,37 @@
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
-            "precip_2d_mm": 6.4,
-            "soil_moisture": 0.39,
-            "soil_moisture_deep": 0.396,
+            "precip_2d_mm": 6.0,
+            "soil_moisture": 0.391,
+            "soil_moisture_deep": 0.398,
             "sunrise": "07:52",
             "sunset": "17:12",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 6,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
             "precip_1d_mm": 0.0,
-            "precip_3d_mm": 23.7,
-            "precip_7d_mm": 23.7,
+            "precip_3d_mm": 25.3333,
+            "precip_7d_mm": 25.3333,
             "rain_1d_mm": 0.0,
-            "rain_2d_mm": 6.4333,
-            "rain_3d_mm": 23.7,
-            "rain_3d_to_7d_mm": 17.2667,
+            "rain_2d_mm": 6.0333,
+            "rain_3d_mm": 25.3333,
+            "rain_3d_to_7d_mm": 19.3,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0,
-            "soil_moisture": 0.39,
-            "soil_moisture_deep": 0.3963,
-            "soil_temp_0cm": -3.4,
-            "soil_temp_6cm": 0.7,
-            "soil_temp_18cm": 4.4,
-            "temp_max_c": 8.0,
-            "temp_min_c": 2.45,
+            "soil_moisture": 0.391,
+            "soil_moisture_deep": 0.3982,
+            "soil_temp_0cm": -2.3,
+            "soil_temp_6cm": 1.2,
+            "soil_temp_18cm": 5.1,
+            "temp_max_c": 7.1,
+            "temp_min_c": 1.95,
             "days_since_rain": 1,
             "consecutive_dry_days": 1,
             "dry_surplus": -2,
@@ -2118,20 +2125,20 @@
           "model_signals": {
             "nbm": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 3.8,
-              "rain_3d_to_7d_mm": 20.8
+              "precip_2d": 2.6,
+              "rain_3d_to_7d_mm": 19.6
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 6.4,
-              "rain_3d_to_7d_mm": 17.3
+              "precip_2d": 6.0,
+              "rain_3d_to_7d_mm": 19.3
             }
           },
           "slots": [
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.412,
+              "score": 0.038,
               "proba": [
                 0.588,
                 0.412
@@ -2140,23 +2147,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -2168,39 +2175,39 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
-                "hours_since_rain": 48.0,
-                "temp_at_slot_c": 3.1438
+                "hours_since_rain": 54.0,
+                "temp_at_slot_c": 2.5938
               },
               "model_scores": {
-                "nbm": 0.144,
+                "nbm": 0.221,
                 "ensemble": 0.412,
-                "soil": 0.088
+                "soil": 0.038
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.373,
-                "soil_temp_0cm": -3.8,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 21
+                "moisture_0_9cm": 0.377,
+                "soil_temp_0cm": -4.4,
+                "frozen_hours_12h": 4,
+                "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 54,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 48,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 54,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             },
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.412,
+              "score": 0.082,
               "proba": [
                 0.588,
                 0.412
@@ -2209,23 +2216,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -2237,39 +2244,39 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
-                "hours_since_rain": 52.0,
-                "temp_at_slot_c": 5.9188
+                "hours_since_rain": 58.0,
+                "temp_at_slot_c": 5.1687
               },
               "model_scores": {
                 "nbm": 0.144,
                 "ensemble": 0.412,
-                "soil": 0.161
+                "soil": 0.082
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.372,
-                "soil_temp_0cm": 4.3,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 25
+                "moisture_0_9cm": 0.374,
+                "soil_temp_0cm": 1.3,
+                "frozen_hours_12h": 5,
+                "hours_above0_since_freeze": 4
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 58,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 52,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 58,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             },
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.412,
+              "score": 0.113,
               "proba": [
                 0.588,
                 0.412
@@ -2278,23 +2285,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -2306,39 +2313,39 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
-                "hours_since_rain": 56.0,
-                "temp_at_slot_c": 7.445
+                "hours_since_rain": 62.0,
+                "temp_at_slot_c": 6.585
               },
               "model_scores": {
                 "nbm": 0.144,
                 "ensemble": 0.412,
-                "soil": 0.21
+                "soil": 0.113
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.37,
-                "soil_temp_0cm": 5.1,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 29
+                "moisture_0_9cm": 0.372,
+                "soil_temp_0cm": 2.1,
+                "frozen_hours_12h": 5,
+                "hours_above0_since_freeze": 8
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 62,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 56,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 62,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             },
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.412,
+              "score": 0.067,
               "proba": [
                 0.588,
                 0.412
@@ -2347,23 +2354,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -2375,52 +2382,52 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
-                "hours_since_rain": 60.0,
-                "temp_at_slot_c": 5.225
+                "hours_since_rain": 66.0,
+                "temp_at_slot_c": 4.525
               },
               "model_scores": {
                 "nbm": 0.144,
                 "ensemble": 0.412,
-                "soil": 0.236
+                "soil": 0.067
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.367,
-                "soil_temp_0cm": -1.6,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 33
+                "moisture_0_9cm": 0.371,
+                "soil_temp_0cm": -2.0,
+                "frozen_hours_12h": 1,
+                "hours_above0_since_freeze": 12
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 66,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 60,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 66,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             }
           ],
-          "score": 0.412,
           "model_scores": {
-            "nbm": 0.144,
+            "nbm": 0.163,
             "ensemble": 0.412,
-            "soil": 0.174
-          }
+            "soil": 0.075
+          },
+          "score": 0.075
         }
       ],
       "recent_report": {
-        "date": "2026-12-13",
-        "hours_ago": 168,
+        "date": "2026-12-12",
+        "hours_ago": null,
         "color": "yellow",
         "label": 1,
         "username": "darren-z",
         "trusted": false,
-        "comment": "7 days ago: Some Mud"
+        "comment": "Some Mud"
       }
     },
     "phase2": {
@@ -2441,7 +2448,8 @@
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 0,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -2461,8 +2469,8 @@
             "soil_temp_0cm": -2.1,
             "soil_temp_6cm": 1.0,
             "soil_temp_18cm": 2.9,
-            "temp_max_c": 7.2333,
-            "temp_min_c": 0.0333,
+            "temp_max_c": 7.0667,
+            "temp_min_c": -0.1,
             "days_since_rain": 5,
             "consecutive_dry_days": 4,
             "dry_surplus": 2,
@@ -2489,7 +2497,7 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.387,
+              "score": 0.248,
               "proba": [
                 0.613,
                 0.387
@@ -2513,8 +2521,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -2527,16 +2535,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 132.0,
-                "temp_at_slot_c": 0.9333
+                "temp_at_slot_c": 0.7958
               },
               "model_scores": {
                 "nbm": 0.445,
                 "ensemble": 0.387,
-                "soil": 0.231
+                "soil": 0.248
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.365,
-                "soil_temp_0cm": -0.8,
+                "moisture_0_9cm": 0.361,
+                "soil_temp_0cm": -1.5,
                 "frozen_hours_12h": 7,
                 "hours_above0_since_freeze": 6
               },
@@ -2558,7 +2566,7 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.606,
+              "score": 0.199,
               "proba": [
                 0.394,
                 0.606
@@ -2582,8 +2590,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -2596,16 +2604,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 136.0,
-                "temp_at_slot_c": 4.5333
+                "temp_at_slot_c": 4.3792
               },
               "model_scores": {
                 "nbm": 0.445,
                 "ensemble": 0.606,
-                "soil": 0.181
+                "soil": 0.199
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.362,
-                "soil_temp_0cm": 6.1,
+                "moisture_0_9cm": 0.36,
+                "soil_temp_0cm": 6.5,
                 "frozen_hours_12h": 3,
                 "hours_above0_since_freeze": 10
               },
@@ -2627,7 +2635,7 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.606,
+              "score": 0.119,
               "proba": [
                 0.394,
                 0.606
@@ -2651,8 +2659,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -2665,16 +2673,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 140.0,
-                "temp_at_slot_c": 6.5133
+                "temp_at_slot_c": 6.35
               },
               "model_scores": {
                 "nbm": 0.445,
                 "ensemble": 0.606,
-                "soil": 0.104
+                "soil": 0.119
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.36,
-                "soil_temp_0cm": 7.9,
+                "moisture_0_9cm": 0.358,
+                "soil_temp_0cm": 8.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 14
               },
@@ -2696,7 +2704,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.606,
+              "score": 0.164,
               "proba": [
                 0.394,
                 0.606
@@ -2720,8 +2728,8 @@
                 "soil_temp_0cm": -2.1,
                 "soil_temp_6cm": 1.0,
                 "soil_temp_18cm": 2.9,
-                "temp_max_c": 7.2333,
-                "temp_min_c": 0.0333,
+                "temp_max_c": 7.0667,
+                "temp_min_c": -0.1,
                 "consecutive_dry_days": 4,
                 "dry_surplus": 2,
                 "forecast_precip_mm": 0.0,
@@ -2734,16 +2742,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 144.0,
-                "temp_at_slot_c": 3.6333
+                "temp_at_slot_c": 3.4833
               },
               "model_scores": {
                 "nbm": 0.445,
                 "ensemble": 0.606,
-                "soil": 0.142
+                "soil": 0.164
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.359,
-                "soil_temp_0cm": 4.7,
+                "moisture_0_9cm": 0.355,
+                "soil_temp_0cm": 4.6,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 18
               },
@@ -2763,12 +2771,12 @@
               }
             }
           ],
-          "score": 0.551,
           "model_scores": {
             "nbm": 0.445,
             "ensemble": 0.551,
-            "soil": 0.165
-          }
+            "soil": 0.183
+          },
+          "score": 0.183
         },
         {
           "date": "2026-12-21",
@@ -2785,7 +2793,8 @@
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 1,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -2804,9 +2813,9 @@
             "soil_moisture_deep": 0.3688,
             "soil_temp_0cm": 0.2,
             "soil_temp_6cm": 1.2,
-            "soil_temp_18cm": 2.7,
-            "temp_max_c": 7.5667,
-            "temp_min_c": 1.2667,
+            "soil_temp_18cm": 2.9,
+            "temp_max_c": 7.3333,
+            "temp_min_c": 1.6333,
             "days_since_rain": 6,
             "consecutive_dry_days": 5,
             "dry_surplus": 3,
@@ -2833,10 +2842,10 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.733,
+              "score": 0.364,
               "proba": [
-                0.267,
-                0.733
+                0.166,
+                0.834
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
@@ -2856,9 +2865,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -2871,16 +2880,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 156.0,
-                "temp_at_slot_c": 2.0542
+                "temp_at_slot_c": 2.3458
               },
               "model_scores": {
                 "nbm": 0.543,
-                "ensemble": 0.733,
-                "soil": 0.349
+                "ensemble": 0.834,
+                "soil": 0.364
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.357,
-                "soil_temp_0cm": 1.3,
+                "moisture_0_9cm": 0.355,
+                "soil_temp_0cm": 1.8,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 30
               },
@@ -2902,7 +2911,7 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.834,
+              "score": 0.552,
               "proba": [
                 0.166,
                 0.834
@@ -2925,9 +2934,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -2940,16 +2949,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 160.0,
-                "temp_at_slot_c": 5.2042
+                "temp_at_slot_c": 5.1958
               },
               "model_scores": {
                 "nbm": 0.543,
                 "ensemble": 0.834,
-                "soil": 0.539
+                "soil": 0.552
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.355,
-                "soil_temp_0cm": 7.3,
+                "moisture_0_9cm": 0.353,
+                "soil_temp_0cm": 7.6,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 34
               },
@@ -2971,7 +2980,7 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.834,
+              "score": 0.632,
               "proba": [
                 0.166,
                 0.834
@@ -2994,9 +3003,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -3009,16 +3018,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 164.0,
-                "temp_at_slot_c": 6.9367
+                "temp_at_slot_c": 6.7633
               },
               "model_scores": {
                 "nbm": 0.543,
                 "ensemble": 0.834,
-                "soil": 0.616
+                "soil": 0.632
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.353,
-                "soil_temp_0cm": 8.9,
+                "moisture_0_9cm": 0.351,
+                "soil_temp_0cm": 9.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 38
               },
@@ -3040,7 +3049,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.834,
+              "score": 0.65,
               "proba": [
                 0.166,
                 0.834
@@ -3063,9 +3072,9 @@
                 "soil_moisture_deep": 0.3688,
                 "soil_temp_0cm": 0.2,
                 "soil_temp_6cm": 1.2,
-                "soil_temp_18cm": 2.7,
-                "temp_max_c": 7.5667,
-                "temp_min_c": 1.2667,
+                "soil_temp_18cm": 2.9,
+                "temp_max_c": 7.3333,
+                "temp_min_c": 1.6333,
                 "consecutive_dry_days": 5,
                 "dry_surplus": 3,
                 "forecast_precip_mm": 0.0,
@@ -3078,16 +3087,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 168.0,
-                "temp_at_slot_c": 4.4167
+                "temp_at_slot_c": 4.4833
               },
               "model_scores": {
                 "nbm": 0.543,
                 "ensemble": 0.834,
-                "soil": 0.657
+                "soil": 0.65
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.352,
-                "soil_temp_0cm": 0.5,
+                "moisture_0_9cm": 0.35,
+                "soil_temp_0cm": -0.5,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 42
               },
@@ -3107,12 +3116,12 @@
               }
             }
           ],
-          "score": 0.809,
           "model_scores": {
             "nbm": 0.543,
-            "ensemble": 0.809,
-            "soil": 0.54
-          }
+            "ensemble": 0.834,
+            "soil": 0.549
+          },
+          "score": 0.549
         },
         {
           "date": "2026-12-22",
@@ -3122,14 +3131,15 @@
           "signals": {
             "forecast_precip_mm": 0.0,
             "precip_2d_mm": 0.0,
-            "soil_moisture": 0.357,
+            "soil_moisture": 0.355,
             "soil_moisture_deep": 0.362,
             "sunrise": "07:51",
             "sunset": "17:09",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 2,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -3144,13 +3154,13 @@
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.49,
-            "soil_moisture": 0.357,
-            "soil_moisture_deep": 0.3624,
-            "soil_temp_0cm": 2.8,
-            "soil_temp_6cm": 3.9,
+            "soil_moisture": 0.355,
+            "soil_moisture_deep": 0.3622,
+            "soil_temp_0cm": 3.5,
+            "soil_temp_6cm": 4.1,
             "soil_temp_18cm": 4.4,
-            "temp_max_c": 11.1,
-            "temp_min_c": 2.2333,
+            "temp_max_c": 10.9333,
+            "temp_min_c": 2.7,
             "days_since_rain": 7,
             "consecutive_dry_days": 6,
             "dry_surplus": 4,
@@ -3177,7 +3187,7 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.924,
+              "score": 0.671,
               "proba": [
                 0.076,
                 0.924
@@ -3196,13 +3206,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 4,
                 "forecast_precip_mm": 0.0,
@@ -3215,16 +3225,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
                 "hours_since_rain": 175.0,
-                "temp_at_slot_c": 3.3417
+                "temp_at_slot_c": 3.7292
               },
               "model_scores": {
                 "nbm": 0.447,
                 "ensemble": 0.924,
-                "soil": 0.627
+                "soil": 0.671
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.352,
-                "soil_temp_0cm": 1.6,
+                "moisture_0_9cm": 0.35,
+                "soil_temp_0cm": 1.5,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -3246,7 +3256,7 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.924,
+              "score": 0.702,
               "proba": [
                 0.076,
                 0.924
@@ -3265,13 +3275,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 4,
                 "forecast_precip_mm": 0.0,
@@ -3284,16 +3294,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
                 "hours_since_rain": 179.0,
-                "temp_at_slot_c": 7.775
+                "temp_at_slot_c": 7.8458
               },
               "model_scores": {
                 "nbm": 0.447,
                 "ensemble": 0.924,
-                "soil": 0.656
+                "soil": 0.702
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.351,
-                "soil_temp_0cm": 8.6,
+                "moisture_0_9cm": 0.349,
+                "soil_temp_0cm": 8.4,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -3315,7 +3325,7 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.924,
+              "score": 0.7,
               "proba": [
                 0.076,
                 0.924
@@ -3334,13 +3344,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 4,
                 "forecast_precip_mm": 0.0,
@@ -3353,16 +3363,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
                 "hours_since_rain": 183.0,
-                "temp_at_slot_c": 10.2133
+                "temp_at_slot_c": 10.11
               },
               "model_scores": {
                 "nbm": 0.447,
                 "ensemble": 0.924,
-                "soil": 0.664
+                "soil": 0.7
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.346,
-                "soil_temp_0cm": 11.6,
+                "moisture_0_9cm": 0.347,
+                "soil_temp_0cm": 12.1,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -3384,7 +3394,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.942,
+              "score": 0.687,
               "proba": [
                 0.058,
                 0.942
@@ -3403,13 +3413,13 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.49,
-                "soil_moisture": 0.357,
-                "soil_moisture_deep": 0.3624,
-                "soil_temp_0cm": 2.8,
-                "soil_temp_6cm": 3.9,
+                "soil_moisture": 0.355,
+                "soil_moisture_deep": 0.3622,
+                "soil_temp_0cm": 3.5,
+                "soil_temp_6cm": 4.1,
                 "soil_temp_18cm": 4.4,
-                "temp_max_c": 11.1,
-                "temp_min_c": 2.2333,
+                "temp_max_c": 10.9333,
+                "temp_min_c": 2.7,
                 "consecutive_dry_days": 6,
                 "dry_surplus": 4,
                 "forecast_precip_mm": 0.0,
@@ -3422,16 +3432,16 @@
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
                 "hours_since_rain": 187.0,
-                "temp_at_slot_c": 6.6667
+                "temp_at_slot_c": 6.8167
               },
               "model_scores": {
                 "nbm": 0.5,
                 "ensemble": 0.942,
-                "soil": 0.634
+                "soil": 0.687
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.346,
-                "soil_temp_0cm": 6.8,
+                "moisture_0_9cm": 0.344,
+                "soil_temp_0cm": 6.9,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
@@ -3451,29 +3461,30 @@
               }
             }
           ],
-          "score": 0.929,
           "model_scores": {
             "nbm": 0.46,
             "ensemble": 0.929,
-            "soil": 0.645
-          }
+            "soil": 0.69
+          },
+          "score": 0.69
         },
         {
           "date": "2026-12-23",
           "day_name": "Wed Dec 23",
-          "signal": "17.3mm rain forecast",
-          "forecast_precip_mm": 17.266666666666666,
+          "signal": "19.3mm rain forecast",
+          "forecast_precip_mm": 19.3,
           "signals": {
-            "forecast_precip_mm": 17.3,
+            "forecast_precip_mm": 19.3,
             "precip_2d_mm": 0.0,
-            "soil_moisture": 0.352,
-            "soil_moisture_deep": 0.357,
+            "soil_moisture": 0.35,
+            "soil_moisture_deep": 0.356,
             "sunrise": "07:51",
             "sunset": "17:10",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 3,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
@@ -3488,17 +3499,17 @@
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0233,
-            "soil_moisture": 0.352,
-            "soil_moisture_deep": 0.3574,
-            "soil_temp_0cm": 0.8,
-            "soil_temp_6cm": 2.5,
+            "soil_moisture": 0.35,
+            "soil_moisture_deep": 0.3563,
+            "soil_temp_0cm": 0.5,
+            "soil_temp_6cm": 2.3,
             "soil_temp_18cm": 4.7,
-            "temp_max_c": 14.1667,
-            "temp_min_c": 7.1667,
+            "temp_max_c": 13.9667,
+            "temp_min_c": 7.1,
             "days_since_rain": 8,
             "consecutive_dry_days": 7,
             "dry_surplus": 5,
-            "forecast_precip_mm": 17.2667,
+            "forecast_precip_mm": 19.3,
             "prior_report_score": 0.0,
             "trail_id": 1,
             "creek_peak_1d_ft": 3.53,
@@ -3507,12 +3518,12 @@
           },
           "model_signals": {
             "nbm": {
-              "forecast_precip_mm": 20.8,
+              "forecast_precip_mm": 19.6,
               "precip_2d": 0.0,
               "rain_3d_to_7d_mm": 1.2
             },
             "ensemble": {
-              "forecast_precip_mm": 17.3,
+              "forecast_precip_mm": 19.3,
               "precip_2d": 0.0,
               "rain_3d_to_7d_mm": 1.1
             }
@@ -3521,13 +3532,13 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.15,
+              "score": 0.092,
               "proba": [
-                0.85,
-                0.15
+                0.887,
+                0.113
               ],
-              "precip_midnight_to_slot_mm": 6.7,
-              "precip_3h_before_slot_mm": 4.7,
+              "precip_midnight_to_slot_mm": 7.0,
+              "precip_3h_before_slot_mm": 5.1,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
@@ -3540,47 +3551,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 5,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 6.7333,
-                "precip_3h_before_slot_mm": 4.6533,
+                "precip_midnight_to_slot_mm": 6.9667,
+                "precip_3h_before_slot_mm": 5.0867,
                 "hour": 7,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 8.0417
+                "temp_at_slot_c": 7.9583
               },
               "model_scores": {
                 "nbm": 0.04,
-                "ensemble": 0.15,
-                "soil": 0.054
+                "ensemble": 0.113,
+                "soil": 0.092
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.383,
-                "soil_temp_0cm": 6.9,
+                "moisture_0_9cm": 0.371,
+                "soil_temp_0cm": 6.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 7.0,
+                  "fcst": 4.5,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 6.7,
+                  "fcst": 7.0,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -3590,13 +3601,13 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.051,
+              "score": 0.009,
               "proba": [
-                0.949,
-                0.051
+                0.963,
+                0.037
               ],
-              "precip_midnight_to_slot_mm": 11.7,
-              "precip_3h_before_slot_mm": 3.1,
+              "precip_midnight_to_slot_mm": 13.6,
+              "precip_3h_before_slot_mm": 4.5,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
@@ -3609,47 +3620,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 5,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 11.67,
-                "precip_3h_before_slot_mm": 3.13,
+                "precip_midnight_to_slot_mm": 13.57,
+                "precip_3h_before_slot_mm": 4.53,
                 "hour": 11,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 11.5417
+                "temp_at_slot_c": 11.3917
               },
               "model_scores": {
                 "nbm": 0.04,
-                "ensemble": 0.051,
+                "ensemble": 0.037,
                 "soil": 0.009
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.434,
-                "soil_temp_0cm": 10.4,
+                "moisture_0_9cm": 0.435,
+                "soil_temp_0cm": 9.2,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 12.0,
+                  "fcst": 10.2,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 11.7,
+                  "fcst": 13.6,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -3659,13 +3670,13 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.058,
+              "score": 0.015,
               "proba": [
-                0.942,
-                0.058
+                0.958,
+                0.042
               ],
-              "precip_midnight_to_slot_mm": 15.1,
-              "precip_3h_before_slot_mm": 2.5,
+              "precip_midnight_to_slot_mm": 17.6,
+              "precip_3h_before_slot_mm": 2.9,
               "features": {
                 "precip_1d_mm": 0.0,
                 "precip_3d_mm": 0.0,
@@ -3678,47 +3689,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 5,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 15.1167,
-                "precip_3h_before_slot_mm": 2.5033,
+                "precip_midnight_to_slot_mm": 17.5833,
+                "precip_3h_before_slot_mm": 2.9033,
                 "hour": 15,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 13.4667
+                "temp_at_slot_c": 13.28
               },
               "model_scores": {
                 "nbm": 0.04,
-                "ensemble": 0.058,
+                "ensemble": 0.042,
                 "soil": 0.015
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.419,
-                "soil_temp_0cm": 13.9,
+                "moisture_0_9cm": 0.422,
+                "soil_temp_0cm": 12.1,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 16.0,
+                  "fcst": 15.3,
                   "precip_2d": 0.0,
                   "hours_since_rain": 2,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 15.1,
+                  "fcst": 17.6,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -3728,12 +3739,12 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.058,
+              "score": 0.007,
               "proba": [
-                0.942,
-                0.058
+                0.958,
+                0.042
               ],
-              "precip_midnight_to_slot_mm": 17.5,
+              "precip_midnight_to_slot_mm": 20.1,
               "precip_3h_before_slot_mm": 1.8,
               "features": {
                 "precip_1d_mm": 0.0,
@@ -3747,47 +3758,47 @@
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0233,
-                "soil_moisture": 0.352,
-                "soil_moisture_deep": 0.3574,
-                "soil_temp_0cm": 0.8,
-                "soil_temp_6cm": 2.5,
+                "soil_moisture": 0.35,
+                "soil_moisture_deep": 0.3563,
+                "soil_temp_0cm": 0.5,
+                "soil_temp_6cm": 2.3,
                 "soil_temp_18cm": 4.7,
-                "temp_max_c": 14.1667,
-                "temp_min_c": 7.1667,
+                "temp_max_c": 13.9667,
+                "temp_min_c": 7.1,
                 "consecutive_dry_days": 7,
                 "dry_surplus": 5,
-                "forecast_precip_mm": 17.2667,
+                "forecast_precip_mm": 19.3,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 17.5167,
+                "precip_midnight_to_slot_mm": 20.05,
                 "precip_3h_before_slot_mm": 1.7833,
                 "hour": 19,
                 "hours_since_rain": 1.0,
-                "temp_at_slot_c": 10.6667
+                "temp_at_slot_c": 10.5333
               },
               "model_scores": {
                 "nbm": 0.042,
-                "ensemble": 0.058,
-                "soil": 0.016
+                "ensemble": 0.042,
+                "soil": 0.007
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.41,
-                "soil_temp_0cm": 12.5,
+                "moisture_0_9cm": 0.438,
+                "soil_temp_0cm": 11.8,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 17.6,
+                  "fcst": 16.5,
                   "precip_2d": 0.0,
                   "hours_since_rain": 6,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 17.5,
+                  "fcst": 20.1,
                   "precip_2d": 0.0,
                   "hours_since_rain": 1,
                   "rain_3d_to_7d_mm": 1.1
@@ -3795,54 +3806,55 @@
               }
             }
           ],
-          "score": 0.079,
           "model_scores": {
             "nbm": 0.041,
-            "ensemble": 0.079,
-            "soil": 0.024
-          }
+            "ensemble": 0.059,
+            "soil": 0.031
+          },
+          "score": 0.031
         },
         {
           "date": "2026-12-24",
           "day_name": "Thu Dec 24",
-          "signal": "6.4mm rain forecast",
-          "forecast_precip_mm": 6.433333333333334,
+          "signal": "6.0mm rain forecast",
+          "forecast_precip_mm": 6.033333333333334,
           "signals": {
-            "forecast_precip_mm": 6.4,
-            "precip_2d_mm": 17.3,
-            "soil_moisture": 0.346,
+            "forecast_precip_mm": 6.0,
+            "precip_2d_mm": 19.3,
+            "soil_moisture": 0.344,
             "soil_moisture_deep": 0.353,
             "sunrise": "07:52",
             "sunset": "17:10",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 4,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
-            "precip_1d_mm": 17.2667,
-            "precip_3d_mm": 17.2667,
-            "precip_7d_mm": 18.3,
-            "rain_1d_mm": 17.2667,
-            "rain_2d_mm": 17.2667,
-            "rain_3d_mm": 17.2667,
+            "precip_1d_mm": 19.3,
+            "precip_3d_mm": 19.3,
+            "precip_7d_mm": 20.3333,
+            "rain_1d_mm": 19.3,
+            "rain_2d_mm": 19.3,
+            "rain_3d_mm": 19.3,
             "rain_3d_to_7d_mm": 1.0333,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0,
-            "soil_moisture": 0.346,
-            "soil_moisture_deep": 0.3532,
-            "soil_temp_0cm": 5.8,
-            "soil_temp_6cm": 6.1,
-            "soil_temp_18cm": 6.1,
-            "temp_max_c": 10.05,
-            "temp_min_c": -0.65,
+            "soil_moisture": 0.344,
+            "soil_moisture_deep": 0.353,
+            "soil_temp_0cm": 4.6,
+            "soil_temp_6cm": 5.7,
+            "soil_temp_18cm": 6.2,
+            "temp_max_c": 10.3,
+            "temp_min_c": -0.6,
             "days_since_rain": 0,
             "consecutive_dry_days": 0,
             "dry_surplus": -2,
-            "forecast_precip_mm": 6.4333,
+            "forecast_precip_mm": 6.0333,
             "prior_report_score": 0.0,
             "trail_id": 1,
             "creek_peak_1d_ft": 3.53,
@@ -3851,13 +3863,13 @@
           },
           "model_signals": {
             "nbm": {
-              "forecast_precip_mm": 3.8,
-              "precip_2d": 20.8,
+              "forecast_precip_mm": 2.6,
+              "precip_2d": 19.6,
               "rain_3d_to_7d_mm": 1.2
             },
             "ensemble": {
-              "forecast_precip_mm": 6.4,
-              "precip_2d": 17.3,
+              "forecast_precip_mm": 6.0,
+              "precip_2d": 19.3,
               "rain_3d_to_7d_mm": 1.0
             }
           },
@@ -3865,68 +3877,68 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.014,
+              "score": 0.197,
               "proba": [
                 0.986,
                 0.014
               ],
-              "precip_midnight_to_slot_mm": 4.8,
-              "precip_3h_before_slot_mm": 1.5,
+              "precip_midnight_to_slot_mm": 3.7,
+              "precip_3h_before_slot_mm": 1.3,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 4.8467,
-                "precip_3h_before_slot_mm": 1.4867,
+                "precip_midnight_to_slot_mm": 3.68,
+                "precip_3h_before_slot_mm": 1.2533,
                 "hour": 7,
-                "hours_since_rain": 1.0,
-                "temp_at_slot_c": 0.6875
+                "hours_since_rain": 6.0,
+                "temp_at_slot_c": 0.7625
               },
               "model_scores": {
-                "nbm": 0.026,
+                "nbm": 0.042,
                 "ensemble": 0.014,
-                "soil": 0.211
+                "soil": 0.197
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.406,
-                "soil_temp_0cm": -0.6,
+                "moisture_0_9cm": 0.41,
+                "soil_temp_0cm": 1.6,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 2.9,
-                  "precip_2d": 20.8,
+                  "fcst": 2.4,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 6,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 4.8,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 1,
+                  "fcst": 3.7,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 6,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
@@ -3934,68 +3946,68 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.022,
+              "score": 0.418,
               "proba": [
                 0.978,
                 0.022
               ],
-              "precip_midnight_to_slot_mm": 5.4,
-              "precip_3h_before_slot_mm": 0.1,
+              "precip_midnight_to_slot_mm": 4.1,
+              "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 5.42,
-                "precip_3h_before_slot_mm": 0.1,
+                "precip_midnight_to_slot_mm": 4.0867,
+                "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
-                "hours_since_rain": 4.0,
-                "temp_at_slot_c": 6.0375
+                "hours_since_rain": 10.0,
+                "temp_at_slot_c": 6.2125
               },
               "model_scores": {
-                "nbm": 0.026,
+                "nbm": 0.052,
                 "ensemble": 0.022,
-                "soil": 0.368
+                "soil": 0.418
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.401,
-                "soil_temp_0cm": 0.4,
+                "moisture_0_9cm": 0.404,
+                "soil_temp_0cm": 2.1,
                 "frozen_hours_12h": 0,
                 "hours_above0_since_freeze": 48
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 3.5,
-                  "precip_2d": 20.8,
+                  "fcst": 2.6,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 10,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 5.4,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 4,
+                  "fcst": 4.1,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 10,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
@@ -4003,68 +4015,68 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.022,
+              "score": 0.018,
               "proba": [
                 0.978,
                 0.022
               ],
-              "precip_midnight_to_slot_mm": 5.5,
-              "precip_3h_before_slot_mm": 0.1,
+              "precip_midnight_to_slot_mm": 4.1,
+              "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 5.52,
-                "precip_3h_before_slot_mm": 0.0667,
+                "precip_midnight_to_slot_mm": 4.0867,
+                "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
-                "hours_since_rain": 8.0,
-                "temp_at_slot_c": 8.98
+                "hours_since_rain": 14.0,
+                "temp_at_slot_c": 9.21
               },
               "model_scores": {
-                "nbm": 0.026,
+                "nbm": 0.052,
                 "ensemble": 0.022,
-                "soil": 0.422
+                "soil": 0.018
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.396,
-                "soil_temp_0cm": 0.7,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 48
+                "moisture_0_9cm": 0.397,
+                "soil_temp_0cm": 2.5,
+                "frozen_hours_12h": 2,
+                "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 3.8,
-                  "precip_2d": 20.8,
+                  "fcst": 2.6,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 14,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 5.5,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 8,
+                  "fcst": 4.1,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 14,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
@@ -4072,117 +4084,118 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.022,
+              "score": 0.046,
               "proba": [
                 0.978,
                 0.022
               ],
-              "precip_midnight_to_slot_mm": 5.5,
+              "precip_midnight_to_slot_mm": 4.1,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 17.2667,
-                "precip_3d_mm": 17.2667,
-                "precip_7d_mm": 18.3,
-                "rain_1d_mm": 17.2667,
-                "rain_2d_mm": 17.2667,
-                "rain_3d_mm": 17.2667,
+                "precip_1d_mm": 19.3,
+                "precip_3d_mm": 19.3,
+                "precip_7d_mm": 20.3333,
+                "rain_1d_mm": 19.3,
+                "rain_2d_mm": 19.3,
+                "rain_3d_mm": 19.3,
                 "rain_3d_to_7d_mm": 1.0333,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.346,
-                "soil_moisture_deep": 0.3532,
-                "soil_temp_0cm": 5.8,
-                "soil_temp_6cm": 6.1,
-                "soil_temp_18cm": 6.1,
-                "temp_max_c": 10.05,
-                "temp_min_c": -0.65,
+                "soil_moisture": 0.344,
+                "soil_moisture_deep": 0.353,
+                "soil_temp_0cm": 4.6,
+                "soil_temp_6cm": 5.7,
+                "soil_temp_18cm": 6.2,
+                "temp_max_c": 10.3,
+                "temp_min_c": -0.6,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
-                "forecast_precip_mm": 6.4333,
+                "forecast_precip_mm": 6.0333,
                 "prior_report_score": 0.0,
                 "trail_id": 1,
                 "creek_peak_1d_ft": 3.53,
                 "creek_peak_7d_ft": 4.8,
                 "creek_peak_14d_ft": 4.8,
-                "precip_midnight_to_slot_mm": 5.52,
+                "precip_midnight_to_slot_mm": 4.0867,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
-                "hours_since_rain": 12.0,
-                "temp_at_slot_c": 4.7
+                "hours_since_rain": 18.0,
+                "temp_at_slot_c": 4.85
               },
               "model_scores": {
-                "nbm": 0.042,
+                "nbm": 0.068,
                 "ensemble": 0.022,
-                "soil": 0.017
+                "soil": 0.046
               },
               "soil_inputs": {
                 "moisture_0_9cm": 0.393,
-                "soil_temp_0cm": -1.9,
-                "frozen_hours_12h": 2,
+                "soil_temp_0cm": -1.8,
+                "frozen_hours_12h": 6,
                 "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
-                  "fcst": 3.8,
-                  "precip_2d": 20.8,
+                  "fcst": 2.6,
+                  "precip_2d": 19.6,
                   "hours_since_rain": 18,
                   "rain_3d_to_7d_mm": 1.2
                 },
                 "ensemble": {
-                  "fcst": 5.5,
-                  "precip_2d": 17.3,
-                  "hours_since_rain": 12,
+                  "fcst": 4.1,
+                  "precip_2d": 19.3,
+                  "hours_since_rain": 18,
                   "rain_3d_to_7d_mm": 1.0
                 }
               }
             }
           ],
-          "score": 0.02,
           "model_scores": {
-            "nbm": 0.03,
+            "nbm": 0.053,
             "ensemble": 0.02,
-            "soil": 0.254
-          }
+            "soil": 0.17
+          },
+          "score": 0.17
         },
         {
           "date": "2026-12-25",
           "day_name": "Fri Dec 25",
-          "signal": "6.4mm rain yesterday",
+          "signal": "6.0mm rain yesterday",
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
-            "precip_2d_mm": 23.7,
-            "soil_moisture": 0.422,
-            "soil_moisture_deep": 0.414,
+            "precip_2d_mm": 25.3,
+            "soil_moisture": 0.424,
+            "soil_moisture_deep": 0.424,
             "sunrise": "07:52",
             "sunset": "17:11",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 5,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
-            "precip_1d_mm": 6.4333,
-            "precip_3d_mm": 23.7,
-            "precip_7d_mm": 24.0,
-            "rain_1d_mm": 6.4333,
-            "rain_2d_mm": 23.7,
-            "rain_3d_mm": 23.7,
+            "precip_1d_mm": 6.0333,
+            "precip_3d_mm": 25.3333,
+            "precip_7d_mm": 25.6333,
+            "rain_1d_mm": 6.0333,
+            "rain_2d_mm": 25.3333,
+            "rain_3d_mm": 25.3333,
             "rain_3d_to_7d_mm": 0.3,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0,
-            "soil_moisture": 0.422,
-            "soil_moisture_deep": 0.4139,
-            "soil_temp_0cm": 10.9,
-            "soil_temp_6cm": 10.4,
-            "soil_temp_18cm": 8.8,
-            "temp_max_c": 3.5,
-            "temp_min_c": -2.4,
+            "soil_moisture": 0.424,
+            "soil_moisture_deep": 0.424,
+            "soil_temp_0cm": 12.6,
+            "soil_temp_6cm": 11.2,
+            "soil_temp_18cm": 8.6,
+            "temp_max_c": 3.0,
+            "temp_min_c": -2.35,
             "days_since_rain": 0,
             "consecutive_dry_days": 0,
             "dry_surplus": -2,
@@ -4196,12 +4209,12 @@
           "model_signals": {
             "nbm": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 24.6,
+              "precip_2d": 22.2,
               "rain_3d_to_7d_mm": 0.0
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 23.7,
+              "precip_2d": 25.3,
               "rain_3d_to_7d_mm": 0.3
             }
           },
@@ -4209,32 +4222,32 @@
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.204,
+              "score": 0.312,
               "proba": [
-                0.796,
-                0.204
+                0.784,
+                0.216
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -4246,31 +4259,31 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
-                "hours_since_rain": 24.0,
-                "temp_at_slot_c": -1.6625
+                "hours_since_rain": 30.0,
+                "temp_at_slot_c": -1.6813
               },
               "model_scores": {
-                "nbm": 0.258,
-                "ensemble": 0.204,
-                "soil": 0.334
+                "nbm": 0.278,
+                "ensemble": 0.216,
+                "soil": 0.312
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.385,
-                "soil_temp_0cm": -3.4,
+                "moisture_0_9cm": 0.387,
+                "soil_temp_0cm": -3.3,
                 "frozen_hours_12h": 12,
                 "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 30,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 24,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 30,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
@@ -4278,32 +4291,32 @@
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.216,
+              "score": 0.332,
               "proba": [
-                0.784,
-                0.216
+                0.742,
+                0.258
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -4315,31 +4328,31 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
-                "hours_since_rain": 28.0,
-                "temp_at_slot_c": 1.2875
+                "hours_since_rain": 34.0,
+                "temp_at_slot_c": 0.9937
               },
               "model_scores": {
-                "nbm": 0.553,
-                "ensemble": 0.216,
-                "soil": 0.35
+                "nbm": 0.509,
+                "ensemble": 0.258,
+                "soil": 0.332
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.382,
-                "soil_temp_0cm": -1.3,
+                "moisture_0_9cm": 0.384,
+                "soil_temp_0cm": -0.9,
                 "frozen_hours_12h": 12,
-                "hours_above0_since_freeze": 1
+                "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 34,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 28,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 34,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
@@ -4347,32 +4360,32 @@
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.427,
+              "score": 0.265,
               "proba": [
-                0.573,
-                0.427
+                0.542,
+                0.458
               ],
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -4384,31 +4397,31 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
-                "hours_since_rain": 32.0,
-                "temp_at_slot_c": 2.91
+                "hours_since_rain": 38.0,
+                "temp_at_slot_c": 2.465
               },
               "model_scores": {
-                "nbm": 0.553,
-                "ensemble": 0.427,
-                "soil": 0.27
+                "nbm": 0.577,
+                "ensemble": 0.458,
+                "soil": 0.265
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.378,
-                "soil_temp_0cm": 0.0,
-                "frozen_hours_12h": 8,
-                "hours_above0_since_freeze": 5
+                "moisture_0_9cm": 0.382,
+                "soil_temp_0cm": -0.6,
+                "frozen_hours_12h": 9,
+                "hours_above0_since_freeze": 4
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 38,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 32,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 38,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
@@ -4416,7 +4429,7 @@
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.258,
+              "score": 0.174,
               "proba": [
                 0.742,
                 0.258
@@ -4424,24 +4437,24 @@
               "precip_midnight_to_slot_mm": 0.0,
               "precip_3h_before_slot_mm": 0.0,
               "features": {
-                "precip_1d_mm": 6.4333,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 24.0,
-                "rain_1d_mm": 6.4333,
-                "rain_2d_mm": 23.7,
-                "rain_3d_mm": 23.7,
+                "precip_1d_mm": 6.0333,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.6333,
+                "rain_1d_mm": 6.0333,
+                "rain_2d_mm": 25.3333,
+                "rain_3d_mm": 25.3333,
                 "rain_3d_to_7d_mm": 0.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.422,
-                "soil_moisture_deep": 0.4139,
-                "soil_temp_0cm": 10.9,
-                "soil_temp_6cm": 10.4,
-                "soil_temp_18cm": 8.8,
-                "temp_max_c": 3.5,
-                "temp_min_c": -2.4,
+                "soil_moisture": 0.424,
+                "soil_moisture_deep": 0.424,
+                "soil_temp_0cm": 12.6,
+                "soil_temp_6cm": 11.2,
+                "soil_temp_18cm": 8.6,
+                "temp_max_c": 3.0,
+                "temp_min_c": -2.35,
                 "consecutive_dry_days": 0,
                 "dry_surplus": -2,
                 "forecast_precip_mm": 0.0,
@@ -4453,42 +4466,42 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
-                "hours_since_rain": 36.0,
-                "temp_at_slot_c": 0.55
+                "hours_since_rain": 42.0,
+                "temp_at_slot_c": 0.325
               },
               "model_scores": {
-                "nbm": 0.553,
+                "nbm": 0.577,
                 "ensemble": 0.258,
-                "soil": 0.162
+                "soil": 0.174
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.377,
-                "soil_temp_0cm": -4.1,
-                "frozen_hours_12h": 4,
-                "hours_above0_since_freeze": 9
+                "moisture_0_9cm": 0.379,
+                "soil_temp_0cm": -4.5,
+                "frozen_hours_12h": 5,
+                "hours_above0_since_freeze": 8
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 24.6,
+                  "precip_2d": 22.2,
                   "hours_since_rain": 42,
                   "rain_3d_to_7d_mm": 0.0
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 23.7,
-                  "hours_since_rain": 36,
+                  "precip_2d": 25.3,
+                  "hours_since_rain": 42,
                   "rain_3d_to_7d_mm": 0.3
                 }
               }
             }
           ],
-          "score": 0.276,
           "model_scores": {
-            "nbm": 0.479,
-            "ensemble": 0.276,
-            "soil": 0.279
-          }
+            "nbm": 0.485,
+            "ensemble": 0.297,
+            "soil": 0.271
+          },
+          "score": 0.271
         },
         {
           "date": "2026-12-26",
@@ -4497,36 +4510,37 @@
           "forecast_precip_mm": 0.0,
           "signals": {
             "forecast_precip_mm": 0.0,
-            "precip_2d_mm": 6.4,
-            "soil_moisture": 0.39,
-            "soil_moisture_deep": 0.396,
+            "precip_2d_mm": 6.0,
+            "soil_moisture": 0.391,
+            "soil_moisture_deep": 0.398,
             "sunrise": "07:52",
             "sunset": "17:12",
             "soil_temp_defaulted": false,
             "air_temp_defaulted": false,
             "creek_carried_forward_days": 6,
-            "primary_model": "ensemble",
+            "primary_model": "soil",
+            "weather_model": "ensemble",
             "soil_model_missing": false
           },
           "features": {
             "precip_1d_mm": 0.0,
-            "precip_3d_mm": 23.7,
-            "precip_7d_mm": 23.7,
+            "precip_3d_mm": 25.3333,
+            "precip_7d_mm": 25.3333,
             "rain_1d_mm": 0.0,
-            "rain_2d_mm": 6.4333,
-            "rain_3d_mm": 23.7,
-            "rain_3d_to_7d_mm": 17.2667,
+            "rain_2d_mm": 6.0333,
+            "rain_3d_mm": 25.3333,
+            "rain_3d_to_7d_mm": 19.3,
             "snow_1d_cm": 0.0,
             "snow_2d_cm": 0.0,
             "snow_3d_cm": 0.0,
             "snow_7d_cm": 0.0,
-            "soil_moisture": 0.39,
-            "soil_moisture_deep": 0.3963,
-            "soil_temp_0cm": -3.4,
-            "soil_temp_6cm": 0.7,
-            "soil_temp_18cm": 4.4,
-            "temp_max_c": 8.0,
-            "temp_min_c": 2.45,
+            "soil_moisture": 0.391,
+            "soil_moisture_deep": 0.3982,
+            "soil_temp_0cm": -2.3,
+            "soil_temp_6cm": 1.2,
+            "soil_temp_18cm": 5.1,
+            "temp_max_c": 7.1,
+            "temp_min_c": 1.95,
             "days_since_rain": 1,
             "consecutive_dry_days": 1,
             "dry_surplus": -1,
@@ -4540,20 +4554,20 @@
           "model_signals": {
             "nbm": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 3.8,
-              "rain_3d_to_7d_mm": 20.8
+              "precip_2d": 2.6,
+              "rain_3d_to_7d_mm": 19.6
             },
             "ensemble": {
               "forecast_precip_mm": 0.0,
-              "precip_2d": 6.4,
-              "rain_3d_to_7d_mm": 17.3
+              "precip_2d": 6.0,
+              "rain_3d_to_7d_mm": 19.3
             }
           },
           "slots": [
             {
               "slot": "7am",
               "hour": 7,
-              "score": 0.545,
+              "score": 0.038,
               "proba": [
                 0.455,
                 0.545
@@ -4562,23 +4576,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
@@ -4590,39 +4604,39 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 7,
-                "hours_since_rain": 48.0,
-                "temp_at_slot_c": 3.1438
+                "hours_since_rain": 54.0,
+                "temp_at_slot_c": 2.5938
               },
               "model_scores": {
-                "nbm": 0.229,
+                "nbm": 0.334,
                 "ensemble": 0.545,
-                "soil": 0.088
+                "soil": 0.038
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.373,
-                "soil_temp_0cm": -3.8,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 21
+                "moisture_0_9cm": 0.377,
+                "soil_temp_0cm": -4.4,
+                "frozen_hours_12h": 4,
+                "hours_above0_since_freeze": 0
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 54,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 48,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 54,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             },
             {
               "slot": "11am",
               "hour": 11,
-              "score": 0.545,
+              "score": 0.082,
               "proba": [
                 0.455,
                 0.545
@@ -4631,23 +4645,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
@@ -4659,39 +4673,39 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 11,
-                "hours_since_rain": 52.0,
-                "temp_at_slot_c": 5.9188
+                "hours_since_rain": 58.0,
+                "temp_at_slot_c": 5.1687
               },
               "model_scores": {
                 "nbm": 0.229,
                 "ensemble": 0.545,
-                "soil": 0.161
+                "soil": 0.082
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.372,
-                "soil_temp_0cm": 4.3,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 25
+                "moisture_0_9cm": 0.374,
+                "soil_temp_0cm": 1.3,
+                "frozen_hours_12h": 5,
+                "hours_above0_since_freeze": 4
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 58,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 52,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 58,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             },
             {
               "slot": "3pm",
               "hour": 15,
-              "score": 0.545,
+              "score": 0.113,
               "proba": [
                 0.455,
                 0.545
@@ -4700,23 +4714,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
@@ -4728,39 +4742,39 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 15,
-                "hours_since_rain": 56.0,
-                "temp_at_slot_c": 7.445
+                "hours_since_rain": 62.0,
+                "temp_at_slot_c": 6.585
               },
               "model_scores": {
                 "nbm": 0.229,
                 "ensemble": 0.545,
-                "soil": 0.21
+                "soil": 0.113
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.37,
-                "soil_temp_0cm": 5.1,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 29
+                "moisture_0_9cm": 0.372,
+                "soil_temp_0cm": 2.1,
+                "frozen_hours_12h": 5,
+                "hours_above0_since_freeze": 8
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 62,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 56,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 62,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             },
             {
               "slot": "7pm",
               "hour": 19,
-              "score": 0.545,
+              "score": 0.067,
               "proba": [
                 0.455,
                 0.545
@@ -4769,23 +4783,23 @@
               "precip_3h_before_slot_mm": 0.0,
               "features": {
                 "precip_1d_mm": 0.0,
-                "precip_3d_mm": 23.7,
-                "precip_7d_mm": 23.7,
+                "precip_3d_mm": 25.3333,
+                "precip_7d_mm": 25.3333,
                 "rain_1d_mm": 0.0,
-                "rain_2d_mm": 6.4333,
-                "rain_3d_mm": 23.7,
-                "rain_3d_to_7d_mm": 17.2667,
+                "rain_2d_mm": 6.0333,
+                "rain_3d_mm": 25.3333,
+                "rain_3d_to_7d_mm": 19.3,
                 "snow_1d_cm": 0.0,
                 "snow_2d_cm": 0.0,
                 "snow_3d_cm": 0.0,
                 "snow_7d_cm": 0.0,
-                "soil_moisture": 0.39,
-                "soil_moisture_deep": 0.3963,
-                "soil_temp_0cm": -3.4,
-                "soil_temp_6cm": 0.7,
-                "soil_temp_18cm": 4.4,
-                "temp_max_c": 8.0,
-                "temp_min_c": 2.45,
+                "soil_moisture": 0.391,
+                "soil_moisture_deep": 0.3982,
+                "soil_temp_0cm": -2.3,
+                "soil_temp_6cm": 1.2,
+                "soil_temp_18cm": 5.1,
+                "temp_max_c": 7.1,
+                "temp_min_c": 1.95,
                 "consecutive_dry_days": 1,
                 "dry_surplus": -1,
                 "forecast_precip_mm": 0.0,
@@ -4797,42 +4811,42 @@
                 "precip_midnight_to_slot_mm": 0.0,
                 "precip_3h_before_slot_mm": 0.0,
                 "hour": 19,
-                "hours_since_rain": 60.0,
-                "temp_at_slot_c": 5.225
+                "hours_since_rain": 66.0,
+                "temp_at_slot_c": 4.525
               },
               "model_scores": {
                 "nbm": 0.229,
                 "ensemble": 0.545,
-                "soil": 0.236
+                "soil": 0.067
               },
               "soil_inputs": {
-                "moisture_0_9cm": 0.367,
-                "soil_temp_0cm": -1.6,
-                "frozen_hours_12h": 0,
-                "hours_above0_since_freeze": 33
+                "moisture_0_9cm": 0.371,
+                "soil_temp_0cm": -2.0,
+                "frozen_hours_12h": 1,
+                "hours_above0_since_freeze": 12
               },
               "model_precip": {
                 "nbm": {
                   "fcst": 0.0,
-                  "precip_2d": 3.8,
+                  "precip_2d": 2.6,
                   "hours_since_rain": 66,
-                  "rain_3d_to_7d_mm": 20.8
+                  "rain_3d_to_7d_mm": 19.6
                 },
                 "ensemble": {
                   "fcst": 0.0,
-                  "precip_2d": 6.4,
-                  "hours_since_rain": 60,
-                  "rain_3d_to_7d_mm": 17.3
+                  "precip_2d": 6.0,
+                  "hours_since_rain": 66,
+                  "rain_3d_to_7d_mm": 19.3
                 }
               }
             }
           ],
-          "score": 0.545,
           "model_scores": {
-            "nbm": 0.229,
+            "nbm": 0.255,
             "ensemble": 0.545,
-            "soil": 0.174
-          }
+            "soil": 0.075
+          },
+          "score": 0.075
         }
       ],
       "recent_report": {
