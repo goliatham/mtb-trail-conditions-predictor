@@ -288,7 +288,7 @@
       padding: 8px 10px;
       font-size: 0.7rem;
       color: #e8eaf0;
-      min-width: 170px;
+      min-width: 210px;
       z-index: 200;
       box-shadow: 0 4px 16px rgba(0,0,0,0.5);
     }
@@ -299,7 +299,7 @@
     .warn-table { border-collapse: collapse; width: 100%; }
     .warn-table th { font-weight: 600; color: #c9d1e8; text-align: center; padding: 0 10px 4px; font-size: 0.68rem; }
     .warn-table th a { color: inherit; text-decoration: none; border-bottom: 1px dotted #6b7280; }
-    .warn-table td { text-align: center; padding: 3px 10px; }
+    .warn-table td { text-align: center; padding: 3px 7px; }
     .warn-table td:first-child { text-align: left; color: #9ca3af; padding-left: 0; }
     .warn-table tr:not(:first-child) td { border-top: 1px solid rgba(255,255,255,0.07); }
 
@@ -393,7 +393,16 @@
       const tip = btn.nextElementSibling;
       const isOpen = tip.classList.contains('open');
       document.querySelectorAll('.warn-tip.open').forEach(t => t.classList.remove('open'));
-      if (!isOpen) tip.classList.add('open');
+      if (!isOpen) {
+        tip.classList.add('open');
+        // Keep the popup on screen: shift it in from the left or right edge.
+        tip.style.transform = 'translateX(-50%)';
+        const r = tip.getBoundingClientRect(), pad = 6;
+        let dx = 0;
+        if (r.left < pad) dx = pad - r.left;
+        else if (r.right > window.innerWidth - pad) dx = window.innerWidth - pad - r.right;
+        tip.style.transform = `translateX(calc(-50% + ${dx}px))`;
+      }
     }
     document.addEventListener('click', () => {
       document.querySelectorAll('.warn-tip.open').forEach(t => t.classList.remove('open'));
@@ -442,11 +451,26 @@
       return h >= 48 ? Math.round(h / 24) + 'd dry' : Math.round(h) + 'h dry';
     }
 
+    // Warn when any two of the NBM, Ensemble and Soil models disagree by 25 points or more.
+    function modelsDisagree(ms) {
+      if (!ms) return false;
+      const v = [ms.nbm, ms.ensemble, ms.soil].filter(x => x != null);
+      return v.length >= 2 && Math.max(...v) - Math.min(...v) >= 0.25;
+    }
+    function pctOr(v) { return v == null ? '—' : pct(v); }
+    function wetStr(si) { return si ? si.moisture_0_9cm.toFixed(2) : '—'; }
+    function frzStr(si) {
+      if (!si) return '—';
+      return si.frozen_hours_12h > 0 && si.hours_above0_since_freeze === 0
+        ? si.frozen_hours_12h + 'h frozen' : si.hours_above0_since_freeze + 'h thaw';
+    }
+    // Soil model column: soil at the slot hour + freeze inputs (src/soil_model.py).
+    const SOIL_TH = '<th title="Soil model: soil at the slot hour + overnight freeze">Soil</th>';
+
     function warnIcon(s) {
       const ms = s.model_scores;
-      // Warn when the NBM and Ensemble models disagree by 25 points or more.
-      if (!ms || ms.nbm == null || ms.ensemble == null) return '';
-      if (Math.abs(ms.nbm - ms.ensemble) < 0.25) return '';
+      if (!modelsDisagree(ms)) return '';
+      const si = s.soil_inputs;
       const mp = s.model_precip || {};
       const mpn = mp.nbm || {}, mpe = mp.ensemble || {};
       return `
@@ -455,22 +479,28 @@
           <div class="warn-tip">
             <table class="warn-table">
               <tr>
-                <th></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>
+                <th></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>${SOIL_TH}
               </tr><tr>
                 <td>%</td>
-                <td>${pct(ms.nbm)}</td><td>${pct(ms.ensemble)}</td>
+                <td>${pctOr(ms.nbm)}</td><td>${pctOr(ms.ensemble)}</td><td>${pctOr(ms.soil)}</td>
               </tr><tr>
                 <td>fcst</td>
-                <td>${mmStr(mpn.fcst)}</td><td>${mmStr(mpe.fcst)}</td>
+                <td>${mmStr(mpn.fcst)}</td><td>${mmStr(mpe.fcst)}</td><td>—</td>
               </tr><tr>
                 <td>2d</td>
-                <td>${mmStr(mpn.precip_2d)}</td><td>${mmStr(mpe.precip_2d)}</td>
+                <td>${mmStr(mpn.precip_2d)}</td><td>${mmStr(mpe.precip_2d)}</td><td>—</td>
               </tr><tr>
                 <td>dry</td>
-                <td>${hrsStr(mpn.hours_since_rain)}</td><td>${hrsStr(mpe.hours_since_rain)}</td>
+                <td>${hrsStr(mpn.hours_since_rain)}</td><td>${hrsStr(mpe.hours_since_rain)}</td><td>—</td>
               </tr><tr>
                 <td>3-7d</td>
-                <td>${mmStr(mpn.rain_3d_to_7d_mm)}</td><td>${mmStr(mpe.rain_3d_to_7d_mm)}</td>
+                <td>${mmStr(mpn.rain_3d_to_7d_mm)}</td><td>${mmStr(mpe.rain_3d_to_7d_mm)}</td><td>—</td>
+              </tr><tr>
+                <td>wet</td>
+                <td>—</td><td>—</td><td>${wetStr(si)}</td>
+              </tr><tr>
+                <td>freeze</td>
+                <td>—</td><td>—</td><td>${frzStr(si)}</td>
               </tr>
             </table>
           </div>
@@ -543,9 +573,8 @@
 
     function warnIconDay(day) {
       const ms = day.model_scores;
-      // Warn when the NBM and Ensemble models disagree by 25 points or more.
-      if (!ms || ms.nbm == null || ms.ensemble == null) return '';
-      if (Math.abs(ms.nbm - ms.ensemble) < 0.25) return '';
+      if (!modelsDisagree(ms)) return '';
+      const si = day.slots && day.slots[0] && day.slots[0].soil_inputs;   // 7am
       const msi = (day.model_signals || {});
       const mn = msi.nbm || {}, me = msi.ensemble || {};
       const s0mp = (day.slots && day.slots[0] && day.slots[0].model_precip) || {};
@@ -556,22 +585,28 @@
           <div class="warn-tip">
             <table class="warn-table">
               <tr>
-                <th></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>
+                <th></th><th><a href="feature_importances.html" target="_blank">NBM</a></th><th><a href="feature_importances.html" target="_blank">Ens</a></th>${SOIL_TH}
               </tr><tr>
                 <td>%</td>
-                <td>${pct(ms.nbm)}</td><td>${pct(ms.ensemble)}</td>
+                <td>${pctOr(ms.nbm)}</td><td>${pctOr(ms.ensemble)}</td><td>${pctOr(ms.soil)}</td>
               </tr><tr>
                 <td>fcst</td>
-                <td>${mmStr(mn.forecast_precip_mm)}</td><td>${mmStr(me.forecast_precip_mm)}</td>
+                <td>${mmStr(mn.forecast_precip_mm)}</td><td>${mmStr(me.forecast_precip_mm)}</td><td>—</td>
               </tr><tr>
                 <td>2d</td>
-                <td>${mmStr(mn.precip_2d)}</td><td>${mmStr(me.precip_2d)}</td>
+                <td>${mmStr(mn.precip_2d)}</td><td>${mmStr(me.precip_2d)}</td><td>—</td>
               </tr><tr>
                 <td>dry</td>
-                <td>${hrsStr(hsn)}</td><td>${hrsStr(hse)}</td>
+                <td>${hrsStr(hsn)}</td><td>${hrsStr(hse)}</td><td>—</td>
               </tr><tr>
                 <td>3-7d</td>
-                <td>${mmStr(mn.rain_3d_to_7d_mm)}</td><td>${mmStr(me.rain_3d_to_7d_mm)}</td>
+                <td>${mmStr(mn.rain_3d_to_7d_mm)}</td><td>${mmStr(me.rain_3d_to_7d_mm)}</td><td>—</td>
+              </tr><tr>
+                <td>wet 7am</td>
+                <td>—</td><td>—</td><td>${wetStr(si)}</td>
+              </tr><tr>
+                <td>freeze 7am</td>
+                <td>—</td><td>—</td><td>${frzStr(si)}</td>
               </tr>
             </table>
           </div>

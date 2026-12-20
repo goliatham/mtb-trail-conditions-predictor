@@ -24,8 +24,10 @@ Cloudflare Worker (cron) ──dispatch──> GitHub Actions ──commit──
    | Ensemble | Average of NBM, Météo-France and JMA | `model/model_intraday_ensemble.joblib` |
 
    Each model uses its own weather data for training and for forecasts. Soil data (moisture and temperature) comes from ECMWF IFS 0.25° (`ecmwf_ifs025`) for both models; no other IFS data is used. The IFS model was removed in December 2026 because its weather data was the least accurate of the three sources. See `CLAUDE.md` for the full rule.
-4. **Predictions** (`src/predict.py`): fetches the forecasts, builds features, scores each trail, day and slot with both models, and writes `docs/predictions.json`. Ensemble is the primary score. If the Ensemble model cannot run, NBM is the primary score and `signals.primary_model` is `"nbm"`.
-5. **Site** (`docs/`): GitHub Pages serves `docs/index.html`, which reads `predictions.json` and sends votes to the worker. `docs/feature_importances.html` shows feature importance for each model.
+
+   A third model, the **Soil model** (`src/soil_model.py`, trained by `src/train_soil.py`, file `model/model_soil.joblib`), is a small logistic regression on 8 inputs: IFS soil moisture (0-1 cm and 0-9 cm) and soil temperature (0 and 6 cm) **at the slot hour**, plus NBM air temperature at the slot, frozen hours in the 12 h before the slot, hours above 0 °C since the last freeze, and the 12 h minimum air temperature. The main models use soil from 00:00 of the day before. The hourly IFS soil for training is cached in `data/soil_hourly_ifs.json`. The Soil model is never the primary score; the site shows it only in the model popup. If an input is missing, its score is null and `signals.soil_model_missing` is true.
+4. **Predictions** (`src/predict.py`): fetches the forecasts, builds features, scores each trail, day and slot with the NBM, Ensemble and Soil models, and writes `docs/predictions.json`. Ensemble is the primary score. If the Ensemble model cannot run, NBM is the primary score and `signals.primary_model` is `"nbm"`.
+5. **Site** (`docs/`): GitHub Pages serves `docs/index.html`, which reads `predictions.json` and sends votes to the worker. `docs/feature_importances.html` shows feature importance for each model. A ⚠️ icon on a slot or day opens a popup that compares the NBM, Ensemble and Soil scores and their inputs; it shows when any two scores differ by 25 points or more.
 
 ## Automation
 
@@ -39,10 +41,10 @@ The Cloudflare Worker (`cloudflare/worker.js`, name `mtcp-votes`) starts the pre
 Workflows in `.github/workflows/`:
 
 - `daily-predict.yml`: runs `predict.py` and commits the updated predictions and caches.
-- `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the two models, predicts, and commits the results.
+- `retrain.yml`: scrapes reports, downloads votes, extends the weather caches, retrains the NBM, Ensemble and Soil models, predicts, and commits the results.
 - `marginal-day-alert.yml`: after each prediction run, opens a GitHub issue when today's score for a trail is 40% to 74%.
 - `model-validation.yml`: every Sunday at 15:00 UTC, runs `scripts/validate_models.py`. It scores last week's published NBM and Ensemble predictions against the owner's votes (the ground truth; MTBProject reports are a secondary table) and gives accuracy, Brier score, AUC and bias and checks the weather caches and published features (missing dates, null soil fields, default soil temperatures). When a limit is breached, it opens an issue with the label `model-validation`. You can also start it by hand from the Actions tab.
-- `pr-checks.yml`: on each pull request, checks that the models match `features.py`, trains small sample models, runs `predict.py`, and validates `predictions.json`.
+- `pr-checks.yml`: on each pull request, checks that the models match their feature lists, trains small sample models and the Soil model, runs `predict.py`, and validates `predictions.json`.
 - `claude-review.yml`: on each pull request, Claude reviews the change against the PR review checklist in `CLAUDE.md` and posts comments. Needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` secret; without one it skips.
 - `deploy-worker.yml`: deploys `cloudflare/worker.js` with wrangler when a push to `main` changes `cloudflare/`, or by hand from the Actions tab. Needs the `CLOUDFLARE_API_TOKEN` secret (optional `CLOUDFLARE_ACCOUNT_ID`).
 - `claude.yml`: write `@claude` in a PR or issue comment to ask Claude a question or for a change. Same secrets.
@@ -56,6 +58,7 @@ pip install -r requirements.txt
 python src/fetch_alt_weather.py          # extend the NBM and Ensemble weather caches
 python src/train.py --source nbm
 python src/train.py --source ensemble    # also the default source
+python src/train_soil.py                 # Soil model (fetches missing hourly IFS soil)
 VOTES_WORKER_URL=https://mtcp-votes.mr-tony-82.workers.dev python src/predict.py
 ```
 
