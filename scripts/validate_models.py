@@ -1,4 +1,4 @@
-"""Weekly validation of the trail models (NBM and Ensemble; IFS was removed in December 2026).
+"""Weekly validation of the trail models (Soil = published score, NBM and Ensemble; IFS was removed in December 2026).
 
 Part 1: Accuracy. Scores the predictions that the site published (the git
 history of docs/predictions.json) against what riders reported:
@@ -43,8 +43,12 @@ PRED_PATH = "docs/predictions.json"
 FEEDBACK_PATH = "data/user_feedback.json"
 LOCAL_TZ = ZoneInfo("America/New_York")
 
-MODELS = ["ensemble", "nbm"]              # ensemble is the primary (published) model
-PRIMARY = "ensemble"
+MODELS = ["soil", "ensemble", "nbm"]      # soil is the primary (published) score
+PRIMARY = "soil"
+# Slots are scored only where all these models have a value, so they are
+# compared on the same samples. Soil scores start on 2026-12-20, so the Soil
+# model is scored on its own slots and is not in this list.
+PAIRED = ["ensemble", "nbm"]
 SLOT_HOURS = {"7am": 7, "11am": 11, "3pm": 15, "7pm": 19}
 REPORT_SLOT = "3pm"                       # MTBProject reports are mostly posted in the afternoon
 SOIL_FIELDS = ["soil_moisture", "soil_moisture_deep",
@@ -248,7 +252,7 @@ def metrics(pairs):
 
 def score_window(labels, snaps, start, end, horizon, source=None):
     pairs = {m: [] for m in MODELS}
-    days = set()
+    days = {m: set() for m in MODELS}
     for (d, trail, slot), lab in labels.items():
         if not (start.isoformat() <= d <= end.isoformat()):
             continue
@@ -260,16 +264,16 @@ def score_window(labels, snaps, start, end, horizon, source=None):
         sc = slot_scores(snap, d, trail, slot)
         if not sc:
             continue
-        # Score only slots where both models have a value, so the
-        # models are compared on the same samples.
-        if any(sc.get(m) is None for m in MODELS):
-            continue
+        # Score NBM and Ensemble only where both have a value, so they are
+        # compared on the same samples. Soil is scored where it has a value.
+        paired = all(sc.get(m) is not None for m in PAIRED)
         for m in MODELS:
-            pairs[m].append((float(sc[m]), lab["good"]))
-        days.add(d)
+            if (paired if m in PAIRED else sc.get(m) is not None):
+                pairs[m].append((float(sc[m]), lab["good"]))
+                days[m].add(d)
     out = {m: metrics(p) for m, p in pairs.items()}
     for m in MODELS:
-        out[m]["days"] = len(days)
+        out[m]["days"] = len(days[m])
     return out
 
 
@@ -380,7 +384,7 @@ def check_published(snaps, start, as_of, now_local):
 # ---------------------------------------------------------------------------
 
 def label(m):
-    return "Ensemble" if m == "ensemble" else m.upper()
+    return {"ensemble": "Ensemble", "soil": "Soil"}.get(m, m.upper())
 
 
 def fmt(v):
@@ -402,15 +406,15 @@ def judge(trend):
     """Return a list of limit breaches from the trend-window, day-ahead metrics."""
     out = []
     p = trend[PRIMARY]
-    if p.get("days", 0) < LIMITS["min_voted_days"]:
-        return []
-    if p["n"]:
+    if p["n"] and p.get("days", 0) >= LIMITS["min_voted_days"]:
         if p["brier"] > LIMITS["primary_brier_max"]:
-            out.append(f"Ensemble Brier score is {p['brier']:.3f} (limit {LIMITS['primary_brier_max']}).")
+            out.append(f"{label(PRIMARY)} Brier score is {p['brier']:.3f} (limit {LIMITS['primary_brier_max']}).")
         if p["accuracy"] < LIMITS["primary_accuracy_min"]:
-            out.append(f"Ensemble accuracy is {p['accuracy']:.3f} (limit {LIMITS['primary_accuracy_min']}).")
+            out.append(f"{label(PRIMARY)} accuracy is {p['accuracy']:.3f} (limit {LIMITS['primary_accuracy_min']}).")
     for m in MODELS:
         r = trend[m]
+        if r.get("days", 0) < LIMITS["min_voted_days"]:
+            continue
         if r["n"] and abs(r["bias"]) > LIMITS["bias_abs_max"]:
             way = "too optimistic" if r["bias"] > 0 else "too pessimistic"
             out.append(f"{label(m)} is {way}: mean predicted {r['mean_pred']:.2f}, "
@@ -466,7 +470,7 @@ def main():
     trend_days_voted = results["trend"]["day_ahead_votes"][PRIMARY].get("days", 0)
     if trend_days_voted < LIMITS["min_voted_days"]:
         md.append(f"_Only {trend_days_voted} voted day(s) in the last {args.trend_days} days "
-                  f"(minimum {LIMITS['min_voted_days']}). Accuracy limits were not judged._\n")
+                  f"(minimum {LIMITS['min_voted_days']}). {label(PRIMARY)} accuracy limits were not judged._\n")
     md.append(f"### Votes, last {args.days} days (day-ahead prediction)\n")
     md.append(table(results["week"]["day_ahead_votes"]))
     md.append(f"\n### Votes, last {args.trend_days} days (day-ahead prediction; limits use this table)\n")
@@ -491,8 +495,9 @@ def main():
     md.append(f"- Predictions: {len(snaps)} published versions of `{PRED_PATH}` from git history. "
               "Day-ahead uses the last version published the day before. A score of 0.5 or more "
               "counts as \"rideable\" for accuracy.")
-    md.append("- Only slots where both models have a score are counted, so the models are "
-              "compared on the same samples.")
+    md.append("- NBM and Ensemble are counted only on slots where both have a score, so they are "
+              "compared on the same samples. Soil (the published score) is counted on the slots "
+              "where it has a score; Soil scores start on 2026-12-20.")
     md += [f"- {n}" for n in vote_notes]
     md.append(f"- Limits: {json.dumps(LIMITS)}")
     report = "\n".join(md) + "\n"

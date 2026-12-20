@@ -71,7 +71,7 @@ python src/fetch_alt_weather.py
 python src/train.py --source nbm
 python src/train.py --source ensemble
 
-# Soil model (third score in the site popup, never primary)
+# Soil model (primary score on the site)
 python src/train_soil.py
 
 # Predict
@@ -102,7 +102,7 @@ The model files must be trained on the same feature set `predict.py` uses — sh
 
 ### Per-model data consistency
 
-There are two ML models: NBM and Ensemble (primary). The IFS model (`ecmwf_ifs025` weather) was removed in December 2026 because its weather data was the least accurate. Each model must use its **own** data source end-to-end — both for historical features and forecast features. Do not share or average weather/precipitation data across models unless explicitly instructed. Do not use `ecmwf_ifs025` rain or temperature for any model, and do not fill a missing day from another model.
+There are two weather ML models: NBM and Ensemble. The Soil model (below) gives the primary score. The IFS model (`ecmwf_ifs025` weather) was removed in December 2026 because its weather data was the least accurate. Each model must use its **own** data source end-to-end — both for historical features and forecast features. Do not share or average weather/precipitation data across models unless explicitly instructed. Do not use `ecmwf_ifs025` rain or temperature for any model, and do not fill a missing day from another model.
 
 | Feature | NBM model | Ensemble model |
 |---|---|---|
@@ -110,9 +110,9 @@ There are two ML models: NBM and Ensemble (primary). The IFS model (`ecmwf_ifs02
 | Forecast precipitation | NBM forecast (`ncep_nbm_conus`) | Average of 3 NWP models (`ncep_nbm_conus`, `meteofrance_seamless`, `jma_seamless`; see `ENSEMBLE_MODELS` in `src/fetch_alt_weather.py`, which `predict.py` imports) |
 | `precip_2d`, `rain_3d_to_7d_mm`, `hours_since_rain` | From NBM data | From ensemble data |
 
-If the Ensemble model cannot run (no forecast, or a history day is missing), `predict.py` makes NBM the primary model and sets `signals.primary_model` to `"nbm"` in `predictions.json`.
+Ensemble is the primary **weather** model: its data drives the day signals, `features` and the feature snapshots. If the Ensemble model cannot run (no forecast, or a history day is missing), `predict.py` uses NBM instead and sets `signals.weather_model` to `"nbm"` in `predictions.json`.
 
-**Soil model** (`src/soil_model.py`, `model/model_soil.joblib`): a third, non-primary score shown only in the site popup. It uses `ecmwf_ifs025` soil at the slot hour (`data/soil_hourly_ifs.json` for training, a live hourly fetch in `predict.py`) and NBM air temperature only. If you change `src/soil_model.py` or `src/train_soil.py`, run `python src/train_soil.py` and commit `model/model_soil.joblib` and `data/soil_hourly_ifs.json`; `scripts/ci/check_model_features.py` checks the model against `SOIL_FEATURE_COLUMNS`.
+**Soil model** (`src/soil_model.py`, `model/model_soil.joblib`): the primary score on the site (`score` on each day and slot). NBM and Ensemble show next to it in the site popup. If the Soil model has no score for any slot of a day, that day uses NBM (then Ensemble), and `signals.primary_model` names the model used (`"soil"`, `"nbm"` or `"ensemble"`; order in `SCORE_ORDER` in `predict.py`). It uses `ecmwf_ifs025` soil at the slot hour (`data/soil_hourly_ifs.json` for training, a live hourly fetch in `predict.py`) and NBM air temperature only. If you change `src/soil_model.py` or `src/train_soil.py`, run `python src/train_soil.py` and commit `model/model_soil.joblib` and `data/soil_hourly_ifs.json`; `scripts/ci/check_model_features.py` checks the model against `SOIL_FEATURE_COLUMNS`.
 
 **Intentional exceptions — these ARE shared across both models:**
 

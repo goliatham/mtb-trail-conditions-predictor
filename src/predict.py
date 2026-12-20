@@ -28,7 +28,8 @@ from lake_level import refresh_lake_level
 from soil_model import SOIL_FEATURE_COLUMNS, SOIL_MODEL_PATH, build_soil_features, fetch_soil_forecast
 from weather import get_forecast, get_historical_forecast
 
-# Two models: NBM and Ensemble (primary). The IFS model was removed in
+# Two weather models: NBM and Ensemble (Ensemble drives signals and features).
+# The headline score comes from the Soil model (see SCORE_ORDER). The IFS model was removed in
 # December 2026. ecmwf_ifs025 is still fetched, but only for soil fields.
 INTRADAY_MODEL_PATH_NBM = Path(__file__).parent.parent / "model" / "model_intraday_nbm.joblib"
 INTRADAY_MODEL_PATH_ENS = Path(__file__).parent.parent / "model" / "model_intraday_ensemble.joblib"
@@ -317,6 +318,16 @@ def _overlay_soil(entries: list, soil_entries: list) -> None:
                 entry[field] = src[field]
 
 
+# Order of models for the headline score. The Soil model is first; NBM is the
+# fallback because the Soil model uses NBM air temperature.
+SCORE_ORDER = ("soil", "nbm", "ensemble")
+
+
+def _headline_model(model_scores: dict) -> str:
+    """First model in SCORE_ORDER that has a day score."""
+    return next((m for m in SCORE_ORDER if model_scores.get(m) is not None), SCORE_ORDER[-1])
+
+
 def predict_soil_slots(soil_model, soil_hourly: dict, day: str, hourly: list, prev_hourly: list) -> list:
     """Soil-model score and inputs for each slot; (None, None) where an input is missing."""
     out = []
@@ -506,7 +517,7 @@ def main():
     intraday_model_nbm = joblib.load(INTRADAY_MODEL_PATH_NBM) if INTRADAY_MODEL_PATH_NBM.exists() else None
     intraday_model_ens = joblib.load(INTRADAY_MODEL_PATH_ENS) if INTRADAY_MODEL_PATH_ENS.exists() else None
     models = {"nbm": intraday_model_nbm, "ensemble": intraday_model_ens}
-    # Soil model: a third score shown on the site, never the primary model.
+    # Soil model: the headline score (see SCORE_ORDER).
     soil_model = joblib.load(SOIL_MODEL_PATH) if SOIL_MODEL_PATH.exists() else None
 
     today    = date.today()
@@ -662,7 +673,7 @@ def main():
             else:
                 day_name = label_date.strftime("%a %b %-d")
 
-            # The primary model (Ensemble) drives all UX signals/features
+            # The primary weather model (Ensemble) drives all UX signals/features
             feats = build_features(p["hist"], p["fday"], trail["trail_id"], prior)
             if feats["soil_temp_defaulted"]:
                 print(f"  WARNING: {key} {day_date}: no soil temp in {primary} history, "
@@ -689,8 +700,12 @@ def main():
                     # Days before this one with no gauge reading that use the
                     # last observed creek peak. -1 = no gauge data at all.
                     "creek_carried_forward_days": (creek_gap + i) if creek_last is not None else -1,
-                    # "ensemble", or "nbm" when the Ensemble model could not run.
+                    # Model that gives "score": "soil", or "nbm" / "ensemble" when
+                    # the Soil model has no score for the day (see SCORE_ORDER).
                     "primary_model": primary,
+                    # Weather source for signals and features: "ensemble", or "nbm"
+                    # when the Ensemble model could not run.
+                    "weather_model": primary,
                 },
                 "features": {k: round(v, 4) if isinstance(v, float) else v
                              for k, v in feats.items() if k in FEATURE_COLUMNS},
@@ -749,10 +764,19 @@ def main():
                 day_scores = {k: round(sum(s["score"] for s in sl) / len(sl), 3)
                               for k, sl in slots.items()}
                 day_entry["slots"] = main_slots
-                day_entry["score"] = day_scores[primary]
                 day_entry["model_scores"] = {k: day_scores.get(k) for k in ("nbm", "ensemble")}
                 day_entry["model_scores"]["soil"] = (
                     None if soil_missing else round(sum(sc for sc, _ in soil_slots) / len(soil_slots), 3))
+                # Headline score: the first model in SCORE_ORDER with a score for
+                # every slot of the day. The whole day uses one model.
+                headline = _headline_model(day_entry["model_scores"])
+                if headline != SCORE_ORDER[0]:
+                    print(f"  WARNING: {key} {day_date}: Soil model has no score; "
+                          f"{headline.upper()} is the primary score")
+                for slot in main_slots:
+                    slot["score"] = slot["model_scores"][headline]
+                day_entry["score"] = day_entry["model_scores"][headline]
+                day_entry["signals"]["primary_model"] = headline
             else:
                 day_entry["score"] = None
 

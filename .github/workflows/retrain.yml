@@ -45,7 +45,7 @@ jobs:
           python src/train.py --source nbm
           python src/train.py --source ensemble
 
-      - name: Retrain soil model (third score on the site, not primary)
+      - name: Retrain soil model (primary score on the site)
         run: python src/train_soil.py
 
       - name: Run predictions with new model
