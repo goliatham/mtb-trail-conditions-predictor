@@ -301,7 +301,7 @@ def write_feature_importances():
     if soil_rows:
         rows = "".join(f"<tr><td>{f}</td><td>{share:.3f}</td><td>{c:+.3f}</td></tr>\n" for f, share, c in soil_rows)
         soil_html = f"""<h2 id="soil">Soil model — feature weights</h2>
-<p class="sub">Logistic regression (third score in the popup, never primary) &middot; weight = share of |coefficient|
+<p class="sub">Logistic regression (primary score on the site) &middot; weight = share of |coefficient|
 &middot; effect = coefficient per 1 std (+ better riding, &minus; worse)</p>
 <table id="s">
 <thead><tr><th onclick="sortBy('s', 0)">Feature <span class="arrow"></span></th><th onclick="sortBy('s', 1)">Soil weight <span class="arrow"></span></th><th onclick="sortBy('s', 2)">Effect <span class="arrow"></span></th></tr></thead>

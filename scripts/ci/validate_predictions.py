@@ -15,9 +15,10 @@ TRAILS = ("phase1", "phase2")
 MIN_DAYS = 7
 SLOTS = 4
 MODEL_KEYS = {"nbm", "ensemble"}
-SCORE_KEYS = MODEL_KEYS | {"soil"}      # "soil" = soil model (src/soil_model.py), never primary
+SCORE_KEYS = MODEL_KEYS | {"soil"}      # "soil" = soil model (src/soil_model.py), the headline score
 SOIL_INPUT_KEYS = {"moisture_0_9cm", "soil_temp_0cm", "frozen_hours_12h", "hours_above0_since_freeze"}
-PRIMARY_MODELS = {"ensemble", "nbm"}   # nbm only when the Ensemble model cannot run
+PRIMARY_MODELS = SCORE_KEYS              # soil; nbm or ensemble when the Soil model has no score
+WEATHER_MODELS = MODEL_KEYS              # ensemble; nbm only when the Ensemble model cannot run
 
 errors = []
 
@@ -82,6 +83,16 @@ def check_day(where, day):
         err(where, f"signals.primary_model must be one of {sorted(PRIMARY_MODELS)}, got {primary!r}")
     elif isinstance(day.get("model_scores"), dict) and day["model_scores"].get(primary) != day.get("score"):
         err(where, f"score must equal model_scores.{primary}")
+    if sig.get("weather_model") not in WEATHER_MODELS:
+        err(where, f"signals.weather_model must be one of {sorted(WEATHER_MODELS)}, "
+                   f"got {sig.get('weather_model')!r}")
+    if primary != "soil" and isinstance(day.get("model_scores"), dict) \
+            and day["model_scores"].get("soil") is not None:
+        err(where, "primary_model must be soil when model_scores.soil has a value")
+    if isinstance(day.get("slots"), list) and primary in SCORE_KEYS:
+        for s in day["slots"]:
+            if isinstance(s.get("model_scores"), dict) and s["model_scores"].get(primary) != s.get("score"):
+                err(where, f"slot {s.get('slot')} score must equal model_scores.{primary}")
     ms = day.get("model_signals")
     if not isinstance(ms, dict) or set(ms) != MODEL_KEYS:
         err(where, f"model_signals keys must be {sorted(MODEL_KEYS)}")

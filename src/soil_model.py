@@ -1,7 +1,8 @@
 """Soil model: a small logistic model on soil at the slot hour plus freeze inputs.
 
-Shown on the site as a third score next to NBM and Ensemble. It is not the
-primary model.
+It gives the headline (primary) score on the site. NBM and Ensemble are shown
+next to it in the model popup. When it has no score for a day, predict.py uses
+NBM (then Ensemble) for that day (see SCORE_ORDER in predict.py).
 
 Inputs (see SOIL_FEATURE_COLUMNS):
 - Soil moisture and soil temperature at the slot hour, from ecmwf_ifs025
