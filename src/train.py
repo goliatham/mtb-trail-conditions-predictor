@@ -253,23 +253,62 @@ def main():
         print("\nNo hourly data available — intraday model not trained")
 
 
+def _soil_importances():
+    """Soil model rows: (feature, share of total |coef|, signed coef per 1 std).
+
+    The Soil model is a logistic regression on standardized inputs, so it has
+    no tree importances. The share of the absolute coefficients is the nearest
+    equivalent; the sign says if a higher value makes riding better (+) or worse (-).
+    """
+    from soil_model import SOIL_FEATURE_COLUMNS, SOIL_MODEL_PATH
+    if not SOIL_MODEL_PATH.exists():
+        return []
+    coefs = joblib.load(SOIL_MODEL_PATH).named_steps["logisticregression"].coef_[0]
+    total = sum(abs(c) for c in coefs) or 1.0
+    rows = [(f, abs(c) / total, c) for f, c in zip(SOIL_FEATURE_COLUMNS, coefs)]
+    return sorted(rows, key=lambda r: -r[1])
+
+
 def write_feature_importances():
-    """Write docs/feature_importances.html with per-model intraday feature importance table."""
+    """Write docs/feature_importances.html: intraday (NBM, Ensemble) and Soil model tables."""
     model_files = {SOURCES[k]["name"]: SOURCES[k]["model"] for k in ("ensemble", "nbm")}
     loaded = {name: joblib.load(p) for name, p in model_files.items() if p.exists()}
-    if not loaded:
+    soil_rows = _soil_importances()
+    if not loaded and not soil_rows:
         return
 
-    cols = INTRADAY_FEATURE_COLUMNS
-    imps = {name: dict(zip(cols, m.feature_importances_)) for name, m in loaded.items()}
-    sorted_cols = sorted(cols, key=lambda c: imps[next(iter(imps))].get(c, 0), reverse=True)
+    intraday_html = ""
+    if loaded:
+        cols = INTRADAY_FEATURE_COLUMNS
+        imps = {name: dict(zip(cols, m.feature_importances_)) for name, m in loaded.items()}
+        sorted_cols = sorted(cols, key=lambda c: imps[next(iter(imps))].get(c, 0), reverse=True)
+        col_names = list(loaded.keys())
+        header_cells = "".join(f'<th onclick="sortBy(\'t\', {i+1})">{n} <span class="arrow"></span></th>' for i, n in enumerate(col_names))
+        rows = ""
+        for c in sorted_cols:
+            cells = "".join(f'<td>{imps[n].get(c, 0):.3f}</td>' for n in col_names)
+            rows += f"<tr><td>{c}</td>{cells}</tr>\n"
+        intraday_html = f"""<h2 id="intraday">Intraday model — feature importances</h2>
+<p class="sub">NBM and Ensemble (gradient boosting) &middot; click a column to sort</p>
+<table id="t">
+<thead><tr><th onclick="sortBy('t', 0)">Feature <span class="arrow"></span></th>{header_cells}</tr></thead>
+<tbody>
+{rows}</tbody>
+</table>
+"""
 
-    col_names = list(loaded.keys())
-    header_cells = "".join(f'<th onclick="sortBy({i+1})" data-col="{i+1}">{n} <span class="arrow"></span></th>' for i, n in enumerate(col_names))
-    rows = ""
-    for c in sorted_cols:
-        cells = "".join(f'<td>{imps[n].get(c, 0):.3f}</td>' for n in col_names)
-        rows += f"<tr><td>{c}</td>{cells}</tr>\n"
+    soil_html = ""
+    if soil_rows:
+        rows = "".join(f"<tr><td>{f}</td><td>{share:.3f}</td><td>{c:+.3f}</td></tr>\n" for f, share, c in soil_rows)
+        soil_html = f"""<h2 id="soil">Soil model — feature weights</h2>
+<p class="sub">Logistic regression (primary score on the site) &middot; weight = share of |coefficient|
+&middot; effect = coefficient per 1 std (+ better riding, &minus; worse)</p>
+<table id="s">
+<thead><tr><th onclick="sortBy('s', 0)">Feature <span class="arrow"></span></th><th onclick="sortBy('s', 1)">Soil weight <span class="arrow"></span></th><th onclick="sortBy('s', 2)">Effect <span class="arrow"></span></th></tr></thead>
+<tbody>
+{rows}</tbody>
+</table>
+"""
 
     updated = date.today().isoformat()
     html = f"""<!DOCTYPE html>
@@ -279,7 +318,7 @@ def write_feature_importances():
 <title>Feature Importances — MTCP</title>
 <style>
   body {{ font-family: monospace; padding: 1.5rem; background: #111; color: #eee; }}
-  h2 {{ margin-bottom: 0.25rem; }}
+  h2 {{ margin-bottom: 0.25rem; margin-top: 2rem; }}
   p.sub {{ color: #888; margin-top: 0; font-size: 0.85rem; }}
   table {{ border-collapse: collapse; margin-top: 1rem; }}
   th, td {{ padding: 4px 14px; text-align: left; border-bottom: 1px solid #333; }}
@@ -293,19 +332,15 @@ def write_feature_importances():
 </style>
 </head>
 <body>
-<h2>Intraday model — feature importances</h2>
-<p class="sub">Click a column to sort &middot; updated {updated}</p>
-<table id="t">
-<thead><tr><th onclick="sortBy(0)" data-col="0">Feature <span class="arrow"></span></th>{header_cells}</tr></thead>
-<tbody>
-{rows}</tbody>
-</table>
-<script>
+<p class="sub">Updated {updated}</p>
+{intraday_html}{soil_html}<script>
   var asc = {{}};
-  function sortBy(col) {{
-    var tb = document.querySelector('#t tbody');
+  function sortBy(id, col) {{
+    var table = document.getElementById(id);
+    var tb = table.querySelector('tbody');
     var rows = Array.from(tb.rows);
-    var dir = asc[col] = !asc[col];
+    var key = id + col;
+    var dir = asc[key] = !asc[key];
     rows.sort(function(a, b) {{
       var av = a.cells[col].textContent.trim();
       var bv = b.cells[col].textContent.trim();
@@ -314,16 +349,18 @@ def write_feature_importances():
       return dir ? cmp : -cmp;
     }});
     rows.forEach(function(r) {{ tb.appendChild(r); }});
-    document.querySelectorAll('th').forEach(function(th) {{
+    table.querySelectorAll('th').forEach(function(th) {{
       th.classList.remove('sorted');
       th.querySelector('.arrow').textContent = '';
     }});
-    var th = document.querySelectorAll('th')[col];
+    var th = table.querySelectorAll('th')[col];
     th.classList.add('sorted');
     th.querySelector('.arrow').textContent = dir ? '▲' : '▼';
   }}
-  // default: sort by the first model (Ensemble) desc
-  sortBy(1);
+  // default: intraday by the first model (Ensemble) desc, Soil by weight desc
+  // (asc starts true so the first sort is descending)
+  if (document.getElementById('t')) {{ asc['t1'] = true; sortBy('t', 1); }}
+  if (document.getElementById('s')) {{ asc['s1'] = true; sortBy('s', 1); }}
 </script>
 </body>
 </html>"""

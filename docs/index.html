@@ -465,7 +465,7 @@
         ? si.frozen_hours_12h + 'h frozen' : si.hours_above0_since_freeze + 'h thaw';
     }
     // Soil model column: soil at the slot hour + freeze inputs (src/soil_model.py).
-    const SOIL_TH = '<th title="Soil model: soil at the slot hour + overnight freeze">Soil</th>';
+    const SOIL_TH = '<th title="Soil model: soil at the slot hour + overnight freeze"><a href="feature_importances.html#soil" target="_blank">Soil</a></th>';
 
     function warnIcon(s) {
       const ms = s.model_scores;
