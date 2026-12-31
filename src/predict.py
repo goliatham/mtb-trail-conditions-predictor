@@ -25,6 +25,7 @@ from features import (
 )
 from fetch_alt_weather import ENSEMBLE_MODELS, _avg_hourly, ensemble_daily_entry
 from lake_level import refresh_lake_level
+from report_dates import parse_report_age, report_dates, stored_date, strip_age
 from soil_model import SOIL_FEATURE_COLUMNS, SOIL_MODEL_PATH, build_soil_features, fetch_soil_forecast
 from weather import get_forecast, get_historical_forecast
 
@@ -94,32 +95,14 @@ def fetch_recent_report(trail_id: str):
 
     text = div.get_text(separator=" ", strip=True)
 
-    date_str = None
-    m = re.search(
-        r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),?\s+(\d{4})",
-        text,
-    )
-    if m:
-        try:
-            dt = datetime.strptime(m.group(0).replace(",", ""), "%b %d %Y")
-            date_str = dt.strftime("%Y-%m-%d")
-        except ValueError:
-            pass
+    dates = report_dates(text)
+    date_str = dates[0] if dates else None
 
     hours_ago = None
-    hm = re.search(r"(\d+)\s+hour", text)
-    dm = re.search(r"(\d+)\s+day", text)
-    if hm:
-        hours_ago = int(hm.group(1))
-        date_str = date.today().isoformat()
-    elif re.search(r"(\d+)\s+minute", text):
-        hours_ago = 0
-        date_str = date.today().isoformat()
-    elif dm:
-        days = int(dm.group(1))
-        hours_ago = days * 24
-        from datetime import timedelta
-        date_str = (date.today() - timedelta(days=days)).isoformat()
+    age = parse_report_age(text)
+    if age:
+        count, unit = age
+        hours_ago = {"minute": 0, "hour": count, "day": count * 24}[unit]
 
     user_link = div.find("a", href=re.compile(r"/user/"))
     username = ""
@@ -212,17 +195,25 @@ def save_snapshots(snapshots: dict):
         json.dump(snapshots, f, indent=2)
 
 
-def append_to_training(trail_key: str, trail_id: int, report: dict):
-    """Append a live-fetched report to mtb_scrape_raw.csv if not already present."""
+def append_to_training(trail_key: str, trail_id: int, report: dict, now: datetime = None):
+    """Append a live-fetched report to mtb_scrape_raw.csv if not already present.
+
+    The comment of a recent report starts with its age ("1 day ago: ..."). The
+    age gives the possible dates, to find a copy saved by an earlier run.
+    """
     if not report or not report.get("date"):
         return
-    existing_keys = set()
+    rows = []
     if DATA_PATH.exists():
         with open(DATA_PATH, newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                existing_keys.add((row["date"], row["trail_key"]))
-    if (report["date"], trail_key) in existing_keys:
+            rows = list(csv.DictReader(f))
+    if any((r["date"], r["trail_key"]) == (report["date"], trail_key) for r in rows):
         return
+    comment = report.get("comment", "")
+    if parse_report_age(comment):
+        _, earliest, latest = report_dates(comment, now)
+        if stored_date(rows, trail_key, report, earliest, latest):
+            return
     with open(DATA_PATH, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=TRAINING_FIELDNAMES)
         writer.writerow({
@@ -233,7 +224,7 @@ def append_to_training(trail_key: str, trail_id: int, report: dict):
             "color": report["color"],
             "username": report.get("username", ""),
             "trusted": report.get("trusted", False),
-            "comment": report.get("comment", ""),
+            "comment": strip_age(comment),
         })
     print(f"  New training record: {trail_key} {report['date']} {report['color']}")
 
