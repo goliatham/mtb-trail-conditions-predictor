@@ -3,11 +3,12 @@
 import csv
 import re
 import time
-from datetime import datetime
 from pathlib import Path
 
 import requests
 from bs4 import BeautifulSoup
+
+from report_dates import report_dates, stored_date, strip_age
 
 TRAILS = {
     "phase1": {"id": "4080717", "name": "Alum Creek Phase 1", "trail_id": 0},
@@ -35,14 +36,19 @@ COLOR_TO_NAME = {"green": "All Clear", "yellow": "Minor Issues", "red": "Bad/Clo
 OUTPUT_PATH = Path(__file__).parent.parent / "data" / "mtb_scrape_raw.csv"
 
 
-def scrape_trail(trail_id: str) -> list[dict]:
+def scrape_trail(trail_id: str, trail_key: str = "", saved=()) -> list[dict]:
     url = f"https://www.mtbproject.com/ajax/public/trail/conditions/{trail_id}"
     resp = requests.get(url, headers=HEADERS, timeout=30)
     resp.raise_for_status()
-    return parse_conditions(resp.text)
+    return parse_conditions(resp.text, trail_key, saved)
 
 
-def parse_conditions(html: str) -> list[dict]:
+def parse_conditions(html: str, trail_key: str = "", saved=(), now=None) -> list[dict]:
+    """Parse the report list. `saved` holds the rows of the current CSV.
+
+    A recent report shows only its age. If predict.py already saved that
+    report, keep the saved date: it came from a more exact age.
+    """
     soup = BeautifulSoup(html, "html.parser")
     records = []
     for div in soup.find_all("div", class_="mb-1"):
@@ -57,9 +63,10 @@ def parse_conditions(html: str) -> list[dict]:
         text = div.get_text(separator=" ", strip=True)
 
         # Extract date — format "Jun 1, 2024" or "1 hour ago" etc.
-        date_str = _extract_date(text)
-        if not date_str:
+        dates = report_dates(text, now)
+        if not dates:
             continue
+        date_str, earliest, latest = dates
 
         # Extract username slug from profile URL
         user_link = div.find("a", href=re.compile(r"/user/"))
@@ -74,29 +81,17 @@ def parse_conditions(html: str) -> list[dict]:
         # Extract comment text (everything after the date and dash)
         comment = _extract_comment(text)
 
-        records.append({
+        record = {
             "date": date_str,
             "label": label,
             "color": color,
             "username": username_slug,
             "trusted": trusted,
             "comment": comment,
-        })
+        }
+        record["date"] = stored_date(saved, trail_key, record, earliest, latest) or date_str
+        records.append(record)
     return records
-
-
-def _extract_date(text: str):
-    m = re.search(
-        r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2}),?\s+(\d{4})",
-        text,
-    )
-    if not m:
-        return None
-    try:
-        dt = datetime.strptime(m.group(0).replace(",", ""), "%b %d %Y")
-        return dt.strftime("%Y-%m-%d")
-    except ValueError:
-        return None
 
 
 def _extract_comment(text: str) -> str:
@@ -109,15 +104,19 @@ def _extract_comment(text: str) -> str:
     )
     # Strip trailing username (after em dash)
     text = re.sub(r"\s*—\s*.+$", "", text).strip()
-    return text
+    return strip_age(text)
 
 
 def main():
     OUTPUT_PATH.parent.mkdir(exist_ok=True)
+    saved = []
+    if OUTPUT_PATH.exists():
+        with open(OUTPUT_PATH, newline="", encoding="utf-8") as f:
+            saved = list(csv.DictReader(f))
     all_records = []
     for key, trail in TRAILS.items():
         print(f"Scraping {trail['name']}...")
-        records = scrape_trail(trail["id"])
+        records = scrape_trail(trail["id"], key, saved)
         for r in records:
             r["trail_key"] = key
             r["trail_id"] = trail["trail_id"]
